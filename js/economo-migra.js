@@ -175,6 +175,19 @@
         em: new Date().toISOString(), itens: r.feito, nome: String(cad.nome || "").slice(0, 80), emailArquivo: String(cad.email || "").slice(0, 120) });
     } catch (e) {}
     if (r.falhas) { msg.textContent = r.falhas + " itens não vieram. Toque de novo para tentar."; return; }
+    // Abre direto o perfil de pessoa que a pessoa mais usava no app antigo (o que tem mais compras),
+    // em vez do "Principal" vazio ou quase vazio. Só escolhe a tela de abertura: não muda nenhum dado.
+    try {
+      var cont = {}, tipos = {};
+      Object.keys(o.docs).forEach(function (rel) {
+        var m = rel.match(/^lists\/perfis\/([^/]+)$/); if (m) { tipos[m[1]] = (o.docs[rel] && o.docs[rel].tipo) || "pf"; return; }
+        var c = rel.match(/^lists\/([^/_]+)_compras\/[^/]+$/); if (c) { cont[c[1]] = (cont[c[1]] || 0) + 1; return; }
+        if (/^[^/]+$/.test(rel)) cont.p0 = (cont.p0 || 0) + 1;
+      });
+      var melhor = o.pidAtual && tipos[o.pidAtual] ? o.pidAtual : null;
+      if (!melhor) Object.keys(cont).forEach(function (id) { if ((tipos[id] || "pf") === "pf" && (id === "p0" || tipos[id]) && (!melhor || cont[id] > cont[melhor])) melhor = id; });
+      if (melhor) sessionStorage.setItem("minhasCompras.pidSessao", melhor);
+    } catch (e) {}
     msg.textContent = "Pronto! Seus dados chegaram. Abrindo o app…";
     setTimeout(function () { location.reload(); }, 1500);
   }
