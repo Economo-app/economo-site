@@ -14,7 +14,9 @@
   // e-mails que abrem o painel do desenvolvedor (iguais aos das regras do banco)
   var DONOS = (window.ECONOMO_DONOS || []).map(function (e) { return String(e).toLowerCase(); });
 
+  var CHAVE_SITE = "6Lcsyk4uAAAAADfUTE3n_m3D2uuO1QL70zWjVEP_"; // reCAPTCHA v3 (pública): proteção contra uso indevido
   firebase.initializeApp(CFG);
+  try { if (firebase.appCheck) firebase.appCheck().activate(CHAVE_SITE, true); } catch (e) {}
   var auth = firebase.auth();
   var fs = firebase.firestore();
   try { fs.settings({ ignoreUndefinedProperties: true, experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) {}
@@ -262,7 +264,7 @@
     limits: function () { return Promise.resolve({ images: true }); },
     json: async function (prompt, o) {
       if (!window.EcoIA) throw Object.assign(new Error("ia indisponível"), { code: "not_available" });
-      if (!fazModelo) fazModelo = window.EcoIA.criar(CFG);
+      if (!fazModelo) fazModelo = window.EcoIA.criar(CFG, CHAVE_SITE);
       var partes = [String(prompt)];
       var imgs = (o && o.images) || [];
       for (var i = 0; i < imgs.length; i++) partes.push(await blobParaParte(imgs[i]));
