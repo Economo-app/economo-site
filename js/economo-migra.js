@@ -103,7 +103,7 @@
   // e cujo e-mail confirmado é o mesmo do cadastro antigo passam a loja/preços para a conta nova sozinhas
   // (com cópia de segurança). Qualquer outro caso fica parado, sem mexer em nada.
   // Só liga depois que as regras novas do banco estiverem coladas no Firebase.
-  var JUNTAR_AUTO = false;
+  var JUNTAR_AUTO = true;
   async function mostrarPedidos(box) {
     if (!box) return;
     box.innerHTML = "";
