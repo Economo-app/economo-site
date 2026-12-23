@@ -240,6 +240,48 @@
     }
   };
 
+  /* ---------- inteligência artificial (Gemini pelo Firebase) ---------- */
+  var MODELOS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"], fazModelo = null, modeloBom = 0;
+  function blobParaParte(b) {
+    if (typeof b === "string") { var m = b.match(/^data:([^;]+);base64,(.*)$/); return Promise.resolve(m ? { inlineData: { mimeType: m[1], data: m[2] } } : b); }
+    return new Promise(function (ok, erro) {
+      var r = new FileReader();
+      r.onload = function () { var m = String(r.result).match(/^data:([^;]*);base64,(.*)$/); ok({ inlineData: { mimeType: (b && b.type) || (m && m[1]) || "image/jpeg", data: m ? m[2] : "" } }); };
+      r.onerror = erro; r.readAsDataURL(b);
+    });
+  }
+  function limpaJson(t) {
+    t = String(t || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
+    return JSON.parse(t);
+  }
+  var sample = {
+    limits: function () { return Promise.resolve({ images: true }); },
+    json: async function (prompt, o) {
+      if (!window.EcoIA) throw Object.assign(new Error("ia indisponível"), { code: "not_available" });
+      if (!fazModelo) fazModelo = window.EcoIA.criar(CFG);
+      var partes = [String(prompt)];
+      var imgs = (o && o.images) || [];
+      for (var i = 0; i < imgs.length; i++) partes.push(await blobParaParte(imgs[i]));
+      var ultimo;
+      for (var k = modeloBom; k < MODELOS.length; k++) {
+        try {
+          var r = await fazModelo(MODELOS[k], true).generateContent(partes);
+          modeloBom = k;
+          var t = r.response.text();
+          try { return limpaJson(t); } catch (e) { throw Object.assign(new Error("json"), { text: t }); }
+        } catch (e) {
+          ultimo = e;
+          var msg = String((e && (e.message || e.code)) || "");
+          if (e && e.text) throw e;
+          if (/429|quota|RESOURCE_EXHAUSTED|rate/i.test(msg)) throw Object.assign(new Error("limite"), { code: "rate_limited" });
+          if (/404|not found|not supported|is not available|NOT_FOUND/i.test(msg)) continue;
+          throw e;
+        }
+      }
+      throw ultimo || new Error("sem modelo");
+    }
+  };
+
   window.claude = {
     economoNuvem: true,
     use: function (nome) {
@@ -252,6 +294,7 @@
         };
       });
       if (nome === "downloads") return Promise.resolve(downloads);
+      if (nome === "sample") return window.EcoIA ? Promise.resolve(sample) : Promise.reject(new Error("sem ia"));
       return Promise.reject(Object.assign(new Error("indisponível"), { code: "not_available" }));
     }
   };

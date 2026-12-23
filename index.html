@@ -6,6 +6,7 @@
 <script src="js/firebase-app-compat.js"></script>
 <script src="js/firebase-auth-compat.js"></script>
 <script src="js/firebase-firestore-compat.js"></script>
+<script src="js/economo-ia-sdk.js"></script>
 <script src="js/economo-nuvem.js"></script>
 <script src="js/economo-migra.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1673,10 +1674,10 @@ function consertaJSON(t){t=String(t||"");const a=t.indexOf("{"),b=t.indexOf("[")
     if(c==='"')inS=true;else if(c==="{")stack.push("}");else if(c==="[")stack.push("]");else if(c==="}"||c==="]"){stack.pop();cut=i;snap=[...stack]}}
   if(cut<0)return null;try{return JSON.parse(t.slice(0,cut+1)+snap.reverse().join(""))}catch(e){return null}}
 async function ask(prompt,images){
-  if(!sample)throw new Error("A leitura automática de fotos e PDFs ainda não chegou nesta versão. Por enquanto, digite ou cole os itens.");
+  if(!sample)throw new Error("A leitura automática não está disponível agora. Confira a internet ou digite os itens.");
   if(images){const lim=sample.limits?await sample.limits():{images:false};if(!lim.images)throw new Error("Leitura de imagem indisponível agora. Use a opção de colar o texto ou digite o item.")}
   const o={modelTier:"default"};if(images)o.images=images;
-  try{return await sample.json(prompt,o)}catch(e){if(e&&e.text){const v=consertaJSON(e.text);if(v)return v}if(e&&e.code==="rate_limited")throw new Error("Muitas leituras seguidas. Espere um minuto e tente de novo.");if(e&&e.code==="not_granted")throw new Error("A leitura automática de fotos ainda não chegou nesta versão.");throw new Error("Não consegui ler esta imagem agora"+(e&&e.code?" ("+e.code+")":"")+". Tente de novo em instantes.")}
+  try{return await sample.json(prompt,o)}catch(e){if(e&&e.text){const v=consertaJSON(e.text);if(v)return v}if(e&&e.code==="rate_limited")throw new Error("Muitas leituras seguidas. Espere um minuto e tente de novo.");if(e&&e.code==="not_granted")throw new Error("A leitura automática não foi liberada agora. Tente de novo mais tarde.");throw new Error("Não consegui ler esta imagem agora"+(e&&e.code?" ("+e.code+")":"")+". Tente de novo em instantes.")}
 }
 async function readReceipt(input,images){
   const c=baseItens().map(i=>({id:i.id,nome:i.nome,qtd:i.qtd,preco:i.preco}));
