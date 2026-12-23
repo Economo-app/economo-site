@@ -158,7 +158,7 @@
     "auth/invalid-email": "Esse e-mail não parece certo. Confira.",
     "auth/missing-password": "Digite a senha.",
     "auth/weak-password": "A senha precisa ter pelo menos 6 letras ou números.",
-    "auth/email-already-in-use": "Esse e-mail já tem conta. Toque em Entrar.",
+    "auth/email-already-in-use": "Esse e-mail já tem conta. Toque em \"Já tenho conta: entrar\". Se entrava pelo Google, use Esqueci a senha.",
     "auth/invalid-credential": "E-mail ou senha não conferem.",
     "auth/wrong-password": "E-mail ou senha não conferem.",
     "auth/user-not-found": "Não achei conta com esse e-mail. Toque em Criar conta.",
@@ -188,7 +188,7 @@
       "#ecoLogin .s{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}" +
       "#ecoLogin .lk{background:none;min-height:40px;color:#bfe9cf;font-weight:600;text-decoration:underline;margin-top:6px}" +
       "#ecoLogin .ou{display:flex;align-items:center;gap:10px;margin:18px 0 4px;opacity:.7;font-size:14px}#ecoLogin .ou:before,#ecoLogin .ou:after{content:'';flex:1;height:1px;background:rgba(255,255,255,.35)}" +
-      "#ecoLogin .er{min-height:22px;margin-top:10px;color:#ffd3a8;font-weight:600}" +
+      "#ecoLogin .er{min-height:0;margin-top:10px;color:#ffd3a8;font-weight:600}#ecoLogin .er:empty{margin:0}" +
       "#ecoLogin button:disabled{opacity:.6}" +
       "#ecoLogin button.olho{position:absolute;right:4px;top:4px;width:48px;min-height:40px;height:40px;margin:0;padding:0;background:transparent;color:#1d1f1c;display:flex;align-items:center;justify-content:center;border-radius:10px}" +
       "#ecoLogin button.olho svg{width:24px;height:24px}";
@@ -198,16 +198,17 @@
     tela.innerHTML =
       '<div class="bx" role="dialog" aria-labelledby="ecoTit">' +
       '<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#22B15A"/><rect x="28" y="18" width="6.5" height="28" rx="3.25" fill="#FBFBF8"/><rect x="28" y="18" width="22" height="6.5" rx="3.25" fill="#FBFBF8"/><rect x="28" y="28.75" width="18" height="6.5" rx="3.25" fill="#FBFBF8"/><rect x="28" y="39.5" width="15.5" height="6.5" rx="3.25" fill="#FF8A1F"/></svg>' +
-      '<h1 id="ecoTit">Ecônomo</h1><p>Entre para guardar suas compras e ver as ofertas da sua cidade.</p>' +
+      '<h1 id="ecoTit">Ecônomo</h1><p id="ecoSub">Entre para guardar suas compras e ver as ofertas da sua cidade.</p>' +
       '<button class="g" id="ecoG" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continuar com o Google</button>' +
       '<div class="ou">ou com e-mail</div>' +
       '<form id="ecoF" novalidate><label for="ecoE">E-mail</label><input id="ecoE" type="email" autocomplete="email" inputmode="email">' +
       '<label for="ecoS">Senha</label><div style="position:relative"><input id="ecoS" type="password" autocomplete="current-password" style="padding-right:56px">' +
       '<button type="button" id="ecoOlho" class="olho" aria-label="Mostrar a senha" aria-pressed="false">' + OLHO_ABERTO + '</button></div>' +
+      '<div id="ecoConfBx" hidden><label for="ecoS2">Repita a senha</label><input id="ecoS2" type="password" autocomplete="new-password"></div>' +
+      '<div class="er" id="ecoEr" role="status" aria-live="polite"></div>' +
       '<button class="p" id="ecoEnt" type="submit">Entrar</button>' +
       '<button class="s" id="ecoCri" type="button">Criar conta</button>' +
-      '<button class="lk" id="ecoEsq" type="button">Esqueci a senha</button></form>' +
-      '<div class="er" id="ecoEr" role="status" aria-live="polite"></div></div>';
+      '<button class="lk" id="ecoEsq" type="button">Esqueci a senha</button></form></div>';
     document.body.appendChild(tela);
     var $ = function (id) { return document.getElementById(id); };
     // botões ficam desativados só enquanto o login trabalha; se passar de 20 s sem resposta, voltam com aviso
@@ -221,7 +222,21 @@
       }, 20000);
     }
     function falha(e) { ocupado(false); $("ecoEr").textContent = msgErro(e); }
-    function dados() { return { e: $("ecoE").value.trim(), s: $("ecoS").value }; }
+    function dados() { return { e: $("ecoE").value.trim(), s: $("ecoS").value, s2: $("ecoS2").value }; }
+    // Dois modos na mesma tela: "entrar" (padrão) e "criar" (cadastro novo, com senha repetida)
+    var modo = "entrar";
+    function trocaModo(m) {
+      modo = m; var cri = m === "criar";
+      $("ecoTit").textContent = cri ? "Criar sua conta" : "Ecônomo";
+      $("ecoSub").textContent = cri ? "Digite o seu e-mail e escolha uma senha (pelo menos 6 letras ou números)." : "Entre para guardar suas compras e ver as ofertas da sua cidade.";
+      $("ecoConfBx").hidden = !cri;
+      $("ecoS").setAttribute("autocomplete", cri ? "new-password" : "current-password");
+      $("ecoEnt").textContent = cri ? "Criar minha conta" : "Entrar";
+      $("ecoCri").textContent = cri ? "Já tenho conta: entrar" : "Criar conta";
+      $("ecoEsq").hidden = cri;
+      $("ecoEr").textContent = "";
+      try { tela.scrollTop = 0; $("ecoE").focus(); } catch (e) {}
+    }
     $("ecoOlho").addEventListener("click", function () {
       var ver = $("ecoS").type === "password";
       $("ecoS").type = ver ? "text" : "password";
@@ -262,19 +277,20 @@
     });
     $("ecoF").addEventListener("submit", function (ev) {
       ev.preventDefault(); var d = dados(); $("ecoEr").textContent = "";
-      if (!d.e) { $("ecoEr").textContent = "Digite o seu e-mail."; return; }
-      if (!d.s) { $("ecoEr").textContent = "Digite a senha."; return; }
+      if (modo === "criar") {
+        if (!d.e) { $("ecoEr").textContent = "Digite o e-mail que você quer usar."; $("ecoE").focus(); return; }
+        if (d.s.length < 6) { $("ecoEr").textContent = "Crie uma senha com pelo menos 6 letras ou números."; $("ecoS").focus(); return; }
+        if (d.s !== d.s2) { $("ecoEr").textContent = "As duas senhas não estão iguais. Digite de novo."; $("ecoS2").focus(); return; }
+        ocupado(true); auth.createUserWithEmailAndPassword(d.e, d.s).catch(falha); return;
+      }
+      if (!d.e) { $("ecoEr").textContent = "Digite o seu e-mail."; $("ecoE").focus(); return; }
+      if (!d.s) { $("ecoEr").textContent = "Digite a senha."; $("ecoS").focus(); return; }
       ocupado(true); auth.signInWithEmailAndPassword(d.e, d.s).catch(falha);
     });
-    $("ecoCri").addEventListener("click", function () {
-      var d = dados(); $("ecoEr").textContent = "";
-      if (!d.e) { $("ecoEr").textContent = "Digite o e-mail que você quer usar."; return; }
-      if (d.s.length < 6) { $("ecoEr").textContent = "Crie uma senha com pelo menos 6 letras ou números."; return; }
-      ocupado(true); auth.createUserWithEmailAndPassword(d.e, d.s).catch(falha);
-    });
+    $("ecoCri").addEventListener("click", function () { trocaModo(modo === "criar" ? "entrar" : "criar"); });
     $("ecoEsq").addEventListener("click", function () {
       var d = dados();
-      if (!d.e) { $("ecoEr").textContent = "Digite o seu e-mail acima e toque de novo em Esqueci a senha."; return; }
+      if (!d.e) { $("ecoEr").textContent = "Digite o seu e-mail acima e toque de novo em Esqueci a senha."; $("ecoE").focus(); return; }
       ocupado(true);
       auth.sendPasswordResetEmail(d.e).then(function () { ocupado(false); $("ecoEr").textContent = "Pronto. Mandamos um e-mail para você criar uma senha nova."; }).catch(falha);
     });
