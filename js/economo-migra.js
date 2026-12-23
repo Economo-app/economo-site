@@ -80,7 +80,13 @@
     if (!o || o.tipo !== "economo-pessoal" || !o.de || !o.docs) { msg.textContent = "Esse não é o arquivo certo. Use o arquivo que o app antigo baixou (economo-meus-dados…)."; return; }
     var novo = u.uid, base = "data/users/" + novo, tarefas = [];
     Object.keys(o.docs).forEach(function (rel) { tarefas.push([base + "/" + rel, trocaId(o.docs[rel], o.de, novo)]); });
-    Object.keys(o.pub || {}).forEach(function (c) { if (PUBLICAS.indexOf(c) >= 0) tarefas.push([c + "/" + novo, trocaId(o.pub[c], o.de, novo)]); });
+    for (var c of Object.keys(o.pub || {})) {
+      if (PUBLICAS.indexOf(c) < 0) continue;
+      var velho = trocaId(o.pub[c], o.de, novo), atual = {};
+      try { var x = await D.doc(c + "/" + novo).get(); if (x.exists) atual = x.data() || {}; } catch (e) {}
+      // em "usuarios" ficam o aceite dos termos e o e-mail de agora; no resto vale o que a pessoa já tinha
+      tarefas.push([c + "/" + novo, c === "usuarios" ? Object.assign({}, velho, atual) : Object.assign({}, atual, velho)]);
+    }
     msg.textContent = "Trazendo seus dados… 0 de " + tarefas.length;
     var r = await emLotes(tarefas, function (t) { return D.doc(t[0]).set(t[1]); }, function (n, t) { msg.textContent = "Trazendo seus dados… " + n + " de " + t; });
     try { await D.doc("migra/" + novo).set({ de: o.de, em: new Date().toISOString(), itens: r.feito }); } catch (e) {}
@@ -99,5 +105,10 @@
   }
   setInterval(function () { try { cartaoDev(); } catch (e) {} }, 1200);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkPessoa); else linkPessoa();
-  window.economoTrazerMeus = function () { lerArquivo(function (o) { var m = { set textContent(t) { try { window.toast ? toast(t) : 0; } catch (e) {} } }; trazerMeus(o, m); }); };
+  window.economoTrazerMeus = function () {
+    var box = document.getElementById("ecoMigAviso");
+    if (!box) { box = el('<div id="ecoMigAviso" role="status" style="position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:99999;background:#0f3d2e;color:#fff;padding:14px 16px;border-radius:14px;font:600 15px/1.4 Figtree,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)"></div>'); document.body.appendChild(box); }
+    box.hidden = true;
+    lerArquivo(function (o) { box.hidden = false; trazerMeus(o, box).catch(function () { box.textContent = "Não deu certo agora. Tente de novo."; }); });
+  };
 })();

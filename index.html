@@ -271,6 +271,7 @@ header>div:first-child{min-width:0}
   <h3 class="cfgSec">Sobre</h3>
   <p class="pmeta appVer" style="margin:0 4px 8px">Versão do app: <b>19/12 15h05</b></p>
   <div class="cfgList">
+    <button class="cfgRow" id="levarNovo" type="button"><span class="ci2 g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="ct">Trazer meus dados do app antigo</span><span class="chev">›</span></button>
     <button class="cfgRow" data-termos><span class="ci2 b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg></span><span class="ct">Termos de uso e privacidade</span><span class="chev">›</span></button>
     <div class="cfgRow pfo"><span class="ci2 g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span><span class="ct">Compartilhar preços dos cupons<small>Sem seu nome. Ajuda a cidade toda a comparar preços.</small></span><button class="tg" role="switch" id="cfgShare" aria-label="Compartilhar preços dos cupons"></button></div>
     <button class="cfgRow pfo" id="cfgDados"><span class="ci2 k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="ct">Seus dados e privacidade<small>Baixar ou apagar seus dados (LGPD)</small></span><span class="chev">›</span></button>
@@ -2411,6 +2412,22 @@ function renderDados(){$("#pvWhen").textContent=demo?"Modo de exemplo: nada é s
 function renderFin(){if(typeof onbTick==="function")setTimeout(onbTick,0);renderVale();renderResumo();renderReserva();renderOnde();renderConta();renderRenda();renderCartao();renderDados()}
 function setPriv(v){document.body.classList.toggle("priv",v);try{localStorage.setItem(LSF.priv,v?"1":"")}catch(e){}renderDados();try{uiSalvar({priv:!!v})}catch(e){}}
 try{if(localStorage.getItem(LSF.priv))document.body.classList.add("priv")}catch(e){}
+// ---------- LEVAR OS DADOS PARA O APP NOVO (fora do Claude) ----------
+$("#levarNovo").addEventListener("click",async()=>{if(window.economoTrazerMeus){economoTrazerMeus();return}const b=$("#levarNovo"),tx=b.querySelector(".ct");if(b.disabled)return;
+  if(!dbR||!uid){toast("Abra o app logado na sua conta do Claude para levar os seus dados.");return}
+  b.disabled=true;tx.textContent="Juntando os seus dados…";
+  try{const base="data/users/"+uid,docs={},pub={},nomes=["compras","carrinho","lista","renda","faturas","contas","extratos","fotos","config","folhetos","pendentes","abastecidas","anotados"];
+    const cols=new Set(["","lists/perfis","lists/conta","lists/config"]),ids=(perfis||[]).map(p=>p.id);if(!ids.includes("p0"))ids.push("p0");
+    for(const id of ids)for(const n of nomes)cols.add(id==="p0"?(n==="compras"?"":"lists/"+n):"lists/"+id+"_"+n);
+    for(const c of cols){try{const q=await dbR.collection(c?base+"/"+c:base).get();for(const d of q.docs)docs[(c?c+"/":"")+d.id]=mut(d.data())}catch(e){}}
+    for(const c of["mercados","precos","usuarios","sugestoes","folhetos","cadastros","diretorio","feed","feedimg","rcom","rcomimg","play"]){try{const x=await dbR.doc(c+"/"+uid).get();if(x&&x.exists)pub[c]=mut(x.data())}catch(e){}}
+    const n=Object.keys(docs).length,data=JSON.stringify({tipo:"economo-pessoal",de:uid,em:new Date().toISOString(),docs,pub});
+    const nome="economo-meus-dados-"+today()+".json";let ok=false;
+    try{const dl=window.claude&&claude.use?await claude.use("downloads"):null;if(dl){await dl.save({filename:nome,data});ok=true}}catch(e){}
+    if(!ok){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+    toast(`Pronto: ${n} itens salvos no arquivo ${nome}. Agora abra o app novo e toque em "Trazer meus dados".`)}
+  catch(er){toast("Não consegui juntar os dados agora. Tente de novo.")}
+  finally{b.disabled=false;tx.textContent="Levar meus dados para o app novo"}});
 $("#pvHide").addEventListener("click",()=>setPriv(!document.body.classList.contains("priv")));
 $("#pvExp").addEventListener("click",async()=>{const data=JSON.stringify({exportadoEm:today(),consentimento:consent,renda:rendas,vale,faturas,extratos,contasFixas:contas,compras:buys},null,2);
   let ok=false;try{const dl=window.claude&&claude.use?await claude.use("downloads"):null;if(dl){await dl.save({filename:"minhas-compras-dados-"+today()+".json",data});ok=true}}catch(e){}
@@ -3102,7 +3119,7 @@ async function registrarUso(){if(!db||!uid)return;if(document.body.classList.con
   const dias=[...new Set([...(Array.isArray(cur.dias)?cur.dias:[]),today()])].sort().slice(-90);if(cur.ultimo===today()&&cur.pf===pf&&cur.pj===pj&&cur.versao===APPV&&Array.isArray(cur.dias)&&cur.dias.includes(today()))return;await ref.set({...cur,criado:cur.criado||today(),ultimo:today(),pf,pj,versao:APPV,dias})}catch(e){}}
 
 // ---------- PAINEL DO DESENVOLVEDOR ----------
-const APPV="2026.12.22.1215";
+const APPV="2026.12.22.2220";
 const NOVIDADES=[["11/12","Entrada separada: pessoa física ou estabelecimento, cada um com seus perfis e PIN"],["11/12","Área do estabelecimento: painel, produtos, promoções, folheto com fotos e loja"],["11/12","Tela Hoje, onde comprar mais barato, preços da comunidade, despensa, avisos de preço, trocas e retrato do mês"],["11/12","Vale-alimentação, extrato da conta corrente com cruzamento, cidade da compra"],["11/12","Renda, fatura, reserva de emergência, perfis com PIN, pedido de entrega pelo WhatsApp"]];
 let devOk=false,devUsers=[];
 async function devPinHash(pin){return pinHash("dev",pin)}
