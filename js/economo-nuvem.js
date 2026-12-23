@@ -244,7 +244,8 @@
   };
 
   /* ---------- inteligência artificial (Gemini pelo Firebase) ---------- */
-  var MODELOS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"], fazModelo = null, modeloBom = 0;
+  var MODELOS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.8-flash"], fazModelo = null, modeloBom = 0;
+  try { var mb = localStorage.getItem("eco.iaModelo"); if (mb && MODELOS.indexOf(mb) > 0) { MODELOS.splice(MODELOS.indexOf(mb), 1); MODELOS.unshift(mb); } } catch (e) {}
   function blobParaParte(b) {
     if (typeof b === "string") { var m = b.match(/^data:([^;]+);base64,(.*)$/); return Promise.resolve(m ? { inlineData: { mimeType: m[1], data: m[2] } } : b); }
     return new Promise(function (ok, erro) {
@@ -265,22 +266,26 @@
       var partes = [String(prompt)];
       var imgs = (o && o.images) || [];
       for (var i = 0; i < imgs.length; i++) partes.push(await blobParaParte(imgs[i]));
-      var ultimo;
+      var ultimo, limites = 0;
       for (var k = modeloBom; k < MODELOS.length; k++) {
         try {
           var r = await fazModelo(MODELOS[k], true).generateContent(partes);
-          modeloBom = k;
+          modeloBom = k; try { localStorage.setItem("eco.iaModelo", MODELOS[k]); } catch (e) {}
           var t = r.response.text();
           try { return limpaJson(t); } catch (e) { throw Object.assign(new Error("json"), { text: t }); }
         } catch (e) {
+          if (e && e.text) throw e;
           ultimo = e;
           var msg = String((e && (e.message || e.code)) || "");
-          if (e && e.text) throw e;
-          if (/429|quota|RESOURCE_EXHAUSTED|rate/i.test(msg)) throw Object.assign(new Error("limite"), { code: "rate_limited" });
-          if (/404|not found|not supported|is not available|NOT_FOUND/i.test(msg)) continue;
-          throw e;
+          try { console.warn("IA", MODELOS[k], msg.slice(0, 300)); localStorage.setItem("eco.iaErro", MODELOS[k] + ": " + msg.slice(0, 300)); } catch (x) {}
+          // limite de uso ou modelo fora do plano grátis: tenta o próximo modelo
+          if (/429|quota|RESOURCE_EXHAUSTED|rate/i.test(msg)) { limites++; continue; }
+          if (/404|not found|not supported|is not available|NOT_FOUND|403|PERMISSION|billing/i.test(msg)) continue;
+          throw Object.assign(e, { detalhe: msg.slice(0, 160) });
         }
       }
+      modeloBom = 0;
+      if (limites) throw Object.assign(new Error("limite"), { code: "rate_limited", detalhe: String((ultimo && ultimo.message) || "").slice(0, 160) });
       throw ultimo || new Error("sem modelo");
     }
   };
