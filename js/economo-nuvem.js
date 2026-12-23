@@ -332,12 +332,12 @@
     if (st === 403 && /billing|free tier/i.test(corpo)) return { tipo: "modelo", st: st };
     if (!st && ((typeof navigator !== "undefined" && navigator.onLine === false) || /Failed to fetch|NetworkError|Load failed|network|ERR_INTERNET|ERR_NAME|offline/i.test(corpo))) return { tipo: "rede", st: 0 };
     if (st === 400) return { tipo: "entrada", st: st };
-    if (st === 401 || st === 403) return { tipo: "permissao", st: st };
+    if (st === 401 || st === 403) return { tipo: "permissao", st: st, ac: /app\s*check/i.test(corpo), chave: /API[_ ]?key|referer|API_KEY/i.test(corpo) };
     if (st >= 500) return { tipo: "servidor", st: st };
     return { tipo: "outro", st: st };
   }
   var CODIGO = { limite: "rate_limited", rede: "offline", entrada: "bad_input", permissao: "ia_bloqueada", servidor: "ia_fora", modelo: "ia_fora", outro: "ia_erro" };
-  function erroCurto(t) { return t.tipo === "rede" ? "sem internet" : t.st ? "erro " + t.st : "erro"; }
+  function erroCurto(t) { return t.tipo === "rede" ? "sem internet" : t.st ? "erro " + t.st + (t.ac ? " (App Check ligado no Firebase)" : t.chave ? " (restrição da chave)" : "") : "erro"; }
   function blobParaParte(b) {
     if (typeof b === "string") { var m = b.match(/^data:([^;]+);base64,(.*)$/); return Promise.resolve(m ? { inlineData: { mimeType: m[1], data: m[2] } } : b); }
     return new Promise(function (ok, erro) {
