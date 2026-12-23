@@ -111,7 +111,7 @@
     var L; try { L = await pedidosJuntar(); } catch (e) { return; }
     var ok = 0;
     for (var p of L) {
-      if (p.invalido || p.jaJuntado || p.prova !== "confere" || (p.outros && p.outros.length)) continue;
+      if (p.invalido || p.jaJuntado || p.prova !== "confere" || (p.outros && p.outros.length) || p.itens < 0) continue;   // itens < 0: conta antiga de várias pessoas, não junta
       try { await juntarUm(p); ok++; } catch (e) {}
     }
     if (ok) box.innerHTML = '<p class="pmeta" style="margin-top:10px">' + ok + (ok === 1 ? " conta que veio" : " contas que vieram") + ' do app antigo foi atualizada: a loja e os preços passaram para a conta nova da mesma pessoa.</p>';
@@ -157,6 +157,8 @@
     if (!u || !D) { msg.textContent = "Entre na sua conta primeiro."; return; }
     if (!o || o.tipo !== "economo-pessoal" || !o.de || !o.docs) { msg.textContent = "Esse não é o arquivo certo. Use o arquivo que o app antigo baixou (economo-meus-dados…)."; return; }
     var novo = u.uid, base = "data/users/" + novo, tarefas = [];
+    // Arquivo de uma conta antiga usada por várias pessoas (vários perfis de pessoa): traz só o perfil escolhido
+    if (perfisDoArquivo(o).filter(function (p) { return p.tipo === "pf"; }).length > 1) return trazerUmPerfil(o, msg, u);
     Object.keys(o.docs).forEach(function (rel) { tarefas.push([base + "/" + rel, trocaId(o.docs[rel], o.de, novo)]); });
     for (var c of Object.keys(o.pub || {})) {
       if (PUBLICAS.indexOf(c) < 0) continue;
@@ -190,6 +192,119 @@
     } catch (e) {}
     msg.textContent = "Pronto! Seus dados chegaram. Abrindo o app…";
     setTimeout(function () { location.reload(); }, 1500);
+  }
+  /* ---------- conta antiga com vários perfis (ex.: a família usava a mesma conta) ---------- */
+  var NOMES = ["compras", "carrinho", "lista", "renda", "faturas", "contas", "extratos", "fotos", "config", "folhetos", "pendentes", "abastecidas", "anotados"];
+  function perfisDoArquivo(o) {
+    var L = [], cont = {};
+    Object.keys(o.docs).forEach(function (rel) {
+      var c = rel.match(/^lists\/([^/_]+)_compras\/[^/]+$/); if (c) { cont[c[1]] = (cont[c[1]] || 0) + 1; return; }
+      if (/^[^/]+$/.test(rel)) cont.p0 = (cont.p0 || 0) + 1;
+    });
+    Object.keys(o.docs).forEach(function (rel) {
+      var m = rel.match(/^lists\/perfis\/([^/]+)$/); if (!m) return;
+      var d = o.docs[rel] || {};
+      L.push({ id: m[1], nome: String(d.nome || (m[1] === "p0" ? "Principal" : "Perfil")), tipo: d.tipo === "pj" ? "pj" : "pf", foto: d.foto || "", cor: d.cor || "", n: cont[m[1]] || 0 });
+    });
+    if (!L.some(function (p) { return p.id === "p0"; }) && cont.p0) L.unshift({ id: "p0", nome: "Principal", tipo: "pf", foto: "", cor: "", n: cont.p0 });
+    return L;
+  }
+  // a que perfil (do arquivo) pertence um caminho; null = da conta (cadastro, lista de perfis…)
+  function donoDoCaminho(rel) {
+    if (/^[^/]+$/.test(rel)) return { pid: "p0", n: "compras", id: rel };
+    var m = rel.match(/^lists\/([^/]+)\/([^/]+)$/); if (!m) return null;
+    if (m[1] === "perfis" || m[1] === "conta") return null;
+    if (NOMES.indexOf(m[1]) >= 0) return { pid: "p0", n: m[1], id: m[2] };
+    var k = m[1].indexOf("_"); if (k < 1) return null;
+    var pid = m[1].slice(0, k), n = m[1].slice(k + 1);
+    return NOMES.indexOf(n) >= 0 ? { pid: pid, n: n, id: m[2] } : null;
+  }
+  function caminho(base, pid, n, id) {
+    if (pid === "p0") return n === "compras" ? base + "/" + id : base + "/lists/" + n + "/" + id;
+    return base + "/lists/" + pid + "_" + n + "/" + id;
+  }
+  function estavel(x) {
+    if (x === null || typeof x !== "object") return JSON.stringify(x);
+    if (Array.isArray(x)) return "[" + x.map(estavel).join(",") + "]";
+    return "{" + Object.keys(x).sort().map(function (k) { return JSON.stringify(k) + ":" + estavel(x[k]); }).join(",") + "}";
+  }
+  function escolherPerfil(lista) {
+    return new Promise(function (ok) {
+      var pf = lista.filter(function (p) { return p.tipo === "pf"; });
+      var bx = el('<div id="ecoMigEsc" role="dialog" aria-modal="true" aria-labelledby="ecoMigEscT" style="position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;font:16px/1.45 Figtree,system-ui,sans-serif">' +
+        '<div style="background:#fff;color:#1d1f1c;width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))">' +
+        '<h2 id="ecoMigEscT" style="font:800 21px/1.2 Nunito,system-ui,sans-serif;margin:0 0 6px">Qual destes perfis é o seu?</h2>' +
+        '<p style="margin:0 0 14px;color:#555">No app antigo, a mesma conta tinha várias pessoas. Escolha só o seu: as compras, a renda, a fatura, a foto e os pontos dele vêm para o seu perfil aqui. Os perfis das outras pessoas ficam de fora.</p>' +
+        '<div id="ecoMigEscL"></div>' +
+        '<button type="button" id="ecoMigEscN" style="width:100%;min-height:48px;margin-top:6px;border-radius:12px;border:1.5px solid #ccc;background:#fff;font:700 16px Figtree,system-ui,sans-serif">Cancelar</button></div></div>');
+      var L = bx.querySelector("#ecoMigEscL");
+      pf.forEach(function (p) {
+        var b = document.createElement("button"); b.type = "button";
+        b.style.cssText = "display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0 0 10px;padding:10px 12px;border-radius:14px;border:1.5px solid #d9dcd6;background:#f7f8f5;text-align:left;font:700 17px Figtree,system-ui,sans-serif;color:#1d1f1c;cursor:pointer";
+        var av = document.createElement("span");
+        av.style.cssText = "flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;background:" + (p.cor || "#1A7A43") + " center/cover no-repeat";
+        if (/^data:image\//.test(p.foto)) av.style.backgroundImage = 'url("' + p.foto.replace(/"/g, "") + '")'; else av.textContent = (p.nome.trim()[0] || "?").toUpperCase();
+        var tx = document.createElement("span"); tx.innerHTML = esc(p.nome) + '<small style="display:block;font-weight:500;color:#666;font-size:14px">' + p.n + (p.n === 1 ? " compra" : " compras") + "</small>";
+        b.appendChild(av); b.appendChild(tx);
+        b.addEventListener("click", function () { bx.remove(); ok(p); });
+        L.appendChild(b);
+      });
+      bx.querySelector("#ecoMigEscN").addEventListener("click", function () { bx.remove(); ok(null); });
+      document.body.appendChild(bx);
+    });
+  }
+  async function trazerUmPerfil(o, msg, u) {
+    var D = db(), novo = u.uid, base = "data/users/" + novo;
+    var lista = perfisDoArquivo(o), ids = {};
+    lista.forEach(function (p) { ids[p.id] = true; });
+    msg.textContent = "Escolha qual perfil é o seu.";
+    var esc0 = await escolherPerfil(lista);
+    if (!esc0) { msg.textContent = "Nada foi trazido."; return; }
+    var dest = "p0"; try { dest = sessionStorage.getItem("minhasCompras.pidSessao") || "p0"; } catch (e) {}
+    if (ids[dest] && dest !== "p0") dest = "p0";   // o perfil aberto agora não pode ser um dos que vieram do arquivo
+    msg.textContent = "Arrumando… não feche o app.";
+    var apagar = [], gravar = [];
+    // 1) tira desta conta as cópias que uma vinda anterior deste mesmo arquivo deixou e que não são do perfil escolhido
+    //    (perfis e dados das outras pessoas). Os originais continuam no app antigo e no arquivo.
+    for (var rel of Object.keys(o.docs)) {
+      var pm = rel.match(/^lists\/perfis\/([^/]+)$/);
+      if (pm) { if (pm[1] !== dest && pm[1] !== "p0") apagar.push({ p: base + "/" + rel }); continue; }
+      var dn = donoDoCaminho(rel); if (!dn) continue;
+      if (dn.pid !== "p0") { if (dn.pid !== dest) apagar.push({ p: base + "/" + rel }); continue; }
+      // dados do "Principal" antigo (de outra pessoa) que caíram no seu perfil principal saem
+
+      //    (ajustes de tela, "config", só saem se estiverem iguaizinhos ao arquivo: podem ser os seus de agora)
+      if (esc0.id !== "p0" && dest === "p0") apagar.push(dn.n === "config" ? { p: base + "/" + rel, igual: trocaId(o.docs[rel], o.de, novo) } : { p: base + "/" + rel });
+    }
+    // 2) os dados do perfil escolhido vão para o perfil aberto agora
+    for (var rel2 of Object.keys(o.docs)) {
+      var d2 = donoDoCaminho(rel2); if (!d2 || d2.pid !== esc0.id) continue;
+      gravar.push([caminho(base, dest, d2.n, d2.id), trocaId(o.docs[rel2], o.de, novo)]);
+    }
+    var destinos = {}; gravar.forEach(function (g) { destinos[g[0]] = true; });
+    apagar = apagar.filter(function (a) { return !destinos[a.p]; });
+    var r1 = await emLotes(apagar, async function (a) {
+      if (a.igual !== undefined) {
+        var x = await D.doc(a.p).get(); if (!x.exists) return;
+        if (estavel(x.data()) !== estavel(a.igual)) return;    // mudou depois de vir: é da pessoa, fica
+      }
+      await D.doc(a.p).delete();
+    }, function (n, t) { msg.textContent = "Arrumando… " + n + " de " + t; });
+    var r2 = await emLotes(gravar, function (g) { return D.doc(g[0]).set(g[1]); }, function (n, t) { msg.textContent = "Trazendo o seu perfil… " + n + " de " + t; });
+    // 3) a foto e a cor do perfil antigo vão para o seu perfil (o nome e o PIN de agora ficam)
+    try {
+      var pp = await D.doc(base + "/lists/perfis/" + dest).get(), atual = pp.exists ? (pp.data() || {}) : { id: dest, nome: esc0.nome };
+      var mud = Object.assign({}, atual);
+      if (esc0.foto && !atual.foto) mud.foto = esc0.foto;
+      if (esc0.cor && !atual.cor) mud.cor = esc0.cor;
+      if (estavel(mud) !== estavel(atual)) await D.doc(base + "/lists/perfis/" + dest).set(mud);
+    } catch (e) {}
+    if (r1.falhas || r2.falhas) { msg.textContent = (r1.falhas + r2.falhas) + " itens não vieram. Toque de novo em Trazer meus dados e escolha o mesmo perfil."; return; }
+    // a conta antiga era de várias pessoas: marca para o painel NÃO juntar essa conta antiga com esta
+    try { var mg = await raw().doc("migra/" + novo).get(); if (mg.exists) { var md = mg.data() || {}; if (!md.juntado) await raw().doc("migra/" + novo).set(Object.assign({}, md, { itens: -1 })); } } catch (e) {}
+    try { sessionStorage.setItem("minhasCompras.pidSessao", dest); } catch (e) {}
+    msg.textContent = "Pronto! O seu perfil chegou com " + esc0.n + (esc0.n === 1 ? " compra" : " compras") + ". Abrindo o app…";
+    setTimeout(function () { location.reload(); }, 1800);
   }
   function linkPessoa() {
     var sub = document.getElementById("cadSub");
