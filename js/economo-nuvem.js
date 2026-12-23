@@ -90,6 +90,45 @@
     }, 1000);
   }
 
+  /* ---------- termos de uso: aceitar uma vez (e de novo quando mudarem) ---------- */
+  var TERMOS_V = 1;
+  function pedirTermos(u) {
+    var ref = docRef("usuarios/" + u.uid);
+    return ref.get().then(function (s) {
+      var cur = (s.exists && s.data()) || {};
+      if (cur.termos && cur.termos.v >= TERMOS_V) return;
+      return new Promise(function (ok) { mostrarTermos(function () {
+        return ref.get().then(function (s2) {
+          var c2 = (s2.exists && s2.data()) || {};
+          c2.termos = { v: TERMOS_V, em: new Date().toISOString() };
+          return ref.set(c2);
+        }).then(ok);
+      }); });
+    }, function () { /* sem internet: segue e pergunta na próxima vez */ });
+  }
+  function mostrarTermos(aceitar) {
+    function monta() {
+      var fonte = document.querySelector("#termScr .privTxt");
+      if (!document.body || !fonte || !fonte.children.length) { setTimeout(monta, 200); return; }
+      montarTela(); tela.hidden = false;
+      var bx = tela.querySelector(".bx");
+      bx.innerHTML = '<h1 id="ecoTit" style="font-size:28px">Termos de uso e privacidade</h1>' +
+        '<p>Para usar o Ecônomo, leia e aceite como o app cuida dos seus dados.</p>' +
+        '<div style="background:#fff;color:#1d1f1c;border-radius:14px;padding:14px 16px 4px;max-height:52vh;overflow:auto;font-size:14px;line-height:1.5"><ul style="padding-left:18px;margin:0">' + fonte.innerHTML + '</ul></div>' +
+        '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;font-weight:600"><input type="checkbox" id="ecoTOk" style="width:22px;height:22px;min-height:0;margin:1px 0 0;flex:none"> Li e aceito os termos de uso e a política de privacidade.</label>' +
+        '<button class="p" id="ecoTGo" type="button" disabled>Aceitar e continuar</button>' +
+        '<button class="lk" id="ecoTSai" type="button">Agora não (sair)</button><div class="er" id="ecoTEr" role="status"></div>';
+      var ck = document.getElementById("ecoTOk"), go = document.getElementById("ecoTGo");
+      ck.addEventListener("change", function () { go.disabled = !ck.checked; });
+      go.addEventListener("click", function () {
+        go.disabled = true;
+        aceitar().then(function () { tela.remove(); tela = null; }, function () { go.disabled = false; document.getElementById("ecoTEr").textContent = "Não consegui salvar agora. Confira a internet e toque de novo."; });
+      });
+      document.getElementById("ecoTSai").addEventListener("click", function () { auth.signOut().then(function () { location.reload(); }); });
+    }
+    monta();
+  }
+
   var ERR = {
     "auth/invalid-email": "Esse e-mail não parece certo. Confira.",
     "auth/missing-password": "Digite a senha.",
@@ -179,7 +218,7 @@
       if (tela) tela.hidden = true;
       guardarEmail(u);
       preencherEmail(u);
-      if (resolveUser) { var r = resolveUser; resolveUser = null; r(u); }
+      if (resolveUser) { var r = resolveUser; resolveUser = null; pedirTermos(u).then(function () { r(u); }); }
       else if (window.__ecoUid && window.__ecoUid !== u.uid) location.reload();
       window.__ecoUid = u.uid;
     } else {
