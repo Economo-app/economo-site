@@ -16,7 +16,7 @@
 
   var CHAVE_SITE = "6Lcsyk4uAAAAADfUTE3n_m3D2uuO1QL70zWjVEP_"; // reCAPTCHA v3 (pública): proteção contra uso indevido
   firebase.initializeApp(CFG);
-  try { if (firebase.appCheck) firebase.appCheck().activate(CHAVE_SITE, true); } catch (e) {}
+  /* App Check desligado até a chave nova ser conferida */
   var auth = firebase.auth();
   var fs = firebase.firestore();
   try { fs.settings({ ignoreUndefinedProperties: true, experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) {}
@@ -264,7 +264,7 @@
     limits: function () { return Promise.resolve({ images: true }); },
     json: async function (prompt, o) {
       if (!window.EcoIA) throw Object.assign(new Error("ia indisponível"), { code: "not_available" });
-      if (!fazModelo) fazModelo = window.EcoIA.criar(CFG, CHAVE_SITE);
+      if (!fazModelo) fazModelo = window.EcoIA.criar(CFG, "");
       var partes = [String(prompt)];
       var imgs = (o && o.images) || [];
       for (var i = 0; i < imgs.length; i++) partes.push(await blobParaParte(imgs[i]));
@@ -281,7 +281,7 @@
           var msg = String((e && (e.message || e.code)) || "");
           try { console.warn("IA", MODELOS[k], msg.slice(0, 300)); localStorage.setItem("eco.iaErro", MODELOS[k] + ": " + msg.slice(0, 300)); } catch (x) {}
           // limite de uso ou modelo fora do plano grátis: tenta o próximo modelo
-          if (/429|quota|RESOURCE_EXHAUSTED|rate/i.test(msg)) { limites++; continue; }
+          if (/\[429|RESOURCE_EXHAUSTED|quota/i.test(msg)) { limites++; continue; }
           if (/404|not found|not supported|is not available|NOT_FOUND|403|PERMISSION|billing/i.test(msg)) continue;
           throw Object.assign(e, { detalhe: msg.slice(0, 160) });
         }
