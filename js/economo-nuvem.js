@@ -229,7 +229,29 @@
       this.setAttribute("aria-label", ver ? "Esconder a senha" : "Mostrar a senha");
       this.setAttribute("aria-pressed", ver ? "true" : "false");
     });
+    // iPhone/iPad com o app aberto pelo ícone da tela de início: a janela do Google abre separada,
+    // sem acesso à memória do app, e o login dá erro ("Unable to save initial state"). Nesse caso, explica
+    // e usa e-mail e senha (quem criou a conta pelo Google cria uma senha pelo "Esqueci a senha": é a mesma conta).
+    var IOS_ICONE = (navigator.standalone === true) ||
+      (/iPhone|iPad|iPod/.test(navigator.userAgent) && window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+    if (IOS_ICONE) {
+      var aviso = document.createElement("p");
+      aviso.id = "ecoIosAviso";
+      aviso.style.cssText = "margin:10px 0 0;font-size:14px;opacity:.9";
+      aviso.textContent = "No iPhone, pelo ícone da tela de início, entre com e-mail e senha.";
+      $("ecoG").insertAdjacentElement("afterend", aviso);
+    }
+    document.addEventListener("visibilitychange", function () {
+      // voltou de outra janela (ex.: a do Google) sem terminar o login: libera os botões
+      if (document.visibilityState === "visible" && !auth.currentUser && $("ecoG") && $("ecoG").disabled)
+        setTimeout(function () { if (!auth.currentUser && $("ecoG").disabled) { ocupado(false); $("ecoEr").textContent = "O login com o Google não terminou. Toque de novo ou entre com e-mail e senha."; } }, 2500);
+    });
     $("ecoG").addEventListener("click", function () {
+      if (IOS_ICONE) {
+        $("ecoEr").textContent = "Pelo ícone da tela de início do iPhone, o Google não deixa entrar. Digite o seu e-mail e uma senha abaixo. Primeira vez? Toque em Criar conta. Já entrou antes pelo Google? Digite o mesmo e-mail e toque em Esqueci a senha para criar uma senha: é a mesma conta, com todos os seus dados.";
+        try { $("ecoE").focus(); } catch (e) {}
+        return;
+      }
       $("ecoEr").textContent = ""; ocupado(true);
       var prov = new firebase.auth.GoogleAuthProvider();
       prov.setCustomParameters({ prompt: "select_account" });
