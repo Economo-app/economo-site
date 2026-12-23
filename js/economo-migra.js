@@ -99,29 +99,24 @@
         '<button class="btn sm" type="button" data-ecosim="' + i + '">Sim, juntar</button> <button class="btn sm ghost" type="button" data-econao="' + i + '">Cancelar</button></div>') +
       '<p class="pmeta" data-ecomsg="' + i + '" role="status" style="margin-top:6px"></p></div>';
   }
+  // Sem botão "Juntar": quando o dono abre o painel, as contas que trouxeram os dados do app antigo
+  // e cujo e-mail confirmado é o mesmo do cadastro antigo passam a loja/preços para a conta nova sozinhas
+  // (com cópia de segurança). Qualquer outro caso fica parado, sem mexer em nada.
+  // Só liga depois que as regras novas do banco estiverem coladas no Firebase.
+  var JUNTAR_AUTO = false;
   async function mostrarPedidos(box) {
     if (!box) return;
-    box.innerHTML = '<p class="pmeta">Procurando contas para juntar…</p>';
-    var L; try { L = await pedidosJuntar(); } catch (e) { box.innerHTML = '<p class="pmeta">Não consegui ver as contas para juntar agora. Feche e abra o painel de novo.</p>'; return; }
-    box._pedidos = L;
-    box.innerHTML = L.length ? '<h3 style="margin:14px 0 2px;font-size:16px">Contas para juntar (' + L.length + ')</h3><p class="hint" style="margin:0">Pessoas que trouxeram os dados do app antigo. Confira e toque em "Juntar" só nas que são da mesma pessoa.</p>' + L.map(linhaPedido).join("")
-      : '<p class="pmeta" style="margin-top:10px">Nenhuma conta esperando para juntar.</p>';
+    box.innerHTML = "";
+    if (!JUNTAR_AUTO) return;
+    var L; try { L = await pedidosJuntar(); } catch (e) { return; }
+    var ok = 0;
+    for (var p of L) {
+      if (p.invalido || p.jaJuntado || p.prova !== "confere" || (p.outros && p.outros.length)) continue;
+      try { await juntarUm(p); ok++; } catch (e) {}
+    }
+    if (ok) box.innerHTML = '<p class="pmeta" style="margin-top:10px">' + ok + (ok === 1 ? " conta que veio" : " contas que vieram") + ' do app antigo foi atualizada: a loja e os preços passaram para a conta nova da mesma pessoa.</p>';
   }
-  function ligarPedidos(box) {
-    box.addEventListener("click", async function (e) {
-      var t = e.target, L = box._pedidos || [], k;
-      if ((k = t.closest("[data-ecojunta]"))) { var i = k.dataset.ecojunta; k.hidden = true; box.querySelector('[data-ecoconf="' + i + '"]').hidden = false; return; }
-      if ((k = t.closest("[data-econao]"))) { var j = k.dataset.econao; box.querySelector('[data-ecoconf="' + j + '"]').hidden = true; box.querySelector('[data-ecojunta="' + j + '"]').hidden = false; return; }
-      if ((k = t.closest("[data-ecosim]"))) {
-        var q = L[+k.dataset.ecosim], msg = box.querySelector('[data-ecomsg="' + k.dataset.ecosim + '"]');
-        if (!q || k.disabled) return;
-        box.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
-        msg.textContent = "Juntando…";
-        try { await juntarUm(q, function (t2) { msg.textContent = t2; }); msg.textContent = "Pronto: conta juntada."; setTimeout(function () { mostrarPedidos(box); }, 1200); }
-        catch (er) { msg.textContent = "Não consegui juntar agora. Nada foi perdido: toque de novo para tentar."; box.querySelectorAll("button").forEach(function (b) { b.disabled = false; }); }
-      }
-    });
-  }
+  function ligarPedidos(box) {}
   function cartaoDev() {
     var body = document.getElementById("devBody");
     if (!body || body.hidden || document.getElementById("ecoMigDev")) return;
