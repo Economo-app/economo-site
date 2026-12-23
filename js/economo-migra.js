@@ -1,4 +1,4 @@
-/* Ecônomo: trazer os dados do app antigo (o que rodava dentro do Claude).
+/* Ecônomo: trazer os dados do app antigo.
    1) Desenvolvedor: painel → "Trazer dados do app antigo" (lojas, preços, folhetos, contas...).
    2) Cada pessoa: na tela de cadastro → "Já usava o Ecônomo? Traga seus dados" (compras, renda, perfis...). */
 (function () {
@@ -8,15 +8,26 @@
   function eu() { var a = window.firebase && firebase.auth && firebase.auth(); return a && a.currentUser; }
   function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
   function trocaId(obj, de, para) { return de && para && de !== para ? JSON.parse(JSON.stringify(obj).split(de).join(para)) : obj; }
-  function lerArquivo(cb) {
+  // escolhe um arquivo .json. Avisa enquanto lê, quando a pessoa desiste e quando o arquivo é grande demais.
+  function lerArquivo(cb, msg, maxMB) {
     var i = document.createElement("input"); i.type = "file"; i.accept = ".json,application/json"; i.style.display = "none";
+    var fim = false;
+    function saiu(texto) { if (fim) return; fim = true; i.remove(); if (msg && texto !== null) msg.textContent = texto; cb(null, null, true); }
+    i.addEventListener("cancel", function () { saiu("Nenhum arquivo escolhido."); });
     i.addEventListener("change", function () {
-      var f = i.files && i.files[0]; i.remove(); if (!f) return;
+      var f = i.files && i.files[0]; if (!f) { saiu("Nenhum arquivo escolhido."); return; }
+      fim = true; i.remove();
+      if (f.size > (maxMB || 40) * 1048576) { if (msg) msg.textContent = "Esse arquivo é grande demais (" + Math.round(f.size / 1048576) + " MB). Confira se é o arquivo certo."; cb(null, f.name, true); return; }
+      if (msg) msg.textContent = "Lendo o arquivo…";
       var r = new FileReader(); r.onload = function () { var o = null; try { o = JSON.parse(r.result); } catch (e) {} cb(o, f.name); };
       r.onerror = function () { cb(null); }; r.readAsText(f);
     });
     document.body.appendChild(i); i.click();
   }
+  // um botão por vez: enquanto trabalha, fica desativado (evita duas importações seguidas)
+  function ocupar(btn, on, txt) { if (!btn) return; if (on) { btn.dataset.txt = btn.dataset.txt || btn.textContent; btn.disabled = true; if (txt) btn.textContent = txt; } else { btn.disabled = false; if (btn.dataset.txt) btn.textContent = btn.dataset.txt; } }
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function raw() { try { return firebase.firestore(); } catch (e) { return null; } }
   async function emLotes(lista, fn, prog) {
     var feito = 0, falhas = 0;
     for (var k = 0; k < lista.length; k += 6) {
@@ -27,50 +38,122 @@
   }
 
   /* ---------- 1) desenvolvedor ---------- */
-  async function juntarMigradas(msg) {
-    // quem trouxe os próprios dados deixa um aviso em migra/<id novo> = {de: id antigo}.
-    // Aqui o painel apaga as cópias antigas e troca o id antigo pelo novo nos documentos do sistema.
-    var D = db(); if (!D) return 0;
-    var s = await D.collection("migra").get(), pares = [];
-    s.docs.forEach(function (d) { var x = d.data() || {}; if (x.de && !x.juntado) pares.push({ novo: d.id, de: x.de }); });
-    if (!pares.length) return 0;
-    var sis = await D.collection("folhetos").get();
-    for (var p of pares) {
-      for (var c of PUBLICAS) { try { var o = await D.doc(c + "/" + p.de).get(); if (o.exists) await D.doc(c + "/" + p.de).delete(); } catch (e) {} }
-      for (var d of sis.docs) {
-        if (d.id.charAt(0) !== "_") continue;
-        var txt = JSON.stringify(d.data());
-        if (txt.indexOf(p.de) >= 0) { try { await D.doc("folhetos/" + d.id).set(trocaId(d.data(), p.de, p.novo)); } catch (e) {} }
-      }
-      try { var b = await D.doc("bloqueio/" + p.de).get(); if (b.exists) { await D.doc("bloqueio/" + p.novo).set(b.data()); await D.doc("bloqueio/" + p.de).delete(); } } catch (e) {}
-      await D.doc("migra/" + p.novo).set({ de: p.de, juntado: new Date().toISOString() });
+  /* Quem trouxe os próprios dados deixa migra/<id novo> = {de: id antigo, email do login, ...}.
+     Juntar = apagar as cópias antigas (id antigo) e trocar o id antigo pelo novo nos documentos do sistema.
+     NUNCA é automático: o painel mostra cada pedido com os dados para conferir e só junta quando o dono toca
+     em "Sim, juntar". Antes de apagar, guarda uma cópia de cada documento em admin/bkm-<id novo>-<n>. */
+  var minusc = function (t) { return String(t || "").trim().toLowerCase(); };
+  async function lerJson(path) { try { var x = await db().doc(path).get(); return x.exists ? (x.data() || {}) : null; } catch (e) { return null; } }
+  async function pedidosJuntar() {
+    var D = db(); if (!D) return [];
+    var s = await D.collection("migra").get(), L = [], porDe = {};
+    s.docs.forEach(function (d) { var x = d.data() || {}; if (x.de) { L.push({ novo: d.id, x: x }); (porDe[x.de] = porDe[x.de] || []).push(d.id); } });
+    var out = [];
+    for (var p of L) {
+      if (p.x.juntado) continue;
+      if (!/^u_[A-Za-z0-9_-]{8,40}$/.test(String(p.x.de || ""))) { out.push({ novo: p.novo, de: String(p.x.de || ""), invalido: true, emailNovo: p.x.email || "", verif: p.x.verificado === true, emailAntigo: "", nomeAntigo: "", nomeArquivo: p.x.nome || "", emailArquivo: "", itens: p.x.itens || 0, em: p.x.em || "", prova: "sem", outros: [], jaJuntado: true, temCadAntigo: false }); continue; }
+      var cadAntigo = await lerJson("cadastros/" + p.x.de), usNovo = await lerJson("usuarios/" + p.novo);
+      var emailNovo = p.x.email || "", verif = p.x.verificado === true;
+      var emailAntigo = (cadAntigo && cadAntigo.email) || "", nomeAntigo = (cadAntigo && cadAntigo.nome) || p.x.nome || "";
+      var outros = (porDe[p.x.de] || []).filter(function (i) { return i !== p.novo; });
+      var jaJuntado = L.some(function (q) { return q.novo !== p.novo && q.x.de === p.x.de && q.x.juntado; });
+      var prova = "sem";   // confere | diferente | sem
+      if (emailNovo && emailAntigo) prova = (verif && minusc(emailNovo) === minusc(emailAntigo)) ? "confere" : "diferente";
+      out.push({ novo: p.novo, de: p.x.de, emailNovo: emailNovo || (usNovo && usNovo.email) || "", verif: verif, emailAntigo: emailAntigo, nomeAntigo: nomeAntigo,
+        nomeArquivo: p.x.nome || "", emailArquivo: p.x.emailArquivo || "", itens: p.x.itens || 0, em: p.x.em || "", prova: prova, outros: outros, jaJuntado: jaJuntado, temCadAntigo: !!cadAntigo });
     }
-    if (msg) msg.textContent = "Juntei " + pares.length + " conta(s) que vieram do app antigo.";
-    return pares.length;
+    return out;
+  }
+  async function juntarUm(p, prog) {
+    if (!/^u_[A-Za-z0-9_-]{8,40}$/.test(String(p.de || ""))) throw new Error("pedido inválido");
+    var D = db(), R = raw(), n = 0;
+    async function copia(path, dados) { await D.doc("admin/bkm-" + p.novo + "-" + (n++)).set({ path: path, dados: dados, de: p.de, para: p.novo, em: new Date().toISOString() }); }
+    for (var c of PUBLICAS) {
+      var o = await D.doc(c + "/" + p.de).get();
+      if (o.exists) { await copia(c + "/" + p.de, o.data()); await D.doc(c + "/" + p.de).delete(); }
+      if (prog) prog("Juntando… " + c);
+    }
+    var sis = await D.collection("folhetos").get();
+    for (var d of sis.docs) {
+      if (d.id.charAt(0) !== "_") continue;
+      if (JSON.stringify(d.data()).indexOf(p.de) >= 0) { await copia("folhetos/" + d.id, d.data()); await D.doc("folhetos/" + d.id).set(trocaId(d.data(), p.de, p.novo)); }
+    }
+    var b = await D.doc("bloqueio/" + p.de).get();
+    if (b.exists) { await copia("bloqueio/" + p.de, b.data()); await D.doc("bloqueio/" + p.novo).set(b.data()); await D.doc("bloqueio/" + p.de).delete(); }
+    var atual = {}; try { var m = await R.doc("migra/" + p.novo).get(); if (m.exists) atual = m.data() || {}; } catch (e) {}
+    await R.doc("migra/" + p.novo).set(Object.assign({}, atual, { juntado: new Date().toISOString(), copias: n }));
+  }
+  function linhaPedido(p, i) {
+    var aviso = p.invalido ? '<b style="color:#b91c1c">Pedido inválido: não aponta para uma conta do app antigo. Não dá para juntar.</b>' : p.jaJuntado ? '<b style="color:#b45309">Esse cadastro antigo já foi juntado com outra conta. Não dá para juntar de novo.</b>'
+      : p.prova === "confere" ? '<b style="color:#15803d">Confere: o e-mail do login (confirmado) é o mesmo do cadastro antigo.</b>'
+      : p.prova === "diferente" ? '<b style="color:#b91c1c">Atenção: o e-mail do login não é o mesmo do cadastro antigo' + (p.verif ? "" : " (ou não está confirmado)") + '. Só junte se você tiver certeza de que é a mesma pessoa.</b>'
+      : '<b style="color:#b45309">Não dá para conferir: ' + (p.temCadAntigo ? "o cadastro antigo não tem e-mail" : "o cadastro antigo não está aqui (traga o arquivo do app antigo primeiro)") + '. Só junte se você tiver certeza.</b>';
+    return '<div class="ecoMigP" style="border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 12px;margin-top:8px">' +
+      '<div>E-mail novo: <b>' + esc(p.emailNovo || "não informado") + '</b>' + (p.emailNovo ? (p.verif ? " (confirmado)" : " (não confirmado)") : "") + '</div>' +
+      '<div>Cadastro antigo: <b>' + esc(p.nomeAntigo || "sem nome") + '</b>' + (p.emailAntigo ? " · " + esc(p.emailAntigo) : "") + '</div>' +
+      (p.nomeArquivo || p.emailArquivo ? '<div class="pmeta">No arquivo da pessoa: ' + esc(p.nomeArquivo) + (p.emailArquivo ? " · " + esc(p.emailArquivo) : "") + '</div>' : "") +
+      '<div class="pmeta">' + (p.itens ? p.itens + " itens trazidos" : "") + (p.em ? " · " + esc(String(p.em).slice(0, 10).split("-").reverse().join("/")) : "") + (p.outros.length ? " · outra(s) " + p.outros.length + " conta(s) pediram o mesmo cadastro antigo" : "") + '</div>' +
+      '<div style="margin-top:6px">' + aviso + '</div>' +
+      (p.jaJuntado ? "" : '<button class="btn sm" type="button" data-ecojunta="' + i + '" style="margin-top:8px">Juntar esta conta</button>' +
+        '<div data-ecoconf="' + i + '" hidden style="margin-top:8px"><p class="hint" style="margin:0 0 6px">Juntar apaga as cópias antigas (fica uma cópia de segurança no painel) e passa as lojas, preços e liberações para a conta nova. Confirma?</p>' +
+        '<button class="btn sm" type="button" data-ecosim="' + i + '">Sim, juntar</button> <button class="btn sm ghost" type="button" data-econao="' + i + '">Cancelar</button></div>') +
+      '<p class="pmeta" data-ecomsg="' + i + '" role="status" style="margin-top:6px"></p></div>';
+  }
+  async function mostrarPedidos(box) {
+    if (!box) return;
+    box.innerHTML = '<p class="pmeta">Procurando contas para juntar…</p>';
+    var L; try { L = await pedidosJuntar(); } catch (e) { box.innerHTML = '<p class="pmeta">Não consegui ver as contas para juntar agora. Feche e abra o painel de novo.</p>'; return; }
+    box._pedidos = L;
+    box.innerHTML = L.length ? '<h3 style="margin:14px 0 2px;font-size:16px">Contas para juntar (' + L.length + ')</h3><p class="hint" style="margin:0">Pessoas que trouxeram os dados do app antigo. Confira e toque em "Juntar" só nas que são da mesma pessoa.</p>' + L.map(linhaPedido).join("")
+      : '<p class="pmeta" style="margin-top:10px">Nenhuma conta esperando para juntar.</p>';
+  }
+  function ligarPedidos(box) {
+    box.addEventListener("click", async function (e) {
+      var t = e.target, L = box._pedidos || [], k;
+      if ((k = t.closest("[data-ecojunta]"))) { var i = k.dataset.ecojunta; k.hidden = true; box.querySelector('[data-ecoconf="' + i + '"]').hidden = false; return; }
+      if ((k = t.closest("[data-econao]"))) { var j = k.dataset.econao; box.querySelector('[data-ecoconf="' + j + '"]').hidden = true; box.querySelector('[data-ecojunta="' + j + '"]').hidden = false; return; }
+      if ((k = t.closest("[data-ecosim]"))) {
+        var q = L[+k.dataset.ecosim], msg = box.querySelector('[data-ecomsg="' + k.dataset.ecosim + '"]');
+        if (!q || k.disabled) return;
+        box.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+        msg.textContent = "Juntando…";
+        try { await juntarUm(q, function (t2) { msg.textContent = t2; }); msg.textContent = "Pronto: conta juntada."; setTimeout(function () { mostrarPedidos(box); }, 1200); }
+        catch (er) { msg.textContent = "Não consegui juntar agora. Nada foi perdido: toque de novo para tentar."; box.querySelectorAll("button").forEach(function (b) { b.disabled = false; }); }
+      }
+    });
   }
   function cartaoDev() {
     var body = document.getElementById("devBody");
     if (!body || body.hidden || document.getElementById("ecoMigDev")) return;
     var bar = body.querySelector(".devBar");
     var c = el('<div class="paper" id="ecoMigDev" style="margin:12px 0"><h2>Trazer dados do app antigo</h2>' +
-      '<p class="hint">Use uma vez: escolha o arquivo <b>economo-dados-app-antigo.json</b> que o Claude te mandou. Ele traz lojas, preços, folhetos, contas e cadastros. Nada do que já está aqui é apagado.</p>' +
-      '<button class="btn" type="button" id="ecoMigDevGo" style="width:100%">Escolher o arquivo</button><p class="pmeta" id="ecoMigDevMsg" role="status" style="margin-top:8px"></p></div>');
+      '<p class="hint">Use uma vez: escolha o arquivo <b>economo-dados-app-antigo.json</b>, feito no app antigo. Ele traz lojas, preços, folhetos, contas e cadastros. Nada do que já está aqui é apagado.</p>' +
+      '<button class="btn" type="button" id="ecoMigDevGo" style="width:100%">Escolher o arquivo</button><p class="pmeta" id="ecoMigDevMsg" role="status" style="margin-top:8px"></p>' +
+      '<div id="ecoMigLista"></div></div>');
     if (bar && bar.nextSibling) body.insertBefore(c, bar.nextSibling); else body.appendChild(c);
-    var msg = c.querySelector("#ecoMigDevMsg");
-    c.querySelector("#ecoMigDevGo").addEventListener("click", function () {
-      lerArquivo(async function (o) {
-        if (!o || o.tipo !== "economo-semente" || !o.docs) { msg.textContent = "Esse não é o arquivo certo. Escolha o economo-dados-app-antigo.json."; return; }
-        var D = db(), lista = Object.keys(o.docs), pulados = 0;
-        msg.textContent = "Trazendo… 0 de " + lista.length;
-        var r = await emLotes(lista, async function (p) {
-          if (p === "admin/config") { var x = await D.doc(p).get(); if (x.exists) { pulados++; return; } }
-          await D.doc(p).set(o.docs[p]);
-        }, function (n, t) { msg.textContent = "Trazendo… " + n + " de " + t; });
-        msg.textContent = "Pronto: " + (r.feito - pulados) + " itens trazidos" + (r.falhas ? ", " + r.falhas + " não foram (tente de novo)" : "") + ". Feche e abra o app para ver tudo.";
-        juntarMigradas(null).catch(function () {});
-      });
+    var msg = c.querySelector("#ecoMigDevMsg"), btn = c.querySelector("#ecoMigDevGo"), lista = c.querySelector("#ecoMigLista");
+    ligarPedidos(lista);
+    btn.addEventListener("click", function () {
+      if (btn.disabled) return;
+      ocupar(btn, true, "Escolhendo o arquivo…"); msg.textContent = "";
+      lerArquivo(async function (o, nome, parou) {
+        if (parou) { ocupar(btn, false); return; }
+        if (!o || o.tipo !== "economo-semente" || !o.docs) { ocupar(btn, false); msg.textContent = "Esse não é o arquivo certo. Escolha o economo-dados-app-antigo.json."; return; }
+        ocupar(btn, true, "Trazendo…");
+        try {
+          var D = db(), lista2 = Object.keys(o.docs), pulados = 0;
+          msg.textContent = "Trazendo… 0 de " + lista2.length;
+          var r = await emLotes(lista2, async function (p) {
+            if (p === "admin/config") { var x = await D.doc(p).get(); if (x.exists) { pulados++; return; } }
+            await D.doc(p).set(o.docs[p]);
+          }, function (n, t) { msg.textContent = "Trazendo… " + n + " de " + t; });
+          msg.textContent = "Pronto: " + (r.feito - pulados) + " itens trazidos" + (r.falhas ? ", " + r.falhas + " não foram (toque de novo para tentar)" : "") + ". Feche e abra o app para ver tudo.";
+        } catch (e) { msg.textContent = "Não deu certo agora. Toque de novo para tentar."; }
+        ocupar(btn, false);
+        mostrarPedidos(lista);
+      }, msg, 200);
     });
-    juntarMigradas(null).catch(function () {});
+    mostrarPedidos(lista);
   }
 
   /* ---------- 2) cada pessoa ---------- */
@@ -89,7 +172,13 @@
     }
     msg.textContent = "Trazendo seus dados… 0 de " + tarefas.length;
     var r = await emLotes(tarefas, function (t) { return D.doc(t[0]).set(t[1]); }, function (n, t) { msg.textContent = "Trazendo seus dados… " + n + " de " + t; });
-    try { await D.doc("migra/" + novo).set({ de: o.de, em: new Date().toISOString(), itens: r.feito }); } catch (e) {}
+    // aviso para o painel juntar (só com o toque do dono). Gravado sem a "embalagem" do app para as regras do banco
+    // conferirem que o e-mail é o do login de quem gravou.
+    try {
+      var cad = o.docs["lists/conta/cadastro"] || {};
+      await raw().doc("migra/" + novo).set({ de: String(o.de).slice(0, 80), email: u.email || "", verificado: u.emailVerified === true,
+        em: new Date().toISOString(), itens: r.feito, nome: String(cad.nome || "").slice(0, 80), emailArquivo: String(cad.email || "").slice(0, 120) });
+    } catch (e) {}
     if (r.falhas) { msg.textContent = r.falhas + " itens não vieram. Toque de novo para tentar."; return; }
     msg.textContent = "Pronto! Seus dados chegaram. Abrindo o app…";
     setTimeout(function () { location.reload(); }, 1500);
@@ -97,18 +186,31 @@
   function linkPessoa() {
     var sub = document.getElementById("cadSub");
     if (!sub || document.getElementById("ecoMigEu")) return;
-    var c = el('<div id="ecoMigEu" class="cadAviso" style="margin-top:10px"><b>Já usava o Ecônomo pelo Claude?</b> Traga o seu histórico: no app antigo, toque em <b>"Levar meus dados para o app novo"</b> e depois escolha aqui o arquivo que ele baixou.' +
+    var c = el('<div id="ecoMigEu" class="cadAviso" style="margin-top:10px"><b>Já usava o Ecônomo antes?</b> Traga o seu histórico: no app antigo, toque em <b>"Levar meus dados para o app novo"</b> e depois escolha aqui o arquivo que ele baixou.' +
       '<button class="btn ghost" type="button" id="ecoMigEuGo" style="width:100%;margin-top:8px">Trazer meus dados</button><span class="pmeta" id="ecoMigEuMsg" role="status" style="display:block;margin-top:6px"></span></div>');
     sub.parentNode.insertBefore(c, sub.nextSibling);
     var msg = c.querySelector("#ecoMigEuMsg");
-    c.querySelector("#ecoMigEuGo").addEventListener("click", function () { lerArquivo(function (o) { trazerMeus(o, msg).catch(function () { msg.textContent = "Não deu certo agora. Tente de novo."; }); }); });
+    var go = c.querySelector("#ecoMigEuGo");
+    go.addEventListener("click", function () {
+      if (go.disabled) return; ocupar(go, true, "Escolhendo o arquivo…"); msg.textContent = "";
+      lerArquivo(function (o, nome, parou) {
+        if (parou) { ocupar(go, false); return; }
+        ocupar(go, true, "Trazendo…");
+        trazerMeus(o, msg).catch(function () { msg.textContent = "Não deu certo agora. Tente de novo."; }).then(function () { ocupar(go, false); });
+      }, msg);
+    });
   }
   setInterval(function () { try { cartaoDev(); } catch (e) {} }, 1200);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkPessoa); else linkPessoa();
   window.economoTrazerMeus = function () {
     var box = document.getElementById("ecoMigAviso");
     if (!box) { box = el('<div id="ecoMigAviso" role="status" style="position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:99999;background:#0f3d2e;color:#fff;padding:14px 16px;border-radius:14px;font:600 15px/1.4 Figtree,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)"></div>'); document.body.appendChild(box); }
-    box.hidden = true;
-    lerArquivo(function (o) { box.hidden = false; trazerMeus(o, box).catch(function () { box.textContent = "Não deu certo agora. Tente de novo."; }); });
+    if (window.__ecoTrazendo) { box.hidden = false; box.textContent = "Já estou trazendo os seus dados. Espere terminar."; return; }
+    box.hidden = false; box.textContent = "Escolha o arquivo que o app antigo baixou (economo-meus-dados…).";
+    window.__ecoTrazendo = true;
+    lerArquivo(function (o, nome, parou) {
+      if (parou) { window.__ecoTrazendo = false; setTimeout(function () { box.hidden = true; }, 2500); return; }
+      trazerMeus(o, box).catch(function () { box.textContent = "Não deu certo agora. Tente de novo."; }).then(function () { window.__ecoTrazendo = false; });
+    }, box);
   };
 })();

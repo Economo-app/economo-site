@@ -14,9 +14,11 @@
   // e-mails que abrem o painel do desenvolvedor (iguais aos das regras do banco)
   var DONOS = (window.ECONOMO_DONOS || []).map(function (e) { return String(e).toLowerCase(); });
 
-  var CHAVE_SITE = "6Lcsyk4uAAAAADfUTE3n_m3D2uuO1QL70zWjVEP_"; // reCAPTCHA v3 (pública): proteção contra uso indevido
+  var CHAVE_SITE = "6Le4sU4uAAAAAPWezGalA0lg7Sd_l0kFjlxEkLzF"; // reCAPTCHA Enterprise (pública): proteção contra uso indevido
   firebase.initializeApp(CFG);
-  /* App Check desligado até a chave nova ser conferida */
+  // Proteção extra (App Check) DESLIGADA por enquanto: a chave antiga dava erro 401 na IA e o arquivo dela travava
+  // o login e o banco no celular. O site não carrega esse arquivo. Ligar depois, testado no celular.
+  var APP_CHECK = false;
   var auth = firebase.auth();
   var fs = firebase.firestore();
   try { fs.settings({ ignoreUndefinedProperties: true, experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) {}
@@ -40,12 +42,30 @@
     var docs = q.docs.map(wDoc);
     return { docs: docs, size: docs.length, empty: !docs.length, metadata: q.metadata, forEach: function (f) { docs.forEach(f); } };
   }
+  /* usuarios/<meu id> é gravado por várias partes do app (e-mail, termos, uso, erros).
+     Cada uma lia uma cópia e gravava tudo por cima: com internet lenta, uma apagava o que a outra
+     tinha gravado. Agora cada gravação lê o documento de novo, junta os campos e grava uma de cada vez.
+     Se não der para ler, não grava (melhor perder uma contagem do que apagar o cadastro). */
+  var filaUsuario = Promise.resolve();
+  function ehMeuUsuario(path) { var u = auth && auth.currentUser; return !!(u && path === "usuarios/" + u.uid); }
+  function comPrazo(p, ms) { return Promise.race([p, new Promise(function (_, n) { setTimeout(function () { n(Object.assign(new Error("demorou"), { code: "deadline-exceeded" })); }, ms); })]); }
+  function gravaJuntando(r, o) {
+    var vez = filaUsuario.then(function () {
+      return comPrazo(r.get(), 15000).then(function (s) {
+        var atual = s.exists ? dec(s.data()) : null;
+        var novo = (o && typeof o === "object" && !Array.isArray(o) && atual && typeof atual === "object") ? Object.assign({}, atual, o) : o;
+        return r.set(enc(novo));
+      });
+    });
+    filaUsuario = vez.catch(function () {});
+    return vez;
+  }
   function docRef(path) {
     var r = fs.doc(path);
     return {
       id: r.id, path: path,
       get: function () { return r.get().then(wDoc); },
-      set: function (o) { return r.set(enc(o)); },
+      set: function (o) { return ehMeuUsuario(path) ? gravaJuntando(r, o) : r.set(enc(o)); },
       delete: function () { return r.delete(); },
       onSnapshot: function (cb, err) { return r.onSnapshot(function (s) { cb(wDoc(s)); }, err || function () {}); }
     };
@@ -74,9 +94,8 @@
     ref.get().then(function (s) {
       var cur = (s.exists && s.data()) || {};
       if (cur.email === u.email && cur.nomeLogin === (u.displayName || "")) return;
-      cur.email = u.email || ""; cur.nomeLogin = u.displayName || "";
-      cur.entrouCom = (u.providerData[0] && u.providerData[0].providerId) || "";
-      return ref.set(cur);
+      return ref.set({ email: u.email || "", nomeLogin: u.displayName || "",
+        entrouCom: (u.providerData && u.providerData[0] && u.providerData[0].providerId) || "" });
     }).catch(function () {});
   }
 
@@ -101,10 +120,11 @@
       var cur = (s && s.exists && s.data()) || {};
       if (cur.termos && cur.termos.v >= TERMOS_V) return;
       var local = 0; try { local = +localStorage.getItem("eco.termos." + u.uid) || 0; } catch (e) {}
-      if (local >= TERMOS_V) { cur.termos = { v: TERMOS_V, em: new Date().toISOString() }; ref.set(cur).catch(function () {}); return; }
+      // grava só o aceite; a gravação de usuarios/<id> junta com o que já existe (não apaga e-mail, dias...)
+      if (local >= TERMOS_V) { if (s) ref.set({ termos: { v: TERMOS_V, em: new Date().toISOString() } }).catch(function () {}); return; }
       return new Promise(function (ok) { mostrarTermos(function () {
         // grava o aceite; se a internet demorar, segue mesmo assim (a gravação termina sozinha depois)
-        var c2 = Object.assign({}, cur, { termos: { v: TERMOS_V, em: new Date().toISOString() } });
+        var c2 = { termos: { v: TERMOS_V, em: new Date().toISOString() } };
         try { localStorage.setItem("eco.termos." + u.uid, String(TERMOS_V)); } catch (e) {}
         var grava = ref.set(c2).catch(function () {});
         return Promise.race([grava, new Promise(function (r) { setTimeout(r, 2500); })]).then(ok);
@@ -150,6 +170,8 @@
   };
   function msgErro(e) { var m = e && ERR[e.code]; return m === undefined ? "Não deu certo agora. Tente de novo." : m; }
 
+  var OLHO_ABERTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var OLHO_FECHADO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
   function montarTela() {
     if (tela) { tela.hidden = false; return; }
     var css = document.createElement("style");
@@ -167,7 +189,9 @@
       "#ecoLogin .lk{background:none;min-height:40px;color:#bfe9cf;font-weight:600;text-decoration:underline;margin-top:6px}" +
       "#ecoLogin .ou{display:flex;align-items:center;gap:10px;margin:18px 0 4px;opacity:.7;font-size:14px}#ecoLogin .ou:before,#ecoLogin .ou:after{content:'';flex:1;height:1px;background:rgba(255,255,255,.35)}" +
       "#ecoLogin .er{min-height:22px;margin-top:10px;color:#ffd3a8;font-weight:600}" +
-      "#ecoLogin button:disabled{opacity:.6}";
+      "#ecoLogin button:disabled{opacity:.6}" +
+      "#ecoLogin button.olho{position:absolute;right:4px;top:4px;width:48px;min-height:40px;height:40px;margin:0;padding:0;background:transparent;color:#1d1f1c;display:flex;align-items:center;justify-content:center;border-radius:10px}" +
+      "#ecoLogin button.olho svg{width:24px;height:24px}";
     document.head.appendChild(css);
     tela = document.createElement("div");
     tela.id = "ecoLogin";
@@ -178,16 +202,33 @@
       '<button class="g" id="ecoG" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continuar com o Google</button>' +
       '<div class="ou">ou com e-mail</div>' +
       '<form id="ecoF" novalidate><label for="ecoE">E-mail</label><input id="ecoE" type="email" autocomplete="email" inputmode="email">' +
-      '<label for="ecoS">Senha</label><input id="ecoS" type="password" autocomplete="current-password">' +
+      '<label for="ecoS">Senha</label><div style="position:relative"><input id="ecoS" type="password" autocomplete="current-password" style="padding-right:56px">' +
+      '<button type="button" id="ecoOlho" class="olho" aria-label="Mostrar a senha" aria-pressed="false">' + OLHO_ABERTO + '</button></div>' +
       '<button class="p" id="ecoEnt" type="submit">Entrar</button>' +
       '<button class="s" id="ecoCri" type="button">Criar conta</button>' +
       '<button class="lk" id="ecoEsq" type="button">Esqueci a senha</button></form>' +
       '<div class="er" id="ecoEr" role="status" aria-live="polite"></div></div>';
     document.body.appendChild(tela);
     var $ = function (id) { return document.getElementById(id); };
-    function ocupado(on) { ["ecoG", "ecoEnt", "ecoCri", "ecoEsq"].forEach(function (i) { $(i).disabled = on; }); }
+    // botões ficam desativados só enquanto o login trabalha; se passar de 20 s sem resposta, voltam com aviso
+    var vigia = null;
+    function ocupado(on) {
+      ["ecoG", "ecoEnt", "ecoCri", "ecoEsq"].forEach(function (i) { $(i).disabled = on; });
+      clearTimeout(vigia);
+      if (on) vigia = setTimeout(function () {
+        if (auth.currentUser) return;
+        ocupado(false); $("ecoEr").textContent = "Está demorando demais. Confira a internet e toque de novo.";
+      }, 20000);
+    }
     function falha(e) { ocupado(false); $("ecoEr").textContent = msgErro(e); }
     function dados() { return { e: $("ecoE").value.trim(), s: $("ecoS").value }; }
+    $("ecoOlho").addEventListener("click", function () {
+      var ver = $("ecoS").type === "password";
+      $("ecoS").type = ver ? "text" : "password";
+      this.innerHTML = ver ? OLHO_FECHADO : OLHO_ABERTO;
+      this.setAttribute("aria-label", ver ? "Esconder a senha" : "Mostrar a senha");
+      this.setAttribute("aria-pressed", ver ? "true" : "false");
+    });
     $("ecoG").addEventListener("click", function () {
       $("ecoEr").textContent = ""; ocupado(true);
       var prov = new firebase.auth.GoogleAuthProvider();
@@ -220,7 +261,7 @@
   auth.getRedirectResult().catch(function () {});
   auth.onAuthStateChanged(function (u) {
     if (u) {
-      if (tela) tela.hidden = true;
+      if (tela) { tela.hidden = true; try { ["ecoG", "ecoEnt", "ecoCri", "ecoEsq"].forEach(function (i) { var b = document.getElementById(i); if (b) b.disabled = false; }); } catch (e) {} }
       guardarEmail(u);
       preencherEmail(u);
       if (resolveUser) { var r = resolveUser; resolveUser = null; pedirTermos(u).then(function () { r(u); }); }
@@ -248,6 +289,33 @@
   /* ---------- inteligência artificial (Gemini pelo Firebase) ---------- */
   var MODELOS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.8-flash"], fazModelo = null, modeloBom = 0;
   try { var mb = localStorage.getItem("eco.iaModelo"); if (mb && MODELOS.indexOf(mb) > 0) { MODELOS.splice(MODELOS.indexOf(mb), 1); MODELOS.unshift(mb); } } catch (e) {}
+  // modelos que responderam "não existe" ficam de fora por 7 dias (não gastam uma chamada a cada pedido)
+  var FORA_K = "eco.iaFora", fora = {};
+  try { fora = JSON.parse(localStorage.getItem(FORA_K) || "{}") || {}; } catch (e) { fora = {}; }
+  // fora[m] = até quando o modelo fica de fora (inexistente: 7 dias; sem cota no plano: 1 dia)
+  function estaFora(m) { return fora[m] && Date.now() < fora[m]; }
+  function marcaFora(m, dias) { fora[m] = Date.now() + (dias || 7) * 864e5; try { localStorage.setItem(FORA_K, JSON.stringify(fora)); } catch (e) {} }
+  /* Tipo do erro da IA, pelo código HTTP que o SDK devolve (nunca procurando palavras soltas no endereço).
+     limite: 429 / RESOURCE_EXHAUSTED · modelo: 404 ou modelo indisponível · rede: sem internet
+     entrada: 400 (foto ou texto que a IA não aceitou) · permissao: 401/403 · servidor: 5xx */
+  function tipoErroIA(e) {
+    var cd = (e && e.customErrorData) || {}, st = +(cd.status || (e && e.status) || 0) || 0, msg = String((e && e.message) || "");
+    if (!st) { var m = msg.match(/:\s*\[(\d{3})\b/); if (m) st = +m[1]; }
+    var det = ""; try { det = JSON.stringify(cd.errorDetails || ""); } catch (x) {}
+    var corpo = msg.replace(/https?:\/\/\S+/g, " ") + " " + det;   // tira o endereço (ele contém "generateContent")
+    // 429 com "limit: 0" = esse modelo não tem cota no plano (é como não existir para o app): tenta o próximo
+    if ((st === 429 || /RESOURCE_EXHAUSTED/.test(corpo)) && /limit:?\s*0(?![\d.])/i.test(corpo)) return { tipo: "modelo", st: 429, semCota: true };
+    if (st === 429 || /RESOURCE_EXHAUSTED/.test(corpo)) return { tipo: "limite", st: st || 429 };
+    if (st === 404 || (/\bmodels?\b/i.test(corpo) && /not (found|supported)|is not available|NOT_FOUND/i.test(corpo) && (st === 400 || st === 403 || !st))) return { tipo: "modelo", st: st };
+    if (st === 403 && /billing|free tier/i.test(corpo)) return { tipo: "modelo", st: st };
+    if (!st && ((typeof navigator !== "undefined" && navigator.onLine === false) || /Failed to fetch|NetworkError|Load failed|network|ERR_INTERNET|ERR_NAME|offline/i.test(corpo))) return { tipo: "rede", st: 0 };
+    if (st === 400) return { tipo: "entrada", st: st };
+    if (st === 401 || st === 403) return { tipo: "permissao", st: st };
+    if (st >= 500) return { tipo: "servidor", st: st };
+    return { tipo: "outro", st: st };
+  }
+  var CODIGO = { limite: "rate_limited", rede: "offline", entrada: "bad_input", permissao: "ia_bloqueada", servidor: "ia_fora", modelo: "ia_fora", outro: "ia_erro" };
+  function erroCurto(t) { return t.tipo === "rede" ? "sem internet" : t.st ? "erro " + t.st : "erro"; }
   function blobParaParte(b) {
     if (typeof b === "string") { var m = b.match(/^data:([^;]+);base64,(.*)$/); return Promise.resolve(m ? { inlineData: { mimeType: m[1], data: m[2] } } : b); }
     return new Promise(function (ok, erro) {
@@ -264,32 +332,51 @@
     limits: function () { return Promise.resolve({ images: true }); },
     json: async function (prompt, o) {
       if (!window.EcoIA) throw Object.assign(new Error("ia indisponível"), { code: "not_available" });
-      if (!fazModelo) fazModelo = window.EcoIA.criar(CFG, "");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) throw Object.assign(new Error("sem internet"), { code: "offline", detalhe: "sem internet" });
+      if (!fazModelo) fazModelo = window.EcoIA.criar(CFG, APP_CHECK ? CHAVE_SITE : "");
       var partes = [String(prompt)];
       var imgs = (o && o.images) || [];
       for (var i = 0; i < imgs.length; i++) partes.push(await blobParaParte(imgs[i]));
-      var ultimo, limites = 0;
-      for (var k = modeloBom; k < MODELOS.length; k++) {
+      // no limite de uso, tenta outro modelo (cada um tem a sua cota), mas no máximo 2 vezes a mais
+      // (com foto, só 1 vez a mais: a mesma foto não é enviada 6 vezes)
+      var ultimo = null, tipoUlt = null, limites = 0, maxLimite = imgs.length ? 1 : 2;
+      var ordem = [];
+      for (var k = 0; k < MODELOS.length; k++) { var j = (modeloBom + k) % MODELOS.length; if (!estaFora(MODELOS[j])) ordem.push(j); }
+      if (!ordem.length) { fora = {}; for (var k2 = 0; k2 < MODELOS.length; k2++) ordem.push((modeloBom + k2) % MODELOS.length); }
+      for (var n = 0; n < ordem.length; n++) {
+        var idx = ordem[n];
         try {
-          var r = await fazModelo(MODELOS[k], true).generateContent(partes);
-          modeloBom = k; try { localStorage.setItem("eco.iaModelo", MODELOS[k]); } catch (e) {}
+          var r = await fazModelo(MODELOS[idx], true).generateContent(partes);
+          modeloBom = idx; try { localStorage.setItem("eco.iaModelo", MODELOS[idx]); } catch (e) {}
           var t = r.response.text();
           try { return limpaJson(t); } catch (e) { throw Object.assign(new Error("json"), { text: t }); }
         } catch (e) {
           if (e && e.text) throw e;
-          ultimo = e;
+          ultimo = e; tipoUlt = tipoErroIA(e);
           var msg = String((e && (e.message || e.code)) || "");
-          try { console.warn("IA", MODELOS[k], msg.slice(0, 300)); localStorage.setItem("eco.iaErro", MODELOS[k] + ": " + msg.slice(0, 300)); } catch (x) {}
-          // limite de uso ou modelo fora do plano grátis: tenta o próximo modelo
-          if (/\[429|RESOURCE_EXHAUSTED|quota/i.test(msg)) { limites++; continue; }
-          if (/404|not found|not supported|is not available|NOT_FOUND|403|PERMISSION|billing/i.test(msg)) continue;
-          throw Object.assign(e, { detalhe: msg.slice(0, 160) });
+          try { console.warn("IA", MODELOS[idx], tipoUlt.tipo, msg.slice(0, 300)); localStorage.setItem("eco.iaErro", new Date().toISOString().slice(0, 16) + " " + MODELOS[idx] + " [" + tipoUlt.tipo + "]: " + msg.slice(0, 300)); } catch (x) {}
+          if (tipoUlt.tipo === "modelo") { marcaFora(MODELOS[idx], tipoUlt.semCota ? 1 : 7); continue; }          // modelo não existe / fora do plano: próximo
+          if (tipoUlt.tipo === "limite" && limites < maxLimite) { limites++; continue; } // limite: tenta outro modelo, poucas vezes
+          break;                                                                        // rede, foto, permissão, servidor: para na hora
         }
       }
-      modeloBom = 0;
-      if (limites) throw Object.assign(new Error("limite"), { code: "rate_limited", detalhe: String((ultimo && ultimo.message) || "").slice(0, 160) });
-      throw ultimo || new Error("sem modelo");
+      var tp = tipoUlt || { tipo: "outro", st: 0 };
+      throw Object.assign(new Error(tp.tipo), { code: CODIGO[tp.tipo] || "ia_erro", detalhe: erroCurto(tp) });
     }
+  };
+
+  // dono que entrou com e-mail e senha: o painel exige e-mail confirmado. Manda o link de confirmação.
+  window.economoVerificarDono = async function () {
+    var u = auth.currentUser;
+    if (!u || !u.email || DONOS.indexOf(u.email.toLowerCase()) < 0) return "";
+    try { if (typeof u.reload === "function") await u.reload(); u = auth.currentUser || u; } catch (e) {}
+    if (u.emailVerified) { try { await u.getIdToken(true); } catch (e) {} return "Seu e-mail já está confirmado. Toque de novo em Desenvolvedor."; }
+    var ult = 0; try { ult = +localStorage.getItem("eco.verifEnviado") || 0; } catch (e) {}
+    if (Date.now() - ult > 10 * 60000 && typeof u.sendEmailVerification === "function") {
+      try { await u.sendEmailVerification(); try { localStorage.setItem("eco.verifEnviado", String(Date.now())); } catch (e) {} }
+      catch (e) { return "Para abrir o painel, o seu e-mail precisa estar confirmado. Não consegui mandar o link agora. Tente de novo em alguns minutos."; }
+    }
+    return "Para abrir o painel, confirme o seu e-mail: mandamos um link para " + u.email + ". Abra o link e depois toque de novo em Desenvolvedor.";
   };
 
   window.claude = {

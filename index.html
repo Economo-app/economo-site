@@ -28,7 +28,7 @@
    PICTURE: o total do carrinho grande com a barra do limite; no Comparar, sua inflação contra o IPCA.
    COLOUR: papel branco, tinta grafite, verde-folha p/ queda e conferido, vermelho-tomate p/ alta e cobrança a mais, azul IPCA.
    TYPE/LAYOUT: Figtree na interface, IBM Plex Mono só nos valores; uma coluna, 4 abas fixas embaixo. */
-:root{color-scheme:light dark;--bg:light-dark(#eceae4,#121311);--paper:light-dark(#fffefb,#1c1d1a);--ink:light-dark(#1d1f1c,#ecebe6);--mut:light-dark(#6f716b,#9c9d97);--line:light-dark(#e2e0d8,#2f302c);--up:#d23b2a;--down:#1f8a4c;--ipca:#2f62d8;--warn:light-dark(#fff3c9,#3a3216)}
+:root{color-scheme:light dark;--bg:light-dark(#eceae4,#0c3326);--paper:light-dark(#fffefb,#164b39);--ink:light-dark(#1d1f1c,#ecebe6);--mut:light-dark(#6f716b,#b5cdc2);--line:light-dark(#e2e0d8,#1f5c46);--up:#d23b2a;--down:#1f8a4c;--ipca:#2f62d8;--warn:light-dark(#fff3c9,#3a3216)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -211,13 +211,13 @@ header>div:first-child{min-width:0}
   <form id="cadForm" class="paper" novalidate>
    <label class="l" for="cadNome">Nome</label><input id="cadNome" maxlength="60" autocomplete="name" placeholder="Seu nome">
    <label class="l" for="cadEmail" style="margin-top:12px">E-mail</label><input id="cadEmail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="voce@email.com">
-   <label class="l" for="cadZap" style="margin-top:12px">WhatsApp (opcional)</label><input id="cadZap" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(65) 99999-9999">
+   <label class="l" for="cadZap" style="margin-top:12px">WhatsApp com DDD</label><input id="cadZap" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(65) 99999-9999">
    <label class="l" for="cadCid" style="margin-top:12px">Estado e cidade</label><input id="cadCid" maxlength="60" autocomplete="address-level2" placeholder="Ex.: Araputanga - MT"><datalist id="cadCidL"><option value="Araputanga - MT"><option value="Pontes e Lacerda - MT"><option value="Mirassol d'Oeste - MT"><option value="São José dos Quatro Marcos - MT"><option value="Cáceres - MT"><option value="Jauru - MT"><option value="Indiavaí - MT"><option value="Figueirópolis d'Oeste - MT"><option value="Reserva do Cabaçal - MT"><option value="Rio Branco - MT"><option value="Salto do Céu - MT"><option value="Lambari d'Oeste - MT"><option value="Glória d'Oeste - MT"><option value="Porto Esperidião - MT"><option value="Vila Bela da Santíssima Trindade - MT"><option value="Cuiabá - MT"><option value="Várzea Grande - MT"><option value="Tangará da Serra - MT"></datalist><p class="pmeta" style="margin:6px 0 0">Define o ranking da sua cidade e as lojas e serviços que aparecem para você.</p>
    <div class="cadVeic" style="margin-top:14px"><label class="l" for="cadVTem">Você tem veículo? (opcional)</label><select id="cadVTem"><option value="">Prefiro não dizer</option><option value="carro">Sim, carro</option><option value="moto">Sim, moto</option><option value="nao">Não tenho</option></select>
    <div id="cadVMais" hidden><label class="l" for="cadVMod" style="margin-top:10px">Modelo</label><input id="cadVMod" maxlength="40" placeholder="Ex.: Gol 1.0, Onix, CG 160">
    <div class="row" style="gap:8px;margin-top:10px"><div style="flex:1.4"><label class="l" for="cadVComb">Combustível</label><select id="cadVComb"><option value="flex">Flex (gasolina ou etanol)</option><option value="gas">Gasolina</option><option value="eta">Etanol</option><option value="die">Diesel</option><option value="gnv">GNV</option></select></div><div style="flex:1"><label class="l" for="cadVKml">Km por litro</label><input id="cadVKml" inputmode="decimal" maxlength="4" placeholder="Ex.: 10"></div></div></div>
    <p class="pmeta" style="margin:6px 0 0">Serve para o app calcular o combustível dos passeios do jeito do seu veículo.</p></div>
-   <div id="cadPinBox" hidden><label class="l" for="cadPin" style="margin-top:12px">PIN do seu perfil (opcional, 4 a 6 números)</label><input id="cadPin" type="password" inputmode="numeric" autocomplete="off" maxlength="6"><p class="pmeta" style="margin:6px 0 0">O seu perfil já é criado com o seu nome. Com PIN, só quem sabe o número abre ele.</p></div>
+   <div id="cadPinBox" hidden><label class="l" for="cadPin" style="margin-top:12px">Crie o PIN do seu perfil (4 a 6 números)</label><input id="cadPin" type="password" inputmode="numeric" autocomplete="off" maxlength="6"><p class="pmeta" style="margin:6px 0 0">O seu perfil já é criado com o seu nome. Só quem sabe o PIN abre ele. Guarde bem esse número.</p></div>
    <p class="pmeta" style="margin:12px 0 0">Seu cadastro fica guardado na sua conta, e só o suporte do Ecônomo vê, para te ajudar quando precisar. Ao continuar, você aceita os <button class="lnk" data-termos type="button">Termos de uso e privacidade</button>.</p>
    <div class="err" id="cadErr"></div>
    <button class="btn" id="cadGo">Criar cadastro</button>
@@ -295,8 +295,8 @@ header>div:first-child{min-width:0}
   <div id="perfOutros" hidden></div>
   <form id="pinForm" class="paper" hidden><label class="l" for="pinIn" id="pinLab">PIN</label><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="6"><div class="err" id="pinErr"></div><div class="row" style="margin-top:10px"><button class="btn">Entrar</button><button type="button" class="btn ghost" id="pinBack">Voltar</button><button type="button" class="btn sm ghost" id="pinForgot">Esqueci o PIN</button></div></form>
   <form id="perfNew" class="paper" hidden><h2 id="pnTit">Novo perfil</h2><div id="pnRamoBox" hidden><label class="l">Qual é o ramo do estabelecimento?</label><div class="ramoGrid" id="pnRamoG"></div><input type="hidden" id="pnRamo" value=""></div><label class="l" for="pnNome" id="pnNomeL">Nome</label><input id="pnNome" maxlength="24" placeholder="Ex.: Júlia"><label class="l" for="pnPin" style="margin-top:10px" id="pnPinL">PIN (opcional, 4 a 6 números)</label><input id="pnPin" type="password" inputmode="numeric" autocomplete="off" maxlength="6"><p class="pmeta" id="pnPinD">Com PIN, só quem sabe o número abre este perfil no app.</p><div id="pnPj" hidden><label class="l" for="pnCid" style="margin-top:10px">Cidade</label><input id="pnCid" placeholder="Ex.: Araputanga - MT" maxlength="60"><label class="l" for="pnZap" style="margin-top:10px">WhatsApp (opcional)</label><input id="pnZap" inputmode="tel" maxlength="30"><label class="l" for="pnCnpj" style="margin-top:10px">CNPJ ou CPF (opcional)</label><input id="pnCnpj" inputmode="numeric" placeholder="CNPJ ou CPF" maxlength="18"><p class="pmeta">O estabelecimento já entra cadastrado. Endereço, entrega e horário você completa depois, na aba Loja. O CNPJ ou CPF serve para o selo Verificado.</p></div><div class="err" id="pnErr"></div><div class="row" style="margin-top:10px"><button class="btn">Criar e entrar</button><button type="button" class="btn ghost" id="pnBack">Voltar</button></div></form>
-  <form id="perfCfg" class="paper" hidden><h2>Este perfil</h2><label class="l" for="pcNome">Nome</label><input id="pcNome" maxlength="24"><p class="pmeta" id="pcHasPin" style="margin:10px 0 0"></p><label class="l" for="pcPin" style="margin-top:6px">Novo PIN (4 a 6 números)</label><input id="pcPin" type="password" inputmode="numeric" autocomplete="off" maxlength="6"><label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px"><input type="checkbox" id="pcSem"> Tirar o PIN</label><div class="row" style="margin-top:12px"><button type="button" class="btn sm ghost" id="pcTut">Ver o tutorial de novo</button></div><div class="row" style="margin-top:12px"><button class="btn sm">Salvar</button><button type="button" class="btn sm ghost" id="pcDel" style="border-color:var(--up);color:var(--up)">Excluir este perfil</button></div><div class="pmeta" id="pcMsg" style="margin-top:6px"></div></form>
-  <div class="foraAv semEscAv" hidden><b>Atenção: seu acesso não deixa salvar</b><p>Você entrou com a sua conta, mas o seu convite no Ecônomo só permite ver. O que você lançar não fica guardado.</p><p><b>Para salvar:</b> peça a quem administra o app para mudar o seu acesso para <b>Editor</b>. Depois é só abrir de novo.</p></div><div class="foraAv" hidden><b>Atenção: seus dados não estão sendo salvos</b><p>Você abriu o Ecônomo sem estar liberado, então o app não sabe quem você é. O que você lançar fica só nesta tela e pode sumir quando você fechar. Você continua vendo as ofertas dos mercados.</p><p><b>Recebeu convite por e-mail?</b> Ele só vale depois de aceito: abra o e-mail do Claude, toque em <b>“View invitation”</b> e depois em <b>“Accept and open”</b>, num navegador e logado no Claude. Sem aceitar, o app não reconhece você.</p><p><b>Ainda não foi convidado?</b> Peça a quem te passou o app para liberar o seu e-mail do Claude.</p></div>
+  <form id="perfCfg" class="paper" hidden><h2>Este perfil</h2><label class="l" for="pcNome">Nome</label><input id="pcNome" maxlength="24"><p class="pmeta" id="pcHasPin" style="margin:10px 0 0"></p><label class="l" for="pcPin" style="margin-top:6px">Novo PIN (4 a 6 números)</label><input id="pcPin" type="password" inputmode="numeric" autocomplete="off" maxlength="6"><label style="display:none;gap:8px;align-items:center;font-size:14px;margin-top:8px" hidden><input type="checkbox" id="pcSem"> Tirar o PIN</label><div class="row" style="margin-top:12px"><button type="button" class="btn sm ghost" id="pcTut">Ver o tutorial de novo</button></div><div class="row" style="margin-top:12px"><button class="btn sm">Salvar</button><button type="button" class="btn sm ghost" id="pcDel" style="border-color:var(--up);color:var(--up)">Excluir este perfil</button></div><div class="pmeta" id="pcMsg" style="margin-top:6px"></div></form>
+  <div class="foraAv semEscAv" hidden><b>Atenção: seu acesso não deixa salvar</b><p>Você entrou com a sua conta, mas o seu convite no Ecônomo só permite ver. O que você lançar não fica guardado.</p><p><b>Para salvar:</b> peça a quem administra o app para mudar o seu acesso para <b>Editor</b>. Depois é só abrir de novo.</p></div><div class="foraAv" hidden><b>Atenção: seus dados não estão sendo salvos</b><p>Você abriu o Ecônomo sem estar liberado, então o app não sabe quem você é. O que você lançar fica só nesta tela e pode sumir quando você fechar. Você continua vendo as ofertas dos mercados.</p><p><b>Para salvar:</b> saia e entre de novo com o seu e-mail ou com o Google. Se continuar assim, avise o suporte.</p></div>
   <p class="hint" style="margin-top:16px">Até 5 perfis por conta: o principal, que você pode renomear, e mais 4, entre pessoas e estabelecimentos. Cada perfil tem os seus dados separados: compras, lista, renda e cartão na pessoa física; loja, produtos e promoções no estabelecimento. Você entra nos perfis da sua conta, cada um com o seu PIN. Os perfis das outras pessoas aparecem na lista, mas os dados delas ficam só na conta delas.</p>
  </div>
 </div>
@@ -309,7 +309,7 @@ header>div:first-child{min-width:0}
 <main>
 <script>try{if(document.documentElement.classList.contains("embx"))document.body.classList.add("emb")}catch(e){}</script><div id="atuAv" style="position:sticky;top:0;z-index:50;margin:8px 0;padding:12px 14px;border-radius:14px;background:#16a34a;color:#fff;font-weight:700;display:none;gap:10px;align-items:center;justify-content:space-between"><span>Tem uma versão nova do Ecônomo.</span><button class="btn sm" id="atuOk" style="background:#fff;color:#166534">Atualizar agora</button></div>
 <div id="cidFalta" class="comAv" style="display:none"><b>Falta a sua cidade no cadastro</b><p>Escolha o estado e a cidade para ver os preços de onde você mora e aparecer em Cidades no Ecônomo.</p><button class="btn sm" id="cidFaltaOk">Escolher minha cidade</button></div>
-<div class="foraAv semEscAv" hidden><b>Atenção: seu acesso não deixa salvar</b><p>Você entrou com a sua conta, mas o seu convite no Ecônomo só permite ver. O que você lançar não fica guardado.</p><p><b>Para salvar:</b> peça a quem administra o app para mudar o seu acesso para <b>Editor</b>. Depois é só abrir de novo.</p></div><div class="foraAv" hidden><b>Atenção: seus dados não estão sendo salvos</b><p>Você abriu o Ecônomo sem estar liberado, então o app não sabe quem você é. O que você lançar fica só nesta tela e pode sumir quando você fechar. Você continua vendo as ofertas dos mercados.</p><p><b>Recebeu convite por e-mail?</b> Ele só vale depois de aceito: abra o e-mail do Claude, toque em <b>“View invitation”</b> e depois em <b>“Accept and open”</b>, num navegador e logado no Claude. Sem aceitar, o app não reconhece você.</p><p><b>Ainda não foi convidado?</b> Peça a quem te passou o app para liberar o seu e-mail do Claude.</p></div>
+<div class="foraAv semEscAv" hidden><b>Atenção: seu acesso não deixa salvar</b><p>Você entrou com a sua conta, mas o seu convite no Ecônomo só permite ver. O que você lançar não fica guardado.</p><p><b>Para salvar:</b> peça a quem administra o app para mudar o seu acesso para <b>Editor</b>. Depois é só abrir de novo.</p></div><div class="foraAv" hidden><b>Atenção: seus dados não estão sendo salvos</b><p>Você abriu o Ecônomo sem estar liberado, então o app não sabe quem você é. O que você lançar fica só nesta tela e pode sumir quando você fechar. Você continua vendo as ofertas dos mercados.</p><p><b>Para salvar:</b> saia e entre de novo com o seu e-mail ou com o Google. Se continuar assim, avise o suporte.</p></div>
 <div class="seg" id="segArea" role="group" aria-label="Área"><button data-a="hoje" aria-pressed="false">Hoje <span class="bdg" hidden></span></button><button data-a="mer" aria-pressed="true">Mercado</button><button data-a="fin" aria-pressed="false">Finanças</button></div>
 <div id="pjBar" class="banner pjbar" hidden></div>
 <div id="onbBar" class="onb" hidden><div style="flex:1;min-width:0"><b id="onbT"></b><div class="pmeta" id="onbD"></div></div><button class="btn sm ghost" id="onbSkip">Pular</button></div>
@@ -967,7 +967,7 @@ nav button[aria-current=page]{color:var(--ink)}
 nav .badge{position:absolute;top:8px;left:calc(50% + 6px);background:var(--up);color:#fff;font-size:11px;border-radius:9px;padding:0 6px;line-height:18px}
 /* ===== Visual "redondinho e colorido" ===== */
 :root{--g:#22b15a;--gd:#178a43;--b:#1aa3e8;--bd:#1282bd;--r:#f0483e;--rd:#c42f27;--y:#ffc21a;--yd:#d99b00;--k:#3b3d40;--kd:#1f2022;--o:#ff8a1f;--od:#d96a00;
- --bg:light-dark(#f4f6f2,#111311);--paper:light-dark(#ffffff,#1b1d1b);--line:light-dark(#e4e8e1,#30332f);--ink:light-dark(#22262a,#eef0ec);--mut:light-dark(#6b7270,#a3a8a4);
+ --bg:light-dark(#f4f6f2,#0f3d2e);--paper:light-dark(#ffffff,#164b39);--line:light-dark(#e4e8e1,#1f5c46);--ink:light-dark(#22262a,#f1f7f3);--mut:light-dark(#6b7270,#b5cdc2);
  --down:#1d9e50;--up:#e2392f;--ipca:#1a8fd0}
 body{--acc:var(--g);--accd:var(--gd);--acct:#fff;font-family:Nunito,Figtree,system-ui,sans-serif}
 body[data-tab=hoje],body[data-tab=lista],body[data-tab=comparar],body[data-tab=pjprod]{--acc:var(--b);--accd:var(--bd)}
@@ -987,7 +987,7 @@ body[data-tab=escanear] .btn.ghost,body[data-tab=historico] .btn.ghost,body[data
 .btn.ghost:active{box-shadow:0 0 0 var(--line)}
 .btn.sm{min-height:42px;border-radius:14px;box-shadow:0 3px 0 var(--accd)}.btn.sm.ghost{box-shadow:0 3px 0 var(--line)}
 .btn:disabled{filter:grayscale(.6);opacity:.6}
-input,select,textarea{border:2px solid var(--line);border-radius:14px;background:light-dark(#f8faf7,#161816)}
+input,select,textarea{border:2px solid var(--line);border-radius:14px;background:light-dark(#f8faf7,#134232)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);background:var(--paper)}
 input[type=checkbox]{accent-color:var(--acc)}
 .seg{border:2px solid var(--line);border-radius:18px;padding:4px;gap:4px;background:var(--paper);box-shadow:0 3px 0 var(--line)}
@@ -1051,7 +1051,7 @@ button.cfgRow:active{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .cfgLab{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 0 2px}
 .chip[data-rs][aria-pressed=true],.chip[data-dt][aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
 .chip[data-dt][aria-pressed=true]{background:var(--g);border-color:var(--g)}
-.tg{flex:none;width:56px;height:34px;border-radius:999px;border:0;background:light-dark(#d5d9d2,#3a3d39);position:relative;padding:0;transition:background .2s}
+.tg{flex:none;width:56px;height:34px;border-radius:999px;border:0;background:light-dark(#d5d9d2,#2a6b54);position:relative;padding:0;transition:background .2s}
 .tg::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
 .tg[aria-checked=true]{background:var(--g)}.tg[aria-checked=true]::after{transform:translateX(22px)}
 body.pjc #cfgScr .pfo{display:none!important}
@@ -1069,7 +1069,7 @@ body.banido{overflow:hidden}body.banido #toast{display:none}
 .buy{border-radius:20px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);margin:10px 0;overflow:hidden}
 .buy>button{color:inherit;font:inherit}.buy>button>:first-child{flex:1;min-width:0}.buy>button>:last-child{flex:none}
 a.btn{text-decoration:none}
-body[data-tab=pjloja]{--acc:light-dark(var(--k),#e9ebe7);--accd:light-dark(var(--kd),#a9ada8);--acct:light-dark(#fff,#151715)}
+body[data-tab=pjloja]{--acc:light-dark(var(--k),#e9ebe7);--accd:light-dark(var(--kd),#a9ada8);--acct:light-dark(#fff,#134232)}
 body[data-tab=pjloja] .btn.ghost{color:light-dark(var(--k),#e9ebe7)}
 .av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
 .cfgHead{position:relative}
@@ -1193,23 +1193,23 @@ body.pj .mlPF{display:none!important}
 .pnHero{display:flex;gap:14px;align-items:center;border-color:var(--o)}.pnHero.pnZero{border-color:var(--down)}.pnSelo{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;background:var(--o);box-shadow:0 0 0 5px light-dark(#ffe9d6,#3a2410)}.pnZero .pnSelo{background:var(--down);box-shadow:0 0 0 5px light-dark(#d7f0df,#16331f)}
 .pnPos{flex:none;min-width:38px;font-weight:800;font-size:15px;color:var(--mut)}.pvBest .pnPos{color:var(--down)}.pnVaga{opacity:.7}.pnVaga b{color:var(--mut)}button.pnCid{width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.pnMini{flex:none;width:46px;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--g) var(--p),var(--line) 0)}
 .obBar{display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:6px 6px 6px 12px;margin:4px 0 2px}.obBar .pvCidI{color:var(--o);display:grid}.obBar .pvCidI svg{width:20px;height:20px}.obT{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}.obBar select{min-height:40px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:700;padding:0 4px}.obBar #ocCid{flex:1;min-width:0}.obBar select{width:auto}.obT{flex:none}.obBar .cityF{flex:1;min-width:0;width:auto}.obInfo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut);margin:4px 4px 10px}
-.tqMap svg{width:100%;height:auto;display:block;margin-top:8px}.tqBg{fill:light-dark(#eef3ea,#1c221d)}.tqRio{fill:none;stroke:light-dark(#b9dcf2,#1f3a4d);stroke-width:12;stroke-linecap:round}.tqRua path{fill:none;stroke:light-dark(#ffffff,#2b302b);stroke-width:7;stroke-linecap:round}.tqRua .tqAv{stroke-width:10}.tqTx{font-size:11px;fill:var(--mut);font-weight:700}
+.tqMap svg{width:100%;height:auto;display:block;margin-top:8px}.tqBg{fill:light-dark(#eef3ea,#184e3b)}.tqRio{fill:none;stroke:light-dark(#b9dcf2,#1f3a4d);stroke-width:12;stroke-linecap:round}.tqRua path{fill:none;stroke:light-dark(#ffffff,#1d5a45);stroke-width:7;stroke-linecap:round}.tqRua .tqAv{stroke-width:10}.tqTx{font-size:11px;fill:var(--mut);font-weight:700}
 .tqPin path{fill:var(--r);stroke:#fff;stroke-width:2}.tqPin.best path{fill:var(--g)}.tqPr{font-size:9.5px;font-weight:800;fill:#fff;text-anchor:middle}.tqVc{fill:var(--b);stroke:#fff;stroke-width:2.5}.tqVcA{fill:var(--b);opacity:.2}
 .tqRota{display:block;font-size:12.5px;font-weight:700;color:var(--b);text-decoration:none;margin-top:2px}
 .apIt{border-top:1px solid var(--line)}.apIt:first-child{border-top:0}.apHd{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;padding:10px 0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.apHd b{display:block;font-size:15px;line-height:1.3}.apHd .pmeta{display:block}.apPr{font-weight:800;font-size:17px;color:var(--down);text-align:right;white-space:nowrap}.apPr small{display:block;font-size:12px;color:var(--mut);font-weight:600}
-.apDet{padding:0 0 10px}.apLn{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:light-dark(#f4f6f2,#202320);margin-top:6px}.apLn span{flex:1;min-width:0;font-weight:600;font-size:14px}.apLn small{display:block;color:var(--mut);font-weight:400;font-size:12px}.apTg{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--o);border-radius:999px;padding:1px 7px}.apX{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--mut);font-size:20px}
+.apDet{padding:0 0 10px}.apLn{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:light-dark(#f4f6f2,#1a5240);margin-top:6px}.apLn span{flex:1;min-width:0;font-weight:600;font-size:14px}.apLn small{display:block;color:var(--mut);font-weight:400;font-size:12px}.apTg{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--o);border-radius:999px;padding:1px 7px}.apX{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--mut);font-size:20px}
 .nmRow{padding:10px 0;border-top:1px solid var(--line)}.nmRow:first-child{border-top:0}.nmHd b{display:block;font-size:15px}.nmHd .pmeta{display:block}
 body.emb{--topo:92px}body.emb header{padding-top:calc(18px + env(safe-area-inset-top) + var(--topo))}body.emb #apScr,body.emb #banScr,body.emb #cadScr,body.emb #cfgScr,body.emb #devScr,body.emb #perfScr,body.emb #pvScr,body.emb #roleScr,body.emb #rtScr,body.emb #termScr,body.emb #tutScr{padding-top:calc(16px + env(safe-area-inset-top) + var(--topo))!important}body.emb .mlPan{padding-top:calc(16px + env(safe-area-inset-top) + var(--topo))!important}.faltou{border-color:var(--r)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--r) 25%,transparent)!important}.ramoGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.ramoGrid button{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:10px;min-height:56px;color:var(--ink)}.ramoGrid button b{display:block;font-size:14.5px;line-height:1.25}.ramoGrid button small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.ramoGrid button[aria-pressed=true]{border-color:var(--g);background:color-mix(in srgb,var(--g) 12%,var(--paper))}body.pjSemProd #pjNav [data-pt=pjprod],body.pjSemProd #pjNav [data-pt=pjpromo],body.pjSemProd #pjNav [data-pt=pjfol]{display:none!important}.ramoInfo{margin:0 0 12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--g) 10%,var(--paper));border:1.5px solid color-mix(in srgb,var(--g) 35%,var(--line))}html{touch-action:manipulation}button:not(:disabled):active,[role=button]:active,summary:active{opacity:.72}button,a,label,select,summary,[role=button],input[type=checkbox]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ondeDif{margin:4px 0 10px;text-align:center;line-height:1.4}
 .pvSub{color:var(--mut);font-size:14px;margin:6px 0 4px;line-height:1.4}
-.ctGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ctIt{background:var(--paper);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.ctImg{aspect-ratio:4/3;display:grid;place-items:center;background:light-dark(#eef3ee,#1c211d);color:var(--mut)}.ctImg svg{width:44px;height:44px}.ctTx{padding:10px;display:flex;flex-direction:column;gap:2px;flex:1}.ctTx b{font-size:14px;line-height:1.25}.ctPr{font-weight:800;font-size:17px;margin-top:4px}
+.ctGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ctIt{background:var(--paper);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.ctImg{aspect-ratio:4/3;display:grid;place-items:center;background:light-dark(#eef3ee,#184e3b);color:var(--mut)}.ctImg svg{width:44px;height:44px}.ctTx{padding:10px;display:flex;flex-direction:column;gap:2px;flex:1}.ctTx b{font-size:14px;line-height:1.25}.ctPr{font-weight:800;font-size:17px;margin-top:4px}
 .dpTot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:12px;padding:10px 12px;border-radius:14px;background:light-dark(#e6f6ec,#173322)}.dpTot span{font-size:14px;font-weight:600}.dpTot b{font-size:20px;color:var(--down)}.dpChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dpC{font-size:12.5px;color:var(--mut);border:1.5px solid var(--line);border-radius:12px;padding:6px 9px;line-height:1.3}.dpC b{display:block;color:var(--ink);font-size:14px}
 .fdTop{display:flex;align-items:center;gap:10px}.fdAv{width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
 .fdT.g{background:color-mix(in srgb,var(--g) 18%,transparent);color:var(--ink)}.fdT.r{background:color-mix(in srgb,#e5484d 18%,transparent);color:var(--ink)}.fdT.o{background:color-mix(in srgb,#f59e0b 22%,transparent);color:var(--ink)}.fdT.b{background:color-mix(in srgb,#3b82f6 18%,transparent);color:var(--ink)}.fdT.k{background:color-mix(in srgb,#8b5cf6 18%,transparent);color:var(--ink)}
 .fdBody{margin-top:10px}.fdBig{font-weight:700;font-size:16px;line-height:1.3}.fdPreco{font-size:24px;font-weight:800;color:var(--down)}.pvChip.fdOff{background:var(--down);color:#fff}.fdSub{font-weight:700;font-size:13px;margin:10px 0 2px}.fdUl{margin:0;padding-left:18px;font-size:14px;line-height:1.5}.fdTx{white-space:pre-wrap;font-size:14px;line-height:1.5;margin:6px 0 0}
 .fdTroca{display:grid;gap:1px;margin-bottom:4px}.fdAvi{margin-top:6px}.fdLink{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:600}.fdLink svg{width:20px;height:20px;flex:none}.fdLink small{display:block;font-weight:400;color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fdLink span{min-width:0}
 .fdAc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.fdAc button{min-height:38px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;font-weight:600}.fdAc button[aria-pressed=true]{border-color:var(--g);color:var(--g)}
-.fdComs{margin-top:10px;display:grid;gap:8px}.fdCom{background:light-dark(#f4f6f3,#1b1e1b);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.4}.fdX{border:0;background:none;color:var(--mut);font:inherit;font-size:12px;text-decoration:underline;padding:0 4px}.fdComIn{display:flex;gap:8px}.fdComIn input{flex:1;min-width:0}
+.fdComs{margin-top:10px;display:grid;gap:8px}.fdCom{background:light-dark(#f4f6f3,#184e3b);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.4}.fdX{border:0;background:none;color:var(--mut);font:inherit;font-size:12px;text-decoration:underline;padding:0 4px}.fdComIn{display:flex;gap:8px}.fdComIn input{flex:1;min-width:0}
 .fdThs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.fdTh{position:relative;width:96px;height:128px;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;padding:0;flex:none}.fdTh img{width:100%;height:100%;object-fit:cover;display:block}.fdFol .fdTh{width:140px;height:186px}.fdThX{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:1}
 .fdOc{opacity:.6}.fdNovo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fdNovo button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border:2px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-align:left}.fdNovo .ci2{width:28px;height:28px;font-weight:800;flex:none}
 .fdF{display:grid;gap:4px;margin-top:10px;font-size:14px;font-weight:600}.fdF i{font-weight:400}
@@ -1352,10 +1352,24 @@ body.emb{--topo:92px}body.emb header{padding-top:calc(18px + env(safe-area-inset
 
 /* ===== marca Ecônomo ===== */
 h1.brand{display:inline-flex;align-items:center;gap:.22em}
+/* celular: o botão do perfil vira só a bolinha com a inicial e a marca encolhe um pouco, para nada cobrir "Ecônomo" */
+@media (max-width:480px){
+ header{gap:8px}
+ header h1.brand{font-size:clamp(23px,7.2vw,32px);white-space:nowrap}
+ header .hdL{gap:8px}
+ header .hdL>div{min-width:0}
+ #perfBtn{padding:0;width:44px;min-width:44px;justify-content:center;gap:0}
+ #perfBtn .pnm{display:none}
+ #perfBtn::after{display:none}
+ #perfBtn .av{width:30px;height:30px;font-size:14px}
+}
 .brandSym{width:1.05em;height:1.05em;flex:none}
 .brandTx{color:#3FA110}
-:root[data-theme=dark] .brandTx{color:#3FA110}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .brandTx{color:#3FA110}}
+/* tema escuro: mesmo verde-escuro da tela de login; textos e cores de alerta mais claros para ler bem */
+:root[data-theme=dark]{--down:#6fdc8f;--up:#ff9a90;--ipca:#6cc6f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--down:#6fdc8f;--up:#ff9a90;--ipca:#6cc6f5}:root:not([data-theme=light]) .brandTx{color:#7ed957}}
+:root[data-theme=dark] .brandTx{color:#7ed957}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .brandTx{color:#7ed957}}
 
 /* ===== apresentação das Finanças (Pro / VIP) ===== */
 #finIntro{position:fixed;inset:0;z-index:62;background:var(--bg);overflow:auto;padding:calc(28px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
@@ -1399,7 +1413,17 @@ function mut(o){if(o===null||typeof o!=="object")return o;try{return structuredC
 let toastT=null,toastUlt="",toastEm=0;
 function toast(msg){if(typeof P==="function"&&!P().aviso)return msg;const m=String(msg||"").replace(/\s*(Válida até|até)\s*$/,"").trim();const agora=Date.now();if(m===toastUlt&&agora-toastEm<900)return msg;toastUlt=m;toastEm=agora;
   const el=document.getElementById("toast");if(!el)return msg;document.getElementById("toastTxt").textContent=m;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");
+  {const tt=el.querySelector("b"),ruim=/^(não|nenhum|nenhuma|digite|escreva|escolha|erro|sem |muitas|informe|confira|dê |espere|limite|esse não|este cupom)/i.test(m);if(tt)tt.textContent=ruim?"Atenção":"Deu certo!";el.classList.toggle("ruim",ruim)}
   bip();clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2600);return msg}
+// leitura para mostrar na tela: usa na hora a última cópia guardada no aparelho (se houver) e atualiza
+// quando a resposta chegar. Sem cópia, espera no máximo "ms"; depois mostra vazio e atualiza quando chegar.
+function lerRapido(chave,ler,tarde,ms){ms=ms||5000;let c=null;try{c=chave?JSON.parse(localStorage.getItem("eco.c."+chave)||"null"):null}catch(e){c=null}
+ const rede=Promise.resolve().then(ler),guarda=v=>{if(!chave)return;try{const j=JSON.stringify(v);if(j.length<300000)localStorage.setItem("eco.c."+chave,j)}catch(e){}};
+ if(c!==null){rede.then(v=>{const mud=JSON.stringify(v)!==JSON.stringify(c);guarda(v);if(mud&&tarde)tarde(v)},()=>{});return Promise.resolve(c)}
+ let venceu=false;const prazo=new Promise((_,n)=>setTimeout(()=>{venceu=true;n(new Error("demorou"))},ms));
+ rede.then(v=>{guarda(v);if(venceu&&tarde)tarde(v)},()=>{});return Promise.race([rede,prazo])}
+// botão tocado com campo vazio: avisa e deixa o campo marcado (antes o toque parecia não fazer nada)
+function faltaCampo(el,msg){try{if(typeof el==="string")el=document.querySelector(el);if(el){el.classList.add("falta");el.setAttribute("aria-invalid","true");setTimeout(()=>{el.classList.remove("falta");el.removeAttribute("aria-invalid")},1800);el.focus()}}catch(e){}toast(msg)}
 document.addEventListener("click",e=>{if(e.target.closest("#toast"))document.getElementById("toast").classList.remove("on")});
 {
 // IPCA mensal oficial (IBGE), % — atualizar quando sair um mês novo
@@ -1684,7 +1708,7 @@ async function ask(prompt,images){
   if(!sample)throw new Error("A leitura automática não está disponível agora. Confira a internet ou digite os itens.");
   if(images){const lim=sample.limits?await sample.limits():{images:false};if(!lim.images)throw new Error("Leitura de imagem indisponível agora. Use a opção de colar o texto ou digite o item.")}
   const o={modelTier:"default"};if(images)o.images=images;
-  try{return await sample.json(prompt,o)}catch(e){if(e&&e.text){const v=consertaJSON(e.text);if(v)return v}if(e&&e.code==="rate_limited")throw new Error("Muitas leituras seguidas. Espere um minuto e tente de novo.");if(e&&e.code==="not_granted")throw new Error("A leitura automática não foi liberada agora. Tente de novo mais tarde.");throw new Error("Não consegui ler esta imagem agora"+(e&&e.code?" ("+e.code+")":"")+". Tente de novo em instantes.")}
+  try{return await sample.json(prompt,o)}catch(e){if(e&&e.text){const v=consertaJSON(e.text);if(v)return v}if(e&&e.code==="rate_limited")throw new Error("Muitas leituras seguidas. Espere um minuto e tente de novo.");if(e&&e.code==="offline")throw new Error("A leitura precisa de internet. Confira a conexão e tente de novo.");if(e&&e.code==="bad_input")throw new Error(images?"Não consegui ler esta foto. Tire outra com o cupom inteiro, reto e bem iluminado.":"Não consegui ler este texto. Confira e tente de novo.");if(e&&(e.code==="ia_fora"||e.code==="ia_bloqueada"||e.code==="ia_erro"))throw new Error("A leitura automática não respondeu agora. Tente de novo em instantes ou digite os itens.");if(e&&e.code==="not_granted")throw new Error("A leitura automática não foi liberada agora. Tente de novo mais tarde.");throw new Error("Não consegui ler esta imagem agora"+(e&&e.code?" ("+e.code+")":"")+". Tente de novo em instantes.")}
 }
 async function readReceipt(input,images){
   const c=baseItens().map(i=>({id:i.id,nome:i.nome,qtd:i.qtd,preco:i.preco}));
@@ -1713,7 +1737,7 @@ $("#cart").addEventListener("click",e=>{const b=e.target.closest("[data-cdel]");
   const q=e.target.closest("[data-cqm],[data-cqp]");if(q){const id=q.dataset.cqm||q.dataset.cqp,it=cart.find(x=>x.id===id);if(!it)return;const n=Math.max(1,Math.min(99,Math.round(+it.qtd||1)+(q.dataset.cqp?1:-1)));if(n!==+it.qtd)cartPut({...it,qtd:n})}});
 $("#cart").addEventListener("change",e=>{const k=e.target.closest("[data-cqk]");if(!k)return;const it=cart.find(x=>x.id===k.dataset.cqk);if(!it)return;const n=num(k.value);if(n>0&&n<1000)cartPut({...it,qtd:+n.toFixed(3)});else renderCart()});
 $("#manualBtn").addEventListener("click",()=>{$("#vozBox").hidden=true;$("#manual").hidden=!$("#manual").hidden;if(!$("#manual").hidden)$("#mNome").focus()});
-$("#manual").addEventListener("submit",e=>{e.preventDefault();const n=$("#mNome").value.trim(),p=num($("#mPreco").value);if(!n||!(p>0))return;
+$("#manual").addEventListener("submit",e=>{e.preventDefault();const n=$("#mNome").value.trim(),p=num($("#mPreco").value);if(!n){faltaCampo("#mNome","Digite o nome do produto.");return}if(!(p>0)){faltaCampo("#mPreco","Digite o preço.");return}
   const ex=etqPend;etqPend=null;cartPut({...(ex||{un:"UN",cont:0,contUn:""}),id:uidGen("k"),nome:n,qtd:num($("#mQtd").value)||1,preco:p});$("#tagErr").textContent="";$("#mNome").value="";$("#mPreco").value="";$("#mQtd").value="1";$("#mNome").focus()});
 $("#tagFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("#tagErr").textContent="";$("#tagProg").hidden=false;
   try{const p=await prep(f,1200),mini=(await prep(f,300)).mini;
@@ -1726,14 +1750,14 @@ $("#cartClear").addEventListener("click",e=>{const b=e.currentTarget;if(!cart.le
 $("#cartDone").addEventListener("click",()=>go("escanear"));
 
 // ---------- LISTA (privada por pessoa) ----------
-$("#listForm").addEventListener("submit",e=>{e.preventDefault();const n=$("#listIn").value.trim();if(!n)return;listPut({id:uidGen("l"),nome:n.slice(0,80),feito:false});$("#listIn").value=""});
+$("#listForm").addEventListener("submit",e=>{e.preventDefault();const n=$("#listIn").value.trim();if(!n){faltaCampo("#listIn","Digite o nome do item.");return}listPut({id:uidGen("l"),nome:n.slice(0,80),feito:false});$("#listIn").value=""});
 $("#list").addEventListener("click",e=>{
   const c=e.target.closest("[data-lchk]");if(c){const i=list.find(x=>x.id===c.dataset.lchk);if(i)listPut({...i,feito:c.checked});return}
   const d=e.target.closest("[data-ldel]");if(d){listDel(d.dataset.ldel);return}
   const k=e.target.closest("[data-lcart]");if(k){const i=list.find(x=>x.id===k.dataset.lcart);if(!i)return;const h=lastByMarket()[key(i.nome)];let pr="";if(h){const e2=Object.values(h.m).sort((a,b)=>b.data.localeCompare(a.data))[0];pr=e2?String(e2.preco.toFixed(2)).replace(".",","):""}
     $("#manual").hidden=false;$("#mNome").value=i.nome;$("#mPreco").value=pr;$("#mPreco").focus();listPut({...i,feito:true});window.scrollTo({top:0,behavior:"smooth"})}
 });
-$("#listClean").addEventListener("click",()=>list.filter(i=>i.feito).forEach(i=>listDel(i.id)));
+$("#listClean").addEventListener("click",()=>{const m=list.filter(i=>i.feito);if(!m.length){toast("Nenhum item marcado. Marque os itens que já pegou.");return}m.forEach(i=>listDel(i.id));toast(m.length===1?"1 item removido.":m.length+" itens removidos.")});
 // ---------- LISTA PRÉVIA ----------
 let prevBase="compras";
 function previa(){
@@ -1768,7 +1792,7 @@ $("#segPrev").addEventListener("click",e=>{const b=e.target.closest("[data-b]");
 
 // ---------- ESCANEAR ----------
 async function onFile(f){
-  if(!f)return;$("#scanErr").textContent="";$("#review").hidden=true;
+  if(!f)return;$("#scanErr").textContent="";$("#review").hidden=true;try{const t=document.getElementById("toast");if(t)t.classList.remove("on")}catch(e){}
   try{$("#scanStatus").textContent="Preparando a foto…";$("#prog").hidden=false;
     const p=await prep(f);$("#thumb").src=p.url;$("#thumb").hidden=false;const ch=chaveDe(p.qr);
     if(ch&&buys.some(b=>b.chave===ch))throw new Error("Este cupom já foi salvo (mesmo QR Code).");
@@ -2023,7 +2047,7 @@ function purge(){if(demo)return;const lim=addDays(today(),-730);
   const last=[...rendas].sort((a,b)=>b.enviadoEm.localeCompare(a.enviadoEm))[0];for(const r of rendas)if(r!==last&&(r.enviadoEm||"9")<lim)finDel("renda",r.id).catch(()=>{})}
 
 // ---------- PDF (lido no aparelho) ----------
-// leitores carregados de três servidores públicos, um de reserva do outro (cdnjs primeiro, que é o preferido no Claude)
+// leitores carregados de três servidores públicos, um de reserva do outro (cdnjs primeiro)
 function carregaJs(urls,ok,ms=12000){return new Promise((res,rej)=>{let i=0;const prox=()=>{if(ok())return res(urls[Math.max(0,i-1)]||"");if(i>=urls.length)return rej(new Error("lib"));
   const u=urls[i++],sc=document.createElement("script");let fim=false;const t=setTimeout(()=>{if(fim)return;fim=true;sc.remove();prox()},ms);
   sc.src=u;sc.async=true;sc.onload=()=>{if(fim)return;fim=true;clearTimeout(t);if(ok())res(u);else{sc.remove();prox()}};sc.onerror=()=>{if(fim)return;fim=true;clearTimeout(t);sc.remove();prox()};document.head.appendChild(sc)};prox()})}
@@ -2407,7 +2431,7 @@ function renderResumo(){
 }
 $("#rmMes").addEventListener("change",e=>{rmMes=e.target.value;renderResumo();renderOnde()});
 document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
-$("#ctForm").addEventListener("submit",e=>{e.preventDefault();const n=$("#ctNome").value.trim(),v=num($("#ctVal").value);if(!n||!(v>0)){$("#ctVal").focus();return}
+$("#ctForm").addEventListener("submit",e=>{e.preventDefault();const n=$("#ctNome").value.trim(),v=num($("#ctVal").value);if(!n){faltaCampo("#ctNome","Digite o nome da conta.");return}if(!(v>0)){faltaCampo("#ctVal","Digite o valor da conta.");return}
   const ex=contas.find(x=>key(x.nome)===key(n));finPut("contas",{id:ex?.id||uidGen("c"),nome:n.slice(0,40),valor:+v.toFixed(2)}).then(()=>toast(ex?"Conta fixa atualizada.":"Conta fixa cadastrada.")).catch(()=>{});$("#ctNome").value="";$("#ctVal").value="";$("#ctNome").focus()});
 $("#ctChips").addEventListener("click",e=>{const b=e.target.closest("[data-chip]");if(b){$("#ctNome").value=b.dataset.chip;$("#ctVal").focus()}});
 $("#ctList").addEventListener("click",e=>{const b=e.target.closest("[data-cdel]");if(b)finDel("contas",b.dataset.cdel).catch(()=>{})});
@@ -2418,9 +2442,9 @@ function renderDados(){$("#pvWhen").textContent=demo?"Modo de exemplo: nada é s
 function renderFin(){if(typeof onbTick==="function")setTimeout(onbTick,0);renderVale();renderResumo();renderReserva();renderOnde();renderConta();renderRenda();renderCartao();renderDados()}
 function setPriv(v){document.body.classList.toggle("priv",v);try{localStorage.setItem(LSF.priv,v?"1":"")}catch(e){}renderDados();try{uiSalvar({priv:!!v})}catch(e){}}
 try{if(localStorage.getItem(LSF.priv))document.body.classList.add("priv")}catch(e){}
-// ---------- LEVAR OS DADOS PARA O APP NOVO (fora do Claude) ----------
+// ---------- LEVAR OS DADOS PARA O APP NOVO ----------
 $("#levarNovo").addEventListener("click",async()=>{if(window.economoTrazerMeus){economoTrazerMeus();return}const b=$("#levarNovo"),tx=b.querySelector(".ct");if(b.disabled)return;
-  if(!dbR||!uid){toast("Abra o app logado na sua conta do Claude para levar os seus dados.");return}
+  if(!dbR||!uid){toast("Entre no app com a sua conta para levar os seus dados.");return}
   b.disabled=true;tx.textContent="Juntando os seus dados…";
   try{const base="data/users/"+uid,docs={},pub={},nomes=["compras","carrinho","lista","renda","faturas","contas","extratos","fotos","config","folhetos","pendentes","abastecidas","anotados"];
     const cols=new Set(["","lists/perfis","lists/conta","lists/config"]),ids=(perfis||[]).map(p=>p.id);if(!ids.includes("p0"))ids.push("p0");
@@ -2609,15 +2633,15 @@ async function pinHash(id,pin){const s="minhasCompras|"+id+"|"+pin;try{const b=a
 function normPerf(l){const p0=l.find(p=>p&&p.id==="p0")||{id:"p0",nome:"Principal",cor:PCOR[0],pin:""};return[p0,...l.filter(p=>p&&p.id&&p.id!=="p0"&&p.nome).sort((a,b)=>(a.criado||"").localeCompare(b.criado||"")).slice(0,MAXP-1)]}
 async function perfPut(p){if(db&&uid)return db.doc("data/users/"+uid+"/lists/perfis/"+p.id).set(p);const l=perfis.filter(x=>x.id!==p.id).concat([p]);lsSet(LPF,l);startProfiles(l)}
 async function perfDelRec(id){if(db&&uid)return db.doc("data/users/"+uid+"/lists/perfis/"+id).delete();const l=perfis.filter(x=>x.id!==id);lsSet(LPF,l);startProfiles(l)}
-function renderPerfChip(){const p=perfAtual();$("#perfBtn").innerHTML=`${avHtml(p)}<span class="pnm">${esc(p.nome)}</span>`;$("#perfBtn").hidden=false}
+function renderPerfChip(){const p=perfAtual();$("#perfBtn").innerHTML=`${avHtml(p)}<span class="pnm">${esc(p.nome)}</span>`;$("#perfBtn").title=p.nome||"";$("#perfBtn").setAttribute("aria-label","Perfil: "+(p.nome||"")+". Trocar de perfil");$("#perfBtn").hidden=false}
 function startProfiles(l){if(!perfReady)contaAntiga=Array.isArray(l)&&l.length>0;perfis=normPerf(l);if(perfReady&&cadDados)setTimeout(publicarDiretorio,900);if(typeof limparOrfaos==="function")setTimeout(limparOrfaos,800);if(typeof registrarUso==="function")setTimeout(registrarUso,1500);
   if(!perfReady){perfReady=true;let s=null;try{s=sessionStorage.getItem(SPID)}catch(e){}const ok=s&&perfis.some(p=>p.id===s);
-    if(!ok){abrirRole(true)}else{pid=ok?s:"p0";renderPerfChip();subscribe();checkTipo()}setTimeout(portaCadastro,300)}
+    if(!ok){abrirRole(true)}else{pid=ok?s:"p0";renderPerfChip();subscribe();checkTipo();pedirPinSeFalta()}setTimeout(portaCadastro,300)}
   else{if(!perfis.some(p=>p.id===pid))entrar("p0");renderPerfChip()}
   renderPerf()}
 let perfRole="pf";const tipoDoPerf=p=>(p&&p.tipo)||"pf",doPapel=()=>perfis.filter(p=>tipoDoPerf(p)===perfRole&&!(typeof pjOrfao==="function"&&p.id!==pid&&pjOrfao(p)));
 function abrirRole(gate){$("#cfgScr").hidden=true;perfGate=gate;$("#perfScr").hidden=true;$("#roleScr").hidden=false;$("#roleClose").hidden=gate;document.body.classList.add("lock")}
-function novoPerfilForm(){perfMode="new";const pj=perfRole==="pj";$("#pnTit").textContent=pj?"Novo estabelecimento":"Novo perfil";$("#pnNomeL").textContent=pj?"Nome do estabelecimento":"Nome";$("#pnNome").placeholder=pj?"Ex.: Mercado Bom Preço":"Ex.: Júlia";$("#pnPinL").textContent=pj?"PIN de acesso (4 a 6 números)":"PIN (opcional, 4 a 6 números)";$("#pnNome").value="";$("#pnPin").value="";$("#pnErr").textContent="";$("#pnPj").hidden=!pj;$("#pnRamoBox").hidden=!pj;for(const k of["#pnCid","#pnZap","#pnCnpj","#pnRamo"])$(k).value="";$("#pnRamoG").innerHTML=RAMOS.map(([k,n,d])=>`<button type="button" data-ramo="${k}" aria-pressed="false"><b>${n}</b>${d?`<small>${d}</small>`:""}</button>`).join("");renderPerf();setTimeout(()=>$("#pnNome").focus(),50)}
+function novoPerfilForm(){perfMode="new";const pj=perfRole==="pj";$("#pnTit").textContent=pj?"Novo estabelecimento":"Novo perfil";$("#pnNomeL").textContent=pj?"Nome do estabelecimento":"Nome";$("#pnNome").placeholder=pj?"Ex.: Mercado Bom Preço":"Ex.: Júlia";$("#pnPinL").textContent=pj?"PIN de acesso (4 a 6 números)":"PIN do perfil (4 a 6 números)";$("#pnNome").value="";$("#pnPin").value="";$("#pnErr").textContent="";$("#pnPj").hidden=!pj;$("#pnRamoBox").hidden=!pj;for(const k of["#pnCid","#pnZap","#pnCnpj","#pnRamo"])$(k).value="";$("#pnRamoG").innerHTML=RAMOS.map(([k,n,d])=>`<button type="button" data-ramo="${k}" aria-pressed="false"><b>${n}</b>${d?`<small>${d}</small>`:""}</button>`).join("");renderPerf();setTimeout(()=>$("#pnNome").focus(),50)}
 function abrirPerfis(gate,role){$("#cfgScr").hidden=true;perfGate=gate;perfRole=role||tipoDoPerf(perfAtual());perfMode="grid";perfDelArm=false;$("#roleScr").hidden=true;$("#perfScr").hidden=false;document.body.classList.add("lock");
   if(!doPapel().length){novoPerfilForm()}else renderPerf();if(!gate){const p=perfAtual();$("#pcNome").value=p.nome;$("#pcPin").value="";$("#pcSem").checked=false;$("#pcMsg").textContent=""}}
 function fecharPerfis(){if(perfGate)return;$("#perfScr").hidden=true;document.body.classList.remove("lock");checkTipo()}
@@ -2625,9 +2649,14 @@ function renderPerf(){
   const pj=perfRole==="pj",lp=doPapel();$("#perfSub").textContent=pj?"Estabelecimento · qual loja vai usar?":"Pessoa física · quem está usando?";$("#perfRole").textContent=pj?"Sou pessoa física":"Sou estabelecimento";
   $("#perfGrid").innerHTML=lp.map(p=>`<button class="pf${!perfGate&&p.id===pid?" on":""}" data-pf="${esc(p.id)}">${avHtml(p)}<span class="pn">${esc(p.nome)}</span><span class="pmeta">${!perfGate&&p.id===pid?"em uso":p.pin?"com PIN":"&nbsp;"}</span></button>`).join("")+(perfis.length<MAXNOVO?`<button class="pf add" id="pfAdd"><span class="av">+</span><span class="pn">${pj?"Novo estabelecimento":"Novo perfil"}</span><span class="pmeta">${perfis.length} de ${MAXNOVO}</span></button>`:"");
   $("#perfGrid").hidden=perfMode!=="grid";$("#pinForm").hidden=perfMode!=="pin";$("#perfNew").hidden=perfMode!=="new";$("#perfClose").hidden=perfGate;
-  $("#pcDel").hidden=pid==="p0";$("#pcSem").closest("label").hidden=tipoDoPerf(perfAtual())==="pj";$("#pcHasPin").textContent=perfAtual().pin?"Este perfil tem PIN.":"Este perfil não tem PIN.";renderOutros()}
+  $("#pcDel").hidden=pid==="p0";$("#pcSem").closest("label").hidden=true;$("#pcHasPin").textContent=perfAtual().pin?"Este perfil tem PIN.":"Este perfil não tem PIN.";renderOutros()}
 function entrar(id){pid=id;try{sessionStorage.setItem(SPID,id)}catch(e){}perfGate=false;$("#perfScr").hidden=true;document.body.classList.remove("lock");
-  if(demo){demo=false;$("#demoBanner").hidden=true}renderPerfChip();subscribe();go("hoje");checkTipo()}
+  if(demo){demo=false;$("#demoBanner").hidden=true}renderPerfChip();subscribe();go("hoje");checkTipo();pedirPinSeFalta()}
+const PINPEDIDO=new Set();
+function pedirPinSeFalta(n){n=n||0;if(n>40)return;setTimeout(()=>{try{const p=perfAtual();if(demo||!db||!uid||!p||p.pin||PINPEDIDO.has(p.id))return;
+  const livre=["#cadScr","#tutScr","#apScr","#roleScr","#perfScr","#finIntro","#devScr","#onbBar","#cfgScr","#mlScr","#pvScr","#rtScr","#banScr","#termScr"].every(k=>{const e=$(k);return!e||e.hidden});if(!livre||!perfReady){pedirPinSeFalta(n+1);return}
+  if(!perfis.some(x=>x.id===p.id))return;PINPEDIDO.add(p.id);abrirCfg();$("#cfgPin").hidden=false;$("#cfgPinBtn").setAttribute("aria-expanded","true");$("#pcMsg").textContent="Para proteger os seus dados, crie um PIN de 4 a 6 números para este perfil e toque em Salvar.";
+  $("#cfgPinBtn").scrollIntoView({block:"start"});$("#pcPin").focus({preventScroll:true})}catch(e){}},n?1500:1200)}
 $("#perfBtn").addEventListener("click",()=>abrirCfg());
 $("#perfRole").addEventListener("click",()=>abrirRole(perfGate));
 $("#roleClose").addEventListener("click",()=>{$("#roleScr").hidden=true;document.body.classList.remove("lock")});
@@ -2644,14 +2673,15 @@ $("#pinBack").addEventListener("click",()=>{perfMode="grid";renderPerf()});
 $("#pnBack").addEventListener("click",()=>{if(!doPapel().length){abrirRole(perfGate);return}perfMode="grid";renderPerf()});
 $("#pnRamoG")&&$("#pnRamoG").addEventListener("click",e=>{const b=e.target.closest("[data-ramo]");if(!b)return;$("#pnRamo").value=b.dataset.ramo;for(const x of document.querySelectorAll("#pnRamoG [data-ramo]"))x.setAttribute("aria-pressed",x===b);$("#pnErr").textContent="";const nm=$("#pnNome");if(nm&&!nm.value)nm.placeholder=b.dataset.ramo==="mercado"?"Ex.: Supermercado Juba":"Nome do estabelecimento"});
 $("#perfNew").addEventListener("submit",async e=>{e.preventDefault();const nome=$("#pnNome").value.trim().slice(0,24),pin=$("#pnPin").value.trim();
-  if(perfRole==="pj"&&!$("#pnRamo").value){$("#pnErr").textContent="Escolha o ramo do estabelecimento.";return}if(!nome){$("#pnErr").textContent=perfRole==="pj"?"Dê o nome do estabelecimento.":"Dê um nome ao perfil.";return}if(perfRole==="pj"&&!pin){$("#pnErr").textContent="O estabelecimento precisa de um PIN de acesso.";return}
+  if(perfRole==="pj"&&!$("#pnRamo").value){$("#pnErr").textContent="Escolha o ramo do estabelecimento.";return}if(!nome){$("#pnErr").textContent=perfRole==="pj"?"Dê o nome do estabelecimento.":"Dê um nome ao perfil.";return}if(!pin){$("#pnErr").textContent=perfRole==="pj"?"O estabelecimento precisa de um PIN de acesso.":"Crie um PIN de 4 a 6 números para o perfil.";$("#pnPin").focus();return}
   const pjCid=$("#pnCid").value.trim(),pjCn=$("#pnCnpj").value.replace(/\D/g,""),pjRamo=$("#pnRamo").value;if(perfRole==="pj"&&!pjRamo){$("#pnErr").textContent="Escolha o ramo do estabelecimento.";return}if(perfRole==="pj"&&!pjCid){$("#pnErr").textContent="Informe a cidade do estabelecimento.";$("#pnCid").focus();return}if(perfRole==="pj"&&pjCn&&!docOk(pjCn)){$("#pnErr").textContent="CNPJ ou CPF inválido: confira os números.";return}if(pin&&!/^\d{4,6}$/.test(pin)){$("#pnErr").textContent="O PIN deve ter de 4 a 6 números.";return}if(perfis.length>=MAXNOVO){$("#pnErr").textContent="Limite de "+MAXNOVO+" perfis: o principal e mais 4.";return}
   const id="p"+Date.now().toString(36),p={id,nome,cor:PCOR[perfis.length%PCOR.length],pin:pin?await pinHash(id,pin):"",criado:new Date().toISOString(),tipo:perfRole,...(perfRole==="pf"?{onb:"pendente"}:{ramo:pjRamo})};
   try{await perfPut(p);perfis=normPerf(perfis.concat([p]));entrar(id);
     if(perfRole==="pj"){try{await saveMeu({id:meuId(),ramo:pjRamo,nome,cidade:pjCid.slice(0,60),zap:$("#pnZap").value.trim().slice(0,30),cnpj:pjCn,endereco:"",entrega:false,taxa:0,minimo:0,horario:"",produtos:[],atualizado:today()});toast("Estabelecimento criado e cadastrado.")}catch(er){toast("Estabelecimento criado.");$("#mkMsg").textContent="Complete o cadastro aqui: "+er.message;go("pjloja")}}else toast("Perfil criado.")}catch(er){$("#pnErr").textContent="Não consegui criar: "+er.message}});
 $("#perfCfg").addEventListener("submit",async e=>{e.preventDefault();const p={...perfAtual()},nome=$("#pcNome").value.trim().slice(0,24),pin=$("#pcPin").value.trim();
   if(!nome){$("#pcMsg").textContent="O nome não pode ficar vazio.";return}if(pin&&!/^\d{4,6}$/.test(pin)){$("#pcMsg").textContent="O PIN deve ter de 4 a 6 números.";return}
-  p.nome=nome;if(pin)p.pin=await pinHash(p.id,pin);else if($("#pcSem").checked&&tipoDoPerf(p)!=="pj")p.pin="";
+  if(!pin&&!p.pin){$("#pcMsg").textContent="Crie um PIN de 4 a 6 números para este perfil.";$("#pcPin").focus();return}
+  p.nome=nome;if(pin)p.pin=await pinHash(p.id,pin);
   try{await perfPut(p);perfis=normPerf(perfis.filter(x=>x.id!==p.id).concat([p]));renderPerfChip();renderPerf();$("#pcPin").value="";$("#pcSem").checked=false;$("#pcMsg").textContent=toast("Perfil salvo.");if(!$("#cfgScr").hidden)renderCfg()}catch(er){$("#pcMsg").textContent="Não consegui salvar: "+er.message}});
 $("#pcDel").addEventListener("click",async()=>{const b=$("#pcDel");if(pid==="p0")return;if(!perfDelArm){perfDelArm=true;b.textContent="Toque de novo: apaga o perfil e todos os dados dele";return}
   perfDelArm=false;b.disabled=true;const id=pid;if(compart){compart=false;await publicarComunidade().catch(()=>{})}
@@ -2709,7 +2739,7 @@ $("#pedMerc").addEventListener("change",e=>{$("#pedBusca").value="";pedMonta(e.t
 $("#pedBusca").addEventListener("input",()=>{renderPedItens()});
 $("#pedItens").addEventListener("change",e=>{const t=e.target;if(t.dataset.ps){ped.itens[+t.dataset.ps].sel=t.checked;renderPedItens();renderPedTot()}if(t.dataset.pq){const v=num(t.value);ped.itens[+t.dataset.pq].qtd=v>0?v:0;if(v>0)ped.itens[+t.dataset.pq].sel=true;renderPed()}});
 $("#pedItens").addEventListener("click",e=>{const b=e.target.closest("[data-px]");if(b){ped.itens.splice(+b.dataset.px,1);renderPed()}});
-$("#pedAdd").addEventListener("submit",e=>{e.preventDefault();const n=$("#pedNovo").value.trim();if(!n||!ped.mid)return;const o=bestFor(n,pedOfs(ped.mid));
+$("#pedAdd").addEventListener("submit",e=>{e.preventDefault();const n=$("#pedNovo").value.trim();if(!n){faltaCampo("#pedNovo","Digite o produto.");return}if(!ped.mid)return;const o=bestFor(n,pedOfs(ped.mid));
   ped.itens.unshift({id:uidGen("p"),nome:o?o.nome:n.slice(0,80),qtd:1,un:o?(o.un||"UN"):"UN",preco:o?+o.preco:null,promo:!!(o&&o.promo),sel:true,src:"extra"});$("#pedNovo").value="";$("#pedBusca").value="";renderPed()});
 for(const [id,k] of [["#pedNome","nome"],["#pedEnd","end"],["#pedPag","pag"]])$(id).addEventListener("change",e=>{pedDados[k]=e.target.value.trim().slice(0,160);savePedDados();renderPedTot()});
 for(const id of ["#pedNome","#pedEnd","#pedObs"])$(id).addEventListener("input",e=>{if(id!=="#pedObs")pedDados[id==="#pedNome"?"nome":"end"]=e.target.value.slice(0,160);renderPedTot()});
@@ -3125,13 +3155,13 @@ async function registrarUso(){if(!db||!uid)return;if(document.body.classList.con
   const dias=[...new Set([...(Array.isArray(cur.dias)?cur.dias:[]),today()])].sort().slice(-90);if(cur.ultimo===today()&&cur.pf===pf&&cur.pj===pj&&cur.versao===APPV&&Array.isArray(cur.dias)&&cur.dias.includes(today()))return;await ref.set({...cur,criado:cur.criado||today(),ultimo:today(),pf,pj,versao:APPV,dias})}catch(e){}}
 
 // ---------- PAINEL DO DESENVOLVEDOR ----------
-const APPV="2026.12.22.2240";
+const APPV="2026.12.23.0115";
 const NOVIDADES=[["11/12","Entrada separada: pessoa física ou estabelecimento, cada um com seus perfis e PIN"],["11/12","Área do estabelecimento: painel, produtos, promoções, folheto com fotos e loja"],["11/12","Tela Hoje, onde comprar mais barato, preços da comunidade, despensa, avisos de preço, trocas e retrato do mês"],["11/12","Vale-alimentação, extrato da conta corrente com cruzamento, cidade da compra"],["11/12","Renda, fatura, reserva de emergência, perfis com PIN, pedido de entrega pelo WhatsApp"]];
 let devOk=false,devUsers=[];
 async function devPinHash(pin){return pinHash("dev",pin)}
 async function abrirDev(){$("#devScr").hidden=false;document.body.classList.add("lock");$("#devBody").hidden=true;$("#devErr").textContent="";$("#devPin").value="";
   if(!db||!uid){$("#devErr").textContent="O painel só abre com o e-mail do desenvolvedor.";$("#devForm").hidden=true;return}
-  let cfg=null;try{const s=await db.doc("admin/config").get();cfg=s.exists?mut(s.data()):{}}catch(e){$("#devErr").textContent="Acesso só para o desenvolvedor do app.";$("#devForm").hidden=true;return}
+  let cfg=null;try{const s=await db.doc("admin/config").get();cfg=s.exists?mut(s.data()):{}}catch(e){let v="";try{if(window.economoVerificarDono)v=await economoVerificarDono()}catch(er){}$("#devErr").textContent=v||"Acesso só para o desenvolvedor do app.";$("#devForm").hidden=true;return}
   $("#devForm").hidden=false;$("#devForm").dataset.novo=cfg&&cfg.pin?"":"1";$("#devPinL").textContent=cfg&&cfg.pin?"PIN do desenvolvedor":"Crie o PIN do desenvolvedor (4 a 6 números)";$("#devPin").focus()}
 $("#devForm").addEventListener("submit",async e=>{e.preventDefault();if(pinBloq("#devErr"))return;const pin=$("#devPin").value.trim();if(!/^\d{4,6}$/.test(pin)){$("#devErr").textContent="PIN de 4 a 6 números.";return}
   try{const h=await devPinHash(pin);if($("#devForm").dataset.novo){await db.doc("admin/config").set({pin:h,criado:today()})}else{const s=await db.doc("admin/config").get();if(!s.exists||mut(s.data()).pin!==h){pinErrou();$("#devErr").textContent="PIN incorreto.";$("#devPin").value="";return}}
@@ -3375,7 +3405,7 @@ function saudeTag(nome){const s=saude(nome);return s?`<span class="stag" title="
 // tela
 function abrirCfg(){renderCfgCad();fecharPerfisSilencioso();$("#cfgScr").hidden=false;document.body.classList.add("lock");$("#cfgScr").scrollTop=0;
   const p=perfAtual();$("#pcNome").value=p.nome;$("#pcPin").value="";$("#pcSem").checked=false;$("#pcMsg").textContent="";perfDelArm=false;$("#pcDel").textContent="Excluir este perfil";
-  $("#pcDel").hidden=pid==="p0";$("#pcSem").closest("label").hidden=tipoDoPerf(p)==="pj";$("#pcHasPin").textContent=p.pin?"Este perfil tem PIN.":"Este perfil não tem PIN.";
+  $("#pcDel").hidden=pid==="p0";$("#pcSem").closest("label").hidden=true;$("#pcHasPin").textContent=p.pin?"Este perfil tem PIN.":"Este perfil não tem PIN.";
   for(const[b,s]of[["#cfgSaudeBtn","#cfgSaude"],["#cfgPinBtn","#cfgPin"],["#cfgSugBtn","#cfgSug"]]){$(s).hidden=true;$(b).setAttribute("aria-expanded","false")}
   $("#sgErr").textContent="";renderCfg()}
 function fecharPerfisSilencioso(){if(!$("#perfScr").hidden&&!perfGate){$("#perfScr").hidden=true}}
@@ -3615,7 +3645,7 @@ document.addEventListener("click",async e=>{
 });
 
 // ---------- MERCADOS VISTOS NOS CUPONS: CONVITE E IMPORTAÇÃO ----------
-const APP_URL="https://claude.ai/artifact/6TjFfwn66bPfiaHprny4Ch";
+const APP_URL="https://economo-app.github.io/economo-site/";
 function mercadoCadastrado(nome,cid,cnpj){const k=key(nome),c=key(normCidade(cid||""));return globalMercsAtivos().some(m=>(cnpj&&m.cnpj&&String(m.cnpj).replace(/\D/g,"")===cnpj)||((!c||!m.cidade||key(normCidade(m.cidade))===c)&&(key(m.nome)===k||sim(m.nome,nome)>=.82)))}
 function leadsCom(){const by=new Map();for(const c of comunidade){if(!c||!c.m)continue;const cn=String(c.cn||"").replace(/\D/g,""),id=cn||key(c.m)+"|"+key(c.c||"");
     const x=by.get(id)||{id,nome:String(c.m).slice(0,40),cidade:c.c||"",cnpj:cn,clientes:new Set(),cupons:0,prod:new Set(),ult:""};x.cupons++;if(c._u)x.clientes.add(c._u);for(const it of c.i||[])if(it&&it.n)x.prod.add(key(it.n));if(String(c.d)>x.ult)x.ult=String(c.d);if(!x.cnpj&&cn)x.cnpj=cn;by.set(id,x)}
@@ -3662,7 +3692,7 @@ function otm(p,v){const i=String(p).lastIndexOf("/");if(i<0)return;const col=p.s
 function otmJunta(fn,arr){const P=OTMP[fn];if(!P)return arr;let out=arr;const agora=Date.now();for(const[id,o]of Object.entries(P)){const srv=arr.find(x=>x&&x.id===id);
  const chegou=o.v===null?!srv:(srv&&JSON.stringify(srv)===JSON.stringify(o.v));if(chegou||agora-o.t>10000){delete P[id];continue}
  out=out.filter(x=>!(x&&x.id===id));if(o.v)out.push(o.v)}return out}
-// campo obrigatório vazio: no celular dentro do app do Claude o aviso do navegador às vezes não aparece
+// campo obrigatório vazio: no celular, dentro de outro app, o aviso do navegador às vezes não aparece
 // e o botão parecia "morto". Agora o campo fica vermelho e aparece o aviso.
 var invT=0;document.addEventListener("invalid",e=>{const el=e.target;if(!el||!el.classList)return;e.preventDefault();el.classList.add("faltou");if(Date.now()-invT<500)return;invT=Date.now();const lab=(el.getAttribute("aria-label")||(el.labels&&el.labels[0]&&el.labels[0].textContent)||el.placeholder||"o campo destacado").trim();const m="Preencha: "+lab;try{const t=document.getElementById("toast");if(t){document.getElementById("toastTxt").textContent=m;t.classList.remove("on");void t.offsetWidth;t.classList.add("on");clearTimeout(invT.t);setTimeout(()=>t.classList.remove("on"),2600)}}catch(er){}try{el.focus({preventScroll:false})}catch(er){}},true);
 document.addEventListener("input",e=>{const el=e.target;if(el&&el.classList&&el.classList.contains("faltou"))el.classList.remove("faltou")},true);
@@ -3716,7 +3746,7 @@ const corOk=c=>/^#[0-9a-f]{3,8}$/i.test(String(c||""))?c:"#6b7280";
 var ehDono=null;
 async function souDonoApp(){if(ehDono!==null)return ehDono;let r=false;
   try{const u=await claude.use("user");if(u&&typeof u.isOwner==="function"&&(await u.isOwner())===true)r=true}catch(e){}
-  if(!r&&db){try{const s=await db.doc("admin/config").get();if(s&&s.exists)r=true}catch(e){}}
+  if(!r&&db&&!(window.claude&&claude.economoNuvem)){try{const s=await db.doc("admin/config").get();if(s&&s.exists)r=true}catch(e){}}
   ehDono=r;return r}
 const p0Generico=()=>{const p0=perfis.find(p=>p.id==="p0");return!!(p0&&p0.nome==="Principal")};
 // o perfil base da conta ganha o nome do cadastro; "Principal" fica só para o desenvolvedor. Nada de dado muda de lugar.
@@ -3741,12 +3771,15 @@ async function espelharCadastro(forcar){if(!db||!uid||!cadDados)return;const pc=
 function abrirCadastro(modo){cadModo=modo;const ed=modo==="editar",pa=perfAtual(),d=(ed?cadDoPerfil(pa):cadDados)||{},p0=perfis.find(p=>p.id==="p0");
   $("#cadNome").value=d.nome||(ed?(pa.nome&&pa.nome!=="Principal"?pa.nome:""):(p0&&p0.nome&&p0.nome!=="Principal"?p0.nome:""));$("#cadEmail").value=d.email||"";$("#cadZap").value=d.zap?zapFmt(d.zap):"";$("#cadCid").value=d.cidade||"";
   try{cadVeicPoe(d.veic)}catch(e){}$("#cadErr").textContent="";$("#cadPular").hidden=true;$("#cadCancel").hidden=!ed;$("#cadPin").value="";
-  {const p0b=perfis.find(p=>p.id==="p0");$("#cadPinBox").hidden=ed||ehDono!==false||!p0Generico()||!!(p0b&&p0b.pin)}
+  {const p0b=perfis.find(p=>p.id==="p0");$("#cadPinBox").hidden=ed||!!(p0b&&p0b.pin)}
   $("#cadTit").textContent=ed?"Meu cadastro":contaAntiga?"Complete seu cadastro":"Crie seu cadastro";
   $("#cadSub").textContent=ed?`Dados de contato do perfil ${pa.nome||""}. Cada perfil tem os seus.`:"Leva menos de um minuto.";
   $("#cadAntigo").hidden=ed||!contaAntiga;$("#cadGo").textContent=ed?"Salvar":"Criar cadastro";
+  {const f=cadFalta(d);if(ed&&f.length&&d&&d.nome)$("#cadSub").textContent="Complete o seu cadastro: falta "+f.join(", ")+".";}
   $("#cadScr").hidden=false;document.body.classList.add("lock");$("#cadScr").scrollTop=0;
   if(!ed)setTimeout(()=>{(!$("#cadNome").value?$("#cadNome"):$("#cadEmail")).focus()},80)}
+// o que falta num cadastro (cadastros antigos podem estar sem WhatsApp ou cidade)
+function cadFalta(d){d=d||{};const f=[];if(!d.nome||String(d.nome).trim().length<2)f.push("nome");if(!emailOk(String(d.email||"")))f.push("e-mail");const z=zapDig(d.zap);if(z.length<10||z.length>11)f.push("WhatsApp");if(!d.cidade||String(d.cidade).trim().length<3)f.push("estado e cidade");return f}
 function soltarTela(){if($("#roleScr").hidden&&$("#perfScr").hidden&&$("#cfgScr").hidden&&$("#apScr").hidden&&$("#cadScr").hidden&&$("#tutScr").hidden)document.body.classList.remove("lock")}
 function fecharCadastro(){$("#cadScr").hidden=true;soltarTela()}
 $("#cadVTem").addEventListener("change",cadVeicMostra);
@@ -3757,9 +3790,11 @@ $("#cadForm").addEventListener("submit",async e=>{e.preventDefault();const err=m
   const nome=$("#cadNome").value.trim().replace(/\s+/g," ").slice(0,60),email=$("#cadEmail").value.trim().toLowerCase(),zap=zapDig($("#cadZap").value),cidade=cidCanon($("#cadCid").value);
   if(nome.length<2){err("Digite o seu nome.");$("#cadNome").focus();return}
   if(!emailOk(email)){err("Digite um e-mail válido, como voce@email.com.");$("#cadEmail").focus();return}
-  if(zap&&(zap.length<10||zap.length>11)){err("Confira o WhatsApp: DDD e número, como (65) 99999-9999.");$("#cadZap").focus();return}
-  if($("#cadCid").value.trim()&&cidade.length<3){err("Confira o nome da cidade.");$("#cadCid").focus();return}
-  const pinBase=$("#cadPinBox").hidden?"":$("#cadPin").value.trim();if(pinBase&&!/^\d{4,6}$/.test(pinBase)){err("O PIN deve ter de 4 a 6 números.");$("#cadPin").focus();return}
+  if(!zap){err("Digite o seu WhatsApp com DDD, como (65) 99999-9999.");$("#cadZap").focus();return}
+  if(zap.length<10||zap.length>11){err("Confira o WhatsApp: DDD e número, como (65) 99999-9999.");$("#cadZap").focus();return}
+  if(!$("#cadCid").value.trim()){err("Escolha o seu estado e a sua cidade, como Araputanga - MT.");$("#cadCid").focus();return}
+  if(cidade.length<3){err("Confira o nome da cidade.");$("#cadCid").focus();return}
+  const pinBase=$("#cadPinBox").hidden?"":$("#cadPin").value.trim();if(!$("#cadPinBox").hidden&&!pinBase){err("Crie o PIN do seu perfil: de 4 a 6 números.");$("#cadPin").focus();return}if(pinBase&&!/^\d{4,6}$/.test(pinBase)){err("O PIN deve ter de 4 a 6 números, sem letras.");$("#cadPin").focus();return}
   const veic=cadVeicLe();
   if(!db||!uid){err("Sem conexão com o app agora. Tente de novo em instantes.");return}
   const b=$("#cadGo"),txt=b.textContent;b.disabled=true;b.textContent="Salvando…";err("");
@@ -3768,7 +3803,9 @@ $("#cadForm").addEventListener("submit",async e=>{e.preventDefault();const err=m
     try{const np={...pa,cad:c};await perfPut(np);perfis=normPerf(perfis.filter(x=>x.id!==np.id).concat([np]));espelharCadastro(true);renderCfgCad();fecharCadastro();if(!$("#cfgScr").hidden)renderCfg();toast("Cadastro do perfil atualizado.")}
     catch(er){err("Não deu para salvar agora. Confira a internet e tente de novo.")}finally{b.disabled=false;b.textContent=txt}return}
   const d={...(cadDados||{}),nome,email,zap,cidade,criado:(cadDados&&cadDados.criado)||agora,atualizado:agora};if(veic)d.veic=veic;else delete d.veic;
-  try{await db.doc(CADP()).set(d);cadDados=d;espelharCadastro(true);await nomearPerfilBase(pinBase);publicarDiretorio();renderCfgCad();
+  try{await db.doc(CADP()).set(d);cadDados=d;espelharCadastro(true);
+    if(pinBase){const p0=perfis.find(p=>p.id==="p0");if(p0&&!p0.pin){const np={...p0,pin:await pinHash("p0",pinBase)};try{await perfPut(np);perfis=normPerf(perfis.filter(x=>x.id!=="p0").concat([np]))}catch(er){}}}
+    await nomearPerfilBase(pinBase);publicarDiretorio();renderCfgCad();
     const era=cadModo;fecharCadastro();if(era==="gate"){abrirApresentacao()}else{if(!$("#cfgScr").hidden)renderCfg();toast("Cadastro atualizado.")}}
   catch(er){err(document.body.classList.contains("semEsc")?"Não deu para salvar: o seu acesso no Ecônomo só permite ver. Peça a quem administra o app para mudar o seu acesso para Editor.":"Não deu para salvar agora. Confira a internet e tente de novo.");if(cadModo==="gate")$("#cadPular").hidden=false}
   finally{b.disabled=false;b.textContent=txt}});
@@ -4003,15 +4040,15 @@ document.addEventListener("change",async e=>{const t=e.target;if(!t||t.tagName!=
 // aviso de versão nova: o app compara a versão dele com a publicada
 function verCheca(){try{const d=dbR||db;if(!d)return;d.doc("folhetos/_versao").get().then(x=>{const v=x&&x.exists&&(mut(x.data())||{}).v;const el=$("#atuAv");if(!el)return;const precisa=!!(v&&String(v)>APPV);el.style.display=precisa?"flex":"none";if(precisa){let t=null;try{t=JSON.parse(localStorage.getItem("atuTentou")||"null")}catch(er){}if(t&&t.de===APPV&&Date.now()-t.em<600000){el.querySelector("span").textContent="O celular ainda está com a versão antiga. Feche o Ecônomo de vez e abra de novo pelo link.";const b=$("#atuOk");b.textContent="Copiar o link";b.dataset.copia="1"}}}).catch(()=>{})}catch(e){}}
 setTimeout(verCheca,4000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheca()});setInterval(verCheca,300000);
-document.addEventListener("click",async e=>{const b=e.target.closest("#atuOk");if(!b)return;if(b.dataset.copia){try{await navigator.clipboard.writeText("https://claude.ai/artifact/6TjFfwn66bPfiaHprny4Ch");toast("Link copiado. Feche o app e abra por ele.")}catch(er){toast("Feche o app e abra de novo pelo link do Ecônomo.")}return}try{localStorage.setItem("atuTentou",JSON.stringify({de:APPV,em:Date.now()}))}catch(er){}try{location.reload()}catch(er){}});
+document.addEventListener("click",async e=>{const b=e.target.closest("#atuOk");if(!b)return;if(b.dataset.copia){try{await navigator.clipboard.writeText("https://economo-app.github.io/economo-site/");toast("Link copiado. Feche o app e abra por ele.")}catch(er){toast("Feche o app e abra de novo pelo link do Ecônomo.")}return}try{localStorage.setItem("atuTentou",JSON.stringify({de:APPV,em:Date.now()}))}catch(er){}try{location.reload()}catch(er){}});
 // ---------- QUEM VÊ AS PRÉVIAS ----------
 // O desenvolvedor sempre vê. As outras contas só veem se estiverem liberadas no painel (folhetos/_previas).
 const PREVDOC="folhetos/_previas";var prevUids={};
 document.body.classList.add("semPrevias");
 async function carregarPrevias(){let ok=false;try{ok=await souDonoApp()}catch(e){}
-  try{const d=dbR||db;if(d){const x=await d.doc(PREVDOC).get();prevUids=(x&&x.exists&&(mut(x.data())||{}).uids)||{}}}catch(e){}
+  try{const d=dbR||db;if(d){const x=await d.doc(PREVDOC).get();prevUids=(x&&x.exists&&(mut(x.data())||{}).uids)||{};window.__prevLido=true}}catch(e){}
   if(!ok&&uid&&prevUids[uid])ok=true;document.body.classList.toggle("semPrevias",!ok);try{funcAplica()}catch(e){}return ok}
-setTimeout(()=>{carregarPrevias().catch(()=>{});funcCarrega();avisosCarrega();lojasAdmCarrega();pmodCarrega();pnomCarrega()},1500);setTimeout(()=>{souDonoApp().then(d=>{if(d)bkAuto()}).catch(()=>{})},25000);setTimeout(()=>{carregarPrevias().catch(()=>{})},7000);
+setTimeout(()=>{carregarPrevias().catch(()=>{});funcCarrega();avisosCarrega();lojasAdmCarrega();pmodCarrega();pnomCarrega()},1500);setTimeout(()=>{souDonoApp().then(d=>{if(d)bkAuto()}).catch(()=>{})},25000);setTimeout(()=>{if(!window.__prevLido)carregarPrevias().catch(()=>{})},7000);
 async function liberarPrevias(conta,ligar){if(!devOk||!db)return;const x=await db.doc(PREVDOC).get();const u={...((x&&x.exists&&mut(x.data()).uids)||{})};if(ligar)u[conta]=true;else delete u[conta];await db.doc(PREVDOC).set({uids:u,atualizadoEm:today()});prevUids=u}
 
 // ---------- PREFERÊNCIAS NA CONTA DO PERFIL ----------
@@ -4618,7 +4655,7 @@ function fdFolCard(p){if(!p.imgs||!p.imgs.length)return"";const c=FD.imgCache[p.
  if(!c){fdPedirImgs(p.u);return'<p class="pvMeta" style="margin-top:8px">Carregando o folheto…</p>'}
  const L=p.imgs.map(i=>c[i]&&c[i].img).filter(Boolean);if(!L.length)return"";
  return`<div class="fdThs fdFol">${L.map((u,i)=>`<button class="fdTh" data-fdverfol="${i}" aria-label="Ver o folheto"><img src="${esc(u)}" alt="Folheto da campanha"></button>`).join("")}</div><div class="pvMeta">Toque no folheto para ver grande</div>`}
-async function fdPedirImgs(u){if(FD.imgPedido[u])return;FD.imgPedido[u]=1;try{const x=await(dbR||db).doc("feedimg/"+u).get();FD.imgCache[u]=(x&&x.exists&&(mut(x.data())||{}).imgs)||{}}catch(e){FD.imgCache[u]={}}fdTalvezRender()}
+async function fdPedirImgs(u){if(FD.imgPedido[u])return;FD.imgPedido[u]=1;try{FD.imgCache[u]=await lerRapido(null,async()=>{const x=await(dbR||db).doc("feedimg/"+u).get();return(x&&x.exists&&(mut(x.data())||{}).imgs)||{}},v=>{FD.imgCache[u]=v;fdTalvezRender()})}catch(e){FD.imgCache[u]={}}fdTalvezRender()}
 async function fdSalvarImgs(postId){if(!FD.imgs.length)return[];const ref=db.doc("feedimg/"+uid);let cur={};try{const x=await ref.get();cur=(x&&x.exists&&(mut(x.data())||{}).imgs)||{}}catch(e){}
  const vivos=new Set((FD.meus.posts||[]).map(p=>p.id));for(const[k,v]of Object.entries(cur))if(!v||!vivos.has(v.post))delete cur[k];
  if(Object.keys(cur).length+FD.imgs.length>FDMAXIMG)throw new Error(`Cada conta pode ter até ${FDMAXIMG} fotos de folheto no feed. Apague uma campanha antiga para enviar mais.`);
@@ -4773,7 +4810,7 @@ $("#pvScr").addEventListener("click",e=>{if(pvAtual!=="pioneiros")return;const c
 // quantas pessoas e os 10 primeiros com primeiro nome + inicial. Nenhum e-mail, telefone ou endereço sai dali.
 var CIDAG=null,cidPedido=false;
 function nomeCurto(n){const p=String(n||"").trim().split(/\s+/).filter(Boolean);if(!p.length)return"";const cap=w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();return(cap(p[0])+(p.length>1?" "+p[p.length-1].charAt(0).toUpperCase()+".":"")).slice(0,30)}
-async function cidCarregar(){cidPedido=true;try{const d=dbR||db;if(!d)return;const x=await d.doc("folhetos/_cidades").get();CIDAG=(x&&x.exists&&mut(x.data()))||{cidades:{}}}catch(e){CIDAG=CIDAG||{cidades:{}}}if(pvAtual==="cidades"&&!$("#pvScr").hidden)pvRender()}
+async function cidCarregar(){cidPedido=true;try{const d=dbR||db;if(!d)return;CIDAG=await lerRapido("cidades",async()=>{const x=await d.doc("folhetos/_cidades").get();return(x&&x.exists&&mut(x.data()))||{cidades:{}}},()=>cidCarregar())}catch(e){CIDAG=CIDAG||{cidades:{}}}if(pvAtual==="cidades"&&!$("#pvScr").hidden)pvRender()}
 async function cidPublicar(){try{if(!db||!(await souDonoApp())||!devCad||!devCad.size)return;const C={},dataDe=id=>{const u=(devUsers||[]).find(x=>x.id===id);return(u&&u.criado)||""};
  for(const[id,cad]of devCad){if(!cad)continue;const gente=[],vis=new Set(),poe=(nome,cid)=>{const k=key(nome);if(!k||vis.has(k))return;vis.add(k);gente.push({nome,cid})};
   poe(cad.nome,cad.cidade);for(const v of Object.values(cad.perfisCad||{}))if(v)poe(v.nome,v.cidade);
@@ -4796,7 +4833,7 @@ function pvCidades(){if(!cidPedido)cidCarregar();const A=(CIDAG&&CIDAG.cidades)|
   ${daUF.length?daUF.slice(0,15).map(x=>`<button class="pvRow pnCid" data-cdcid="${esc(x.c)}"><div class="pvN"><b>${esc(x.c)}</b><span class="pvMeta">${pl(x.pessoas,"pessoa","pessoas")} · ${pl(cidCupons(x.c,x.uf),"cupom","cupons")}</span></div><span class="pvMeta">›</span></button>`).join(""):`<p class="pvNote" style="margin-top:6px">Nenhuma cidade de ${esc(pvUf)} ainda.</p>`}
   ${daUF.length>15?`<div class="pvMeta" style="padding-top:8px">e mais ${daUF.length-15} cidades</div>`:""}</div>`;
  const brasil=`<div class="pvCard"><h3>No Brasil</h3><div class="pvMeta">${pl(totP,"pessoa","pessoas")} em ${pl(todas.length,"cidade","cidades")} de ${pl(new Set(todas.map(x=>x.uf)).size,"estado","estados")}</div></div>`;
- return`<p class="pvSub">Veja onde o Ecônomo já chegou, pelos cadastros. Quanto mais gente na cidade, mais preços para comparar.</p>${topo}${lista}${estado}${brasil}<div class="pvBtns"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(`Estou usando o Ecônomo para comparar preços de mercado em ${pvCid}. Entra também: https://claude.ai/artifact/6TjFfwn66bPfiaHprny4Ch`)}" target="_blank" rel="noopener">Convidar alguém de ${esc(pvCid)} pelo WhatsApp</a></div><p class="pvNote">A cidade de cada pessoa vem do cadastro. Os números se atualizam quando alguém novo se cadastra.</p>`}
+ return`<p class="pvSub">Veja onde o Ecônomo já chegou, pelos cadastros. Quanto mais gente na cidade, mais preços para comparar.</p>${topo}${lista}${estado}${brasil}<div class="pvBtns"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(`Estou usando o Ecônomo para comparar preços de mercado em ${pvCid}. Entra também: https://economo-app.github.io/economo-site/`)}" target="_blank" rel="noopener">Convidar alguém de ${esc(pvCid)} pelo WhatsApp</a></div><p class="pvNote">A cidade de cada pessoa vem do cadastro. Os números se atualizam quando alguém novo se cadastra.</p>`}
 PVT.cidades=["Cidades no Ecônomo",pvCidades];
 $("#pvScr").addEventListener("click",async e=>{if(pvAtual!=="cidades")return;const c=e.target.closest("[data-cdcid]");if(c){pvCid=c.dataset.cdcid;pvRender();$("#pvScr").scrollTop=0;return}
  });
@@ -4806,7 +4843,7 @@ $("#pvScr").addEventListener("click",async e=>{if(pvAtual!=="cidades")return;con
 // O dono do app oculta em rcom/_mod {ocultas:{id:1}}. As receitas prontas do app continuam iguais.
 const RCC={todas:{},mod:{ocultas:{}},carregou:false,pedindo:false,form:false,erro:"",foto:null,fotos:{},fotoPed:{},enviando:false,rasc:{}};
 const RCMAX=20,RCFOTOMAX=6,RCUOK=["g","kg","ml","un","xícaras","colheres","dentes","maço","lata","caixa","pacote","sachê","vidro","a gosto"];
-async function rccCarregar(forca){if(RCC.pedindo)return;if(RCC.carregou&&!forca)return;RCC.pedindo=true;try{const d=dbR||db;if(d){const s=await d.collection("rcom").get();const T={};let M={ocultas:{}};for(const x of s.docs){const v=mut(x.data())||{};if(x.id==="_mod")M={ocultas:v.ocultas||{}};else T[x.id]=Array.isArray(v.receitas)?v.receitas:[]}RCC.todas=T;RCC.mod=M}}catch(e){}RCC.pedindo=false;RCC.carregou=true;if(pvAtual==="receitas"&&!$("#pvScr").hidden&&!RCC.form)pvRender()}
+async function rccCarregar(forca){if(RCC.pedindo)return;if(RCC.carregou&&!forca)return;RCC.pedindo=true;try{const d=dbR||db;if(d){const r=await lerRapido("rcom",async()=>{const s=await d.collection("rcom").get();const T={};let M={ocultas:{}};for(const x of s.docs){const v=mut(x.data())||{};if(x.id==="_mod")M={ocultas:v.ocultas||{}};else T[x.id]=Array.isArray(v.receitas)?v.receitas:[]}return{T,M}},()=>rccCarregar(true));RCC.todas=r.T||{};RCC.mod=r.M||{ocultas:{}}}}catch(e){}RCC.pedindo=false;RCC.carregou=true;if(pvAtual==="receitas"&&!$("#pvScr").hidden&&!RCC.form)pvRender()}
 function rccLista(){const out=[];for(const[u,L]of Object.entries(RCC.todas||{}))for(const r of L||[]){if(!r||!r.id||!r.n||!Array.isArray(r.ing)||!r.ing.length)continue;const id="c_"+r.id;if(RCC.mod.ocultas&&RCC.mod.ocultas[r.id])continue;out.push({...r,id,rid:r.id,u,com:true,cor:"g",cat:["a","d","l"].includes(r.cat)?r.cat:"a",b:Math.min(20,Math.max(1,+r.b||4)),t:String(r.t||""),d:String(r.d||""),passos:Array.isArray(r.passos)?r.passos:[],ing:r.ing.filter(x=>x&&x.n).map(x=>({n:String(x.n).slice(0,60),q:Math.min(100000,Math.max(0,+x.q||1)),u:RCUOK.includes(x.u)?x.u:"un",p:0}))})}
  return out.sort((a,b)=>String(b.em||"").localeCompare(String(a.em||"")))}
 function rcLista(){return[...RC.receitas,...rccLista()]}
@@ -4854,7 +4891,7 @@ setInterval(()=>{if(pvAtual==="receitas"&&!$("#pvScr").hidden&&!RCC.form)rccCarr
 // Locais em folhetos/_play {locais:{id:{...}}}; fotos em folhetos/_pimg_<id> {img}; check-ins em play/<uid> {ci:{local:[datas]}}.
 const PLAY={locais:{},carregou:false,pedindo:false,fotos:{},fotoPed:{},ci:{},meus:{},abre:""};
 const DPTIPOS=[["p","por pessoa"],["g","por grupo"],["op","opcional, por pessoa"],["og","opcional, por grupo"],["k","por kg"]];
-async function playCarregar(forca){if(PLAY.pedindo||(PLAY.carregou&&!forca))return;PLAY.pedindo=true;try{const d=dbR||db;if(d){const x=await d.doc("folhetos/_play").get();PLAY.locais=(x&&x.exists&&(mut(x.data())||{}).locais)||{};try{const s=await d.collection("play").get();const C={},M={};for(const y of s.docs){const v=(mut(y.data())||{}).ci||{};for(const[l,ds]of Object.entries(v)){C[l]=(C[l]||0)+(Array.isArray(ds)?ds.length:0);if(y.id===uid)M[l]=ds}}PLAY.ci=C;PLAY.meus=M}catch(e){}}}catch(e){}PLAY.pedindo=false;PLAY.carregou=true;try{playSocial()}catch(e){}
+async function playCarregar(forca){if(PLAY.pedindo||(PLAY.carregou&&!forca))return;PLAY.pedindo=true;try{const d=dbR||db;if(d){const tarde=()=>playCarregar(true);PLAY.locais=await lerRapido("play",async()=>{const x=await d.doc("folhetos/_play").get();return(x&&x.exists&&(mut(x.data())||{}).locais)||{}},tarde);try{const r=await lerRapido("playci."+uid,async()=>{const s=await d.collection("play").get();const C={},M={};for(const y of s.docs){const v=(mut(y.data())||{}).ci||{};for(const[l,ds]of Object.entries(v)){C[l]=(C[l]||0)+(Array.isArray(ds)?ds.length:0);if(y.id===uid)M[l]=ds}}return{C,M}},tarde);PLAY.ci=r.C||{};PLAY.meus=r.M||{}}catch(e){}}}catch(e){}PLAY.pedindo=false;PLAY.carregou=true;try{playSocial()}catch(e){}
  if(pvAtual==="play"&&!$("#pvScr").hidden)pvRender();if(typeof dpDevRender==="function")dpDevRender();try{renderPjDisp()}catch(e){}}
 async function playFoto(fid){if(!fid||PLAY.fotos[fid]!==undefined||PLAY.fotoPed[fid])return;PLAY.fotoPed[fid]=1;try{PLAY.fotos[fid]=await fotoCarrega("play",fid)}catch(e){PLAY.fotos[fid]=""}if(pvAtual==="play"&&!$("#pvScr").hidden)pvRender();try{if(typeof dpEd!=="undefined"&&dpEd)dpFotosEd()}catch(e){}}
 function playVerificado(L){const d=String(L.doc||"").replace(/\D/g,"");if(d.length!==11&&d.length!==14)return false;for(const x of Object.values(rawMerc||{})){const ls=x&&x.lojas?Object.values(x.lojas):[x];for(const v of ls)if(v&&String(v.cnpj||"").replace(/\D/g,"")===d&&!v.suspenso)return true}return false}
@@ -5014,7 +5051,7 @@ async function dpCalSalvar(id){const fonte=PLAY.locais[id]?"play":ALU.itens[id]?
 const ALU={itens:{},carregou:false,pedindo:false,fotos:{},fotoPed:{},cat:0,dias:1,abre:"",entrega:false};
 const ALC=["Ferramentas","Festa e eventos","Casa e temporada","Veículos","Esporte e lazer","Equipamentos","Espaços para eventos","Roupas e trajes","Outros"];
 const ALUN=[["h","hora","horas"],["d","dia","dias"],["fds","fim de semana","fins de semana"],["sem","semana","semanas"],["mes","mês","meses"]];
-async function aluCarregar(forca){if(ALU.pedindo||(ALU.carregou&&!forca))return;ALU.pedindo=true;try{const d=dbR||db;if(d){const x=await d.doc("folhetos/_aluga").get();ALU.itens=(x&&x.exists&&(mut(x.data())||{}).itens)||{}}}catch(e){}ALU.pedindo=false;ALU.carregou=true;try{if(!PLAY.carregou)playCarregar()}catch(e){}
+async function aluCarregar(forca){if(ALU.pedindo||(ALU.carregou&&!forca))return;ALU.pedindo=true;try{const d=dbR||db;if(d){ALU.itens=await lerRapido("aluga",async()=>{const x=await d.doc("folhetos/_aluga").get();return(x&&x.exists&&(mut(x.data())||{}).itens)||{}},()=>aluCarregar(true))}}catch(e){}ALU.pedindo=false;ALU.carregou=true;try{if(!PLAY.carregou)playCarregar()}catch(e){}
  if(pvAtual==="aluga"&&!$("#pvScr").hidden&&!ALU.aval&&!ALU.termo)pvRender();if(typeof alDevRender==="function")alDevRender();try{renderPjDisp()}catch(e){}}
 async function aluFoto(fid){if(!fid||ALU.fotos[fid]!==undefined||ALU.fotoPed[fid])return;ALU.fotoPed[fid]=1;try{ALU.fotos[fid]=await fotoCarrega("aluga",fid)}catch(e){ALU.fotos[fid]=""}if(pvAtual==="aluga"&&!$("#pvScr").hidden)pvRender();if(typeof alFotosEd==="function")alFotosEd()}
 // o jeito mais barato de pagar N dias com os preços do item
@@ -5128,7 +5165,7 @@ const TQ={postos:{},carregou:false,pedindo:false,comb:"gas",edPreco:"",rasc:{}};
 const TQF=[["gas","Gasolina"],["gad","Gasolina aditivada"],["eta","Etanol"],["die","Diesel S10"],["d500","Diesel comum"],["gnv","GNV"]];
 const TQB=["Ipiranga","Shell","Petrobras (BR)","Ale","Bandeira branca","Outra"];
 const TQS=["Conveniência","Calibragem","Lava-jato","Troca de óleo","Banheiro","24 horas","Aceita cartão","Pix"];
-async function tqCarregar(forca){if(TQ.pedindo||(TQ.carregou&&!forca))return;TQ.pedindo=true;try{const d=dbR||db;if(d){const x=await d.doc("folhetos/_postos").get();TQ.postos=(x&&x.exists&&(mut(x.data())||{}).postos)||{}}}catch(e){}TQ.pedindo=false;TQ.carregou=true;try{if(!PLAY.carregou)playCarregar()}catch(e){}
+async function tqCarregar(forca){if(TQ.pedindo||(TQ.carregou&&!forca))return;TQ.pedindo=true;try{const d=dbR||db;if(d){TQ.postos=await lerRapido("postos",async()=>{const x=await d.doc("folhetos/_postos").get();return(x&&x.exists&&(mut(x.data())||{}).postos)||{}},()=>tqCarregar(true))}}catch(e){}TQ.pedindo=false;TQ.carregou=true;try{if(!PLAY.carregou)playCarregar()}catch(e){}
  if(pvAtual==="tanquedar"&&!$("#pvScr").hidden&&!TQ.edPreco)pvRender();if(typeof tqDevRender==="function")tqDevRender()}
 // preço que vale: o mais recente entre o cadastrado pelo Ecônomo e o atualizado pelo próprio posto
 function tqPrecos(P){const o=playDono(P),u=o&&PLAY.combU&&PLAY.combU[o]&&PLAY.combU[o][P.id];if(u&&u.precos&&String(u.em||"")>=String(P.pEm||""))return{p:u.precos,em:String(u.em).slice(0,10),quem:"o posto"};return{p:P.precos||{},em:P.pEm||P.em||"",quem:"Ecônomo"}}
@@ -5173,7 +5210,7 @@ function cadVeicLe(){const tem=$("#cadVTem").value;if(!tem)return null;if(tem===
 function cadVeicPoe(v){v=v||{};$("#cadVTem").value=v.tem||"";$("#cadVMod").value=v.modelo||"";$("#cadVComb").value=v.comb||"flex";$("#cadVKml").value=v.kml?String(v.kml).replace(".",","):"";cadVeicMostra()}
 var AB={lista:[],carregou:"",pedindo:false,form:false,erro:""};
 var abCarregar=async function abCarregar(forca){const chave=uid+"|"+pid;if(AB.pedindo||(AB.carregou===chave&&!forca))return;if(!on()){AB.carregou=chave;AB.lista=lsGet("minhasCompras.abastecidas."+pid,[]);return}AB.pedindo=true;
- try{const x=await db.collection(PL("abastecidas")).get();AB.lista=((x&&x.docs)||[]).map(d=>mut(d.data())).filter(o=>o&&o.id&&o.d)}catch(e){}AB.pedindo=false;AB.carregou=chave;if(pvAtual==="tanquedar"&&!$("#pvScr").hidden)pvRender()}
+ try{const cam=PL("abastecidas");AB.lista=await lerRapido(null,async()=>{const x=await db.collection(cam).get();return((x&&x.docs)||[]).map(d=>mut(d.data())).filter(o=>o&&o.id&&o.d)},v=>{if(AB.carregou===chave&&uid+"|"+pid===chave){AB.lista=v;if(pvAtual==="tanquedar"&&!$("#pvScr").hidden)pvRender()}})}catch(e){}AB.pedindo=false;AB.carregou=chave;if(pvAtual==="tanquedar"&&!$("#pvScr").hidden)pvRender()}
 var abPut=async function abPut(o){AB.lista=AB.lista.filter(x=>x.id!==o.id).concat([o]);if(on()){otmS(PL("abastecidas")+"/"+o.id,o);await db.doc(PL("abastecidas")+"/"+o.id).set(o)}else lsSet("minhasCompras.abastecidas."+pid,AB.lista)}
 var abDel=async function abDel(id){AB.lista=AB.lista.filter(x=>x.id!==id);if(on()){otmS(PL("abastecidas")+"/"+id,null);await db.doc(PL("abastecidas")+"/"+id).delete()}else lsSet("minhasCompras.abastecidas."+pid,AB.lista)}
 function abHist(){if(AB.carregou!==uid+"|"+pid){abCarregar();return`<div class="pvCard"><h3>Minhas abastecidas</h3><p class="pvNote">Carregando…</p></div>`}
@@ -5800,7 +5837,12 @@ $("#pvScr").addEventListener("click",e=>{if(pvAtual!=="receitas")return;
 });
 
 // ---------- ASSISTENTE (inteligência artificial de verdade, com os dados do próprio perfil) ----------
-const AS={msgs:[],ocup:false,txt:"",ouvindo:false};
+const AS={msgs:[],ocup:false,txt:"",ouvindo:false,pid:null,vez:0};
+// a conversa é de um perfil só: ao trocar de perfil (ou de conta) tudo é zerado e nada vai para a IA
+function asConfere(){if(AS.pid===pid)return;AS.pid=pid;AS.msgs=[];AS.txt="";AS.ocup=false;AS.vez++;AS.ouvindo=false;if(AS.rec){const r=AS.rec;AS.rec=null;try{r.onend=null;r.onresult=null;r.stop()}catch(e){}}}
+// resposta que a IA devolveu fora do formato: aproveita só o texto da resposta, sem pedaços de JSON
+function asTextoLivre(t){t=String(t||"").trim();const m=t.match(/"resposta"\s*:\s*"((?:[^"\\]|\\.)*)/);if(m){try{return JSON.parse('"'+m[1]+'"')}catch(e){return m[1].replace(/\\n/g,"\n").replace(/\\"/g,'"')}}
+ if(/^[\[{]/.test(t)||/"\s*:\s*[\["{]/.test(t))return"";return t.replace(/```(json)?/gi,"").trim()}
 const ASSUG=["Monta minha lista da semana","Onde a minha lista sai mais barata?","Quanto gastei no mercado este mês?","O que faço de janta com o que comprei?","Como posso economizar este mês?"];
 const ASABRE={lista:"Lista de compras",ofertas:"Ofertas",historico:"Histórico",comparar:"Comparar preços",resumo:"Resumo do mês",renda:"Renda",cartao:"Cartão",receitas:"Receitas"};
 function asCtx(){const out=[],R=v=>brl(+v||0);
@@ -5827,30 +5869,31 @@ ${asCtx()}
 ${hist?"\nCONVERSA ATÉ AGORA:\n"+hist+"\n":""}
 Pergunta nova da pessoa: ${String(q).slice(0,800)}`}
 function asRole(){const c=$("#asChat");if(c&&c.lastElementChild)c.lastElementChild.scrollIntoView({block:"nearest",behavior:"smooth"})}
-async function asPergunta(q){q=String(q||"").trim();if(!q||AS.ocup)return;AS.msgs.push({de:"eu",t:q});AS.txt="";AS.ocup=true;if(pvAtual==="assistente"){pvRender();asRole()}
+async function asPergunta(q){asConfere();q=String(q||"").trim();if(!q)return;if(AS.ocup){toast("Espere a resposta que está chegando.");return}AS.msgs.push({de:"eu",t:q});AS.txt="";AS.ocup=true;const vez=AS.vez;if(pvAtual==="assistente"){pvRender();asRole()}
  let m;try{if(!sample)throw Object.assign(new Error("sem"),{code:"sem"});let r;
-  try{r=await sample.json(asPrompt(q),{modelTier:"default"})}catch(e){if(e&&e.text){r=consertaJSON(e.text)||{resposta:String(e.text).replace(/[{}"\[\]]/g,"").slice(0,900)}}else throw e}
+  try{r=await sample.json(asPrompt(q),{modelTier:"default"})}catch(e){if(e&&e.text){r=consertaJSON(e.text);if(!r||typeof r!=="object"||Array.isArray(r)||!r.resposta)r={resposta:asTextoLivre(e.text).slice(0,900)}}else throw e}
   const itens=(Array.isArray(r&&r.itens)?r.itens:[]).map(x=>String(x||"").trim().slice(0,60)).filter(Boolean).slice(0,30),ab=String(r&&r.abrir||"").trim();
   m={de:"ia",t:String(r&&r.resposta||"Não entendi bem. Pode perguntar de outro jeito?").slice(0,1500),itens,abrir:ASABRE[ab]?ab:""}}
- catch(e){m={de:"ia",erro:1,det:String(e&&(e.detalhe||e.message)||"").slice(0,160),t:!sample||(e&&e.code==="sem")?"O assistente precisa de internet para responder. Confira a conexão e tente de novo.":(e&&e.code==="rate_limited")?"Muitas perguntas seguidas. Espere um minutinho e pergunte de novo.":"Não consegui responder agora. Tente de novo em instantes."}}
+ catch(e){m={de:"ia",erro:1,det:String(e&&(e.detalhe||e.code)||"").slice(0,24),t:!sample||(e&&(e.code==="sem"||e.code==="offline"))?"O assistente precisa de internet para responder. Confira a conexão e tente de novo.":(e&&e.code==="rate_limited")?"Muitas perguntas seguidas. Espere um minutinho e pergunte de novo.":"Não consegui responder agora. Tente de novo em instantes."}}
+ if(vez!==AS.vez||AS.pid!==pid)return;
  AS.ocup=false;AS.msgs.push(m);if(AS.msgs.length>40)AS.msgs=AS.msgs.slice(-40);if(pvAtual==="assistente"){pvRender();asRole()}}
 const asVozAPI=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
-function pvAssistente(){const voz=!!asVozAPI();
+function pvAssistente(){asConfere();const voz=!!asVozAPI();
  return`<div class="pvCard"><div class="asTop"><span class="ci2 b">${pvSv(`<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>`)}</span><div><h3>Assistente do Ecônomo</h3><div class="pvMeta">Pergunte sobre as suas compras, preços e o seu orçamento. Ele usa só os dados do seu perfil.</div></div></div></div>
- <div class="asChat" id="asChat">${AS.msgs.length?AS.msgs.map((m,i)=>`<div class="asMsg ${m.de}${m.erro?" asErr":""}">${esc(m.t)}${m.de==="ia"&&m.itens&&m.itens.length?`<div class="asIt">${m.itens.map(x=>"• "+esc(x)).join("<br>")}</div>${m.feito?`<span class="pmeta" style="display:block;margin-top:8px">Pronto: ${m.itens.length} na sua lista.</span>`:`<button class="btn sm" data-asadd="${i}">Pôr ${m.itens.length} ${m.itens.length===1?"item":"itens"} na lista</button>`}`:""}${m.de==="ia"&&m.abrir?`<button class="btn sm ghost" data-asgo="${m.abrir}">Abrir ${ASABRE[m.abrir]}</button>`:""}${m.erro?`${m.det?`<span class="pmeta" style="display:block;margin-top:6px;font-size:11px;opacity:.7">Código: ${esc(m.det)}</span>`:""}<button class="btn sm ghost" data-asre="${i}">Tentar de novo</button>`:""}</div>`).join(""):`<div class="asMsg ia">Oi! Eu sou o assistente do Ecônomo. Pergunte do seu jeito, por exemplo: "quanto gastei este mês?" ou "monta minha lista da semana".</div>`}${AS.ocup?'<div class="asMsg ia asDig" aria-label="Pensando"><i></i><i></i><i></i></div>':""}</div>
+ <div class="asChat" id="asChat">${AS.msgs.length?AS.msgs.map((m,i)=>`<div class="asMsg ${m.de}${m.erro?" asErr":""}">${esc(m.t)}${m.de==="ia"&&m.itens&&m.itens.length?`<div class="asIt">${m.itens.map(x=>"• "+esc(x)).join("<br>")}</div>${m.feito?`<span class="pmeta" style="display:block;margin-top:8px">Pronto: ${m.itens.length} na sua lista.</span>`:`<button class="btn sm" data-asadd="${i}">Pôr ${m.itens.length} ${m.itens.length===1?"item":"itens"} na lista</button>`}`:""}${m.de==="ia"&&m.abrir?`<button class="btn sm ghost" data-asgo="${m.abrir}">Abrir ${ASABRE[m.abrir]}</button>`:""}${m.erro?`${m.det&&ehDono===true?`<span class="pmeta" style="display:block;margin-top:6px;font-size:11px;opacity:.7">Para o desenvolvedor: ${esc(m.det)}</span>`:""}<button class="btn sm ghost" data-asre="${i}">Tentar de novo</button>`:""}</div>`).join(""):`<div class="asMsg ia">Oi! Eu sou o assistente do Ecônomo. Pergunte do seu jeito, por exemplo: "quanto gastei este mês?" ou "monta minha lista da semana".</div>`}${AS.ocup?'<div class="asMsg ia asDig" aria-label="Pensando"><i></i><i></i><i></i></div>':""}</div>
  ${AS.msgs.length<2?`<div class="asSug">${ASSUG.map((x,i)=>`<button type="button" data-asq="${i}">${x}</button>`).join("")}</div>`:""}
  <form class="asBar asOn" id="asForm" autocomplete="off"><input id="asIn" maxlength="800" enterkeyhint="send" placeholder="${AS.ouvindo?"Ouvindo…":"Escreva sua pergunta…"}" aria-label="Sua pergunta para o assistente" value="${esc(AS.txt)}">${voz?`<button type="button" id="asVoz" class="${AS.ouvindo?"on":""}" aria-label="Falar a pergunta">${pvSv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')}</button>`:""}<button type="submit" id="asEnv" aria-label="Enviar"${AS.ocup?" disabled":""}>${pvSv('<path d="M4 12l16-8-6 16-2.5-6.5z"/>')}</button></form>
  ${AS.msgs.length?`<button type="button" class="btn sm ghost" id="asLimpa" style="margin-top:10px">Começar conversa nova</button>`:""}
  <p class="pvNote">O assistente usa inteligência artificial e pode errar: confira os valores antes de decidir. Ele lê só os dados deste perfil, não faz pedidos e não gasta nada sem você. A conversa não fica salva.</p>`}
 PVT.assistente=["Assistente",pvAssistente];
 $("#pvScr").addEventListener("input",e=>{if(e.target&&e.target.id==="asIn")AS.txt=e.target.value});
-$("#pvScr").addEventListener("submit",e=>{if(!e.target||e.target.id!=="asForm")return;e.preventDefault();const v=($("#asIn")||{}).value||AS.txt;asPergunta(v)});
+$("#pvScr").addEventListener("submit",e=>{if(!e.target||e.target.id!=="asForm")return;e.preventDefault();const v=($("#asIn")||{}).value||AS.txt;if(!String(v||"").trim()){faltaCampo("#asIn","Escreva a sua pergunta.");return}asPergunta(v)});
 $("#pvScr").addEventListener("click",e=>{if(pvAtual!=="assistente")return;
  const q=e.target.closest("[data-asq]");if(q){asPergunta(ASSUG[+q.dataset.asq]);return}
  const a=e.target.closest("[data-asadd]");if(a){const m=AS.msgs[+a.dataset.asadd];if(!m||m.feito)return;const ja=new Set((list||[]).map(i=>key(i.nome)));let n=0;for(const x of m.itens){if(ja.has(key(x)))continue;listPut({id:uidGen("l"),nome:x,feito:false});ja.add(key(x));n++}m.feito=true;toast(n?`${n} ${n===1?"item foi":"itens foram"} para a sua lista.`:"Esses itens já estavam na sua lista.");pvRender();return}
  const g=e.target.closest("[data-asgo]");if(g){const k=g.dataset.asgo;if(k==="receitas"){pvAtual="receitas";pvRender();$("#pvScr").scrollTop=0;return}fecharPv();try{if(document.body.classList.contains("pj"))return;go(k)}catch(er){}return}
- const re=e.target.closest("[data-asre]");if(re){const i=+re.dataset.asre,ant=AS.msgs[i-1];AS.msgs.splice(i-1,2);if(ant&&ant.de==="eu")asPergunta(ant.t);return}
- if(e.target.closest("#asLimpa")){AS.msgs=[];AS.txt="";pvRender();return}
+ const re=e.target.closest("[data-asre]");if(re){if(AS.ocup){toast("Espere a resposta que está chegando.");return}const i=+re.dataset.asre,ant=AS.msgs[i-1];if(!ant||ant.de!=="eu")return;AS.msgs.splice(i-1,2);asPergunta(ant.t);return}
+ if(e.target.closest("#asLimpa")){AS.msgs=[];AS.txt="";AS.ocup=false;AS.vez++;pvRender();return}
  if(e.target.closest("#asVoz")){const API=asVozAPI();if(!API)return;if(AS.rec){try{AS.rec.stop()}catch(er){}return}
   try{const r=new API();r.lang="pt-BR";r.interimResults=true;r.maxAlternatives=1;AS.rec=r;AS.ouvindo=true;pvRender();
    r.onresult=ev=>{let t="";for(const x of ev.results)t+=x[0].transcript;AS.txt=t;const i=$("#asIn");if(i)i.value=t};
@@ -5885,6 +5928,6 @@ aplicarMl();
 }
 
 </script>
-<div id="toast" role="status" aria-live="polite"><div class="tk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>Deu certo!</b><span id="toastTxt"></span></div></div>
+<div id="toast" role="status" aria-live="polite"><div class="tk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>Deu certo!</b><span id="toastTxt"></span></div></div><style>.falta{outline:2px solid #dc2626!important;outline-offset:1px}#toast.ruim .tk{background:#d97706!important}</style>
 </body>
 </html>
