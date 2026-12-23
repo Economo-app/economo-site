@@ -299,6 +299,8 @@
   auth.getRedirectResult().catch(function () {});
   auth.onAuthStateChanged(function (u) {
     if (u) {
+      // outra conta neste aparelho: esquece o perfil aberto pela conta anterior (cada conta escolhe o seu)
+      try { if (sessionStorage.getItem("eco.uidSessao") !== u.uid) { sessionStorage.removeItem("minhasCompras.pidSessao"); sessionStorage.setItem("eco.uidSessao", u.uid); } } catch (e) {}
       if (tela) { tela.hidden = true; try { ["ecoG", "ecoEnt", "ecoCri", "ecoEsq"].forEach(function (i) { var b = document.getElementById(i); if (b) b.disabled = false; }); } catch (e) {} }
       guardarEmail(u);
       preencherEmail(u);

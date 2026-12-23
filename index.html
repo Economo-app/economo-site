@@ -2635,7 +2635,7 @@ async function perfPut(p){if(db&&uid)return db.doc("data/users/"+uid+"/lists/per
 async function perfDelRec(id){if(db&&uid)return db.doc("data/users/"+uid+"/lists/perfis/"+id).delete();const l=perfis.filter(x=>x.id!==id);lsSet(LPF,l);startProfiles(l)}
 function renderPerfChip(){const p=perfAtual();$("#perfBtn").innerHTML=`${avHtml(p)}<span class="pnm">${esc(p.nome)}</span>`;$("#perfBtn").title=p.nome||"";$("#perfBtn").setAttribute("aria-label","Perfil: "+(p.nome||"")+". Trocar de perfil");$("#perfBtn").hidden=false}
 function startProfiles(l){if(!perfReady)contaAntiga=Array.isArray(l)&&l.length>0;perfis=normPerf(l);if(perfReady&&cadDados)setTimeout(publicarDiretorio,900);if(typeof limparOrfaos==="function")setTimeout(limparOrfaos,800);if(typeof registrarUso==="function")setTimeout(registrarUso,1500);
-  if(!perfReady){perfReady=true;let s=null;try{s=sessionStorage.getItem(SPID)}catch(e){}const ok=s&&perfis.some(p=>p.id===s);
+  if(!perfReady){perfReady=true;let s=null;try{s=sessionStorage.getItem(SPID)}catch(e){}const ok=contaAntiga&&s&&perfis.some(p=>p.id===s);
     if(!ok){abrirRole(true)}else{pid=ok?s:"p0";renderPerfChip();subscribe();checkTipo();pedirPinSeFalta()}setTimeout(portaCadastro,300)}
   else{if(!perfis.some(p=>p.id===pid))entrar("p0");renderPerfChip()}
   renderPerf()}
@@ -2675,7 +2675,7 @@ $("#pnRamoG")&&$("#pnRamoG").addEventListener("click",e=>{const b=e.target.close
 $("#perfNew").addEventListener("submit",async e=>{e.preventDefault();const nome=$("#pnNome").value.trim().slice(0,24),pin=$("#pnPin").value.trim();
   if(perfRole==="pj"&&!$("#pnRamo").value){$("#pnErr").textContent="Escolha o ramo do estabelecimento.";return}if(!nome){$("#pnErr").textContent=perfRole==="pj"?"Dê o nome do estabelecimento.":"Dê um nome ao perfil.";return}if(!pin){$("#pnErr").textContent=perfRole==="pj"?"O estabelecimento precisa de um PIN de acesso.":"Crie um PIN de 4 a 6 números para o perfil.";$("#pnPin").focus();return}
   const pjCid=$("#pnCid").value.trim(),pjCn=$("#pnCnpj").value.replace(/\D/g,""),pjRamo=$("#pnRamo").value;if(perfRole==="pj"&&!pjRamo){$("#pnErr").textContent="Escolha o ramo do estabelecimento.";return}if(perfRole==="pj"&&!pjCid){$("#pnErr").textContent="Informe a cidade do estabelecimento.";$("#pnCid").focus();return}if(perfRole==="pj"&&pjCn&&!docOk(pjCn)){$("#pnErr").textContent="CNPJ ou CPF inválido: confira os números.";return}if(pin&&!/^\d{4,6}$/.test(pin)){$("#pnErr").textContent="O PIN deve ter de 4 a 6 números.";return}if(perfis.length>=maxNovo()){$("#pnErr").textContent="Limite de "+maxNovo()+" perfis: o principal e mais "+(maxNovo()-1)+".";return}
-  const id="p"+Date.now().toString(36),p={id,nome,cor:PCOR[perfis.length%PCOR.length],pin:pin?await pinHash(id,pin):"",criado:new Date().toISOString(),tipo:perfRole,...(perfRole==="pf"?{onb:"pendente"}:{ramo:pjRamo})};
+  const id="p"+Date.now().toString(36),p={id,nome,cor:PCOR[perfis.length%PCOR.length],pin:pin?await pinHash(id,pin):"",criado:new Date().toISOString(),tipo:perfRole,...(perfRole==="pf"?{onb:"pendente"}:{ramo:pjRamo,...(novoPjTut?{tutPj:1}:{})})};
   try{await perfPut(p);perfis=normPerf(perfis.concat([p]));entrar(id);
     if(perfRole==="pj"){try{await saveMeu({id:meuId(),ramo:pjRamo,nome,cidade:pjCid.slice(0,60),zap:$("#pnZap").value.trim().slice(0,30),cnpj:pjCn,endereco:"",entrega:false,taxa:0,minimo:0,horario:"",produtos:[],atualizado:today()});toast("Estabelecimento criado e cadastrado.")}catch(er){toast("Estabelecimento criado.");$("#mkMsg").textContent="Complete o cadastro aqui: "+er.message;go("pjloja")}}else toast("Perfil criado.")}catch(er){$("#pnErr").textContent="Não consegui criar: "+er.message}});
 $("#perfCfg").addEventListener("submit",async e=>{e.preventDefault();const p={...perfAtual()},nome=$("#pcNome").value.trim().slice(0,24),pin=$("#pcPin").value.trim();
@@ -2769,7 +2769,15 @@ function showOnb(){const[t,d,tab]=ONBT[onbStep];$("#onbT").textContent=t;$("#onb
   $("#onbSkip").textContent=onbStep==="fim"?"Começar a usar":onbStep==="consent"?"Agora não":"Pular este passo";$("#onbSkip").className="btn sm"+(onbStep==="fim"?"":" ghost");go(tab)}
 function onbDone(tab){onbStep=null;$("#onbBar").hidden=true;$("#onbBar").dataset.st="";perfSet({onb:"feito"});go(tab)}
 $("#onbSkip").addEventListener("click",()=>{if(!onbStep)return;if(onbStep==="fim")return onbDone("resumo");if(onbStep==="consent")return onbDone("hoje");onbStep=ONB[ONB.indexOf(onbStep)+1];$("#onbBar").dataset.st="";onbTick()});
-$("#roleScr").addEventListener("click",e=>{const b=e.target.closest("[data-tipo]");if(!b)return;abrirPerfis(perfGate,b.dataset.tipo)});
+// conta nova: 1) pessoa física ou estabelecimento → 2) apresentação → 3) cadastro com PIN (o perfil) → 4) entra no app
+var novoFluxo=null,novoPjTut=false;
+$("#roleScr").addEventListener("click",e=>{const b=e.target.closest("[data-tipo]");if(!b)return;
+  if(perfGate&&!contaAntiga&&!demo){novoFluxo={tipo:b.dataset.tipo==="pj"?"pj":"pf"};$("#roleScr").hidden=true;pid="p0";try{sessionStorage.setItem(SPID,"p0")}catch(er){}abrirTut(novoFluxo.tipo);return}
+  abrirPerfis(perfGate,b.dataset.tipo)});
+async function terminarNovoFluxo(){const f=novoFluxo;novoFluxo=null;if(!f)return;perfGate=false;$("#roleScr").hidden=true;pid="p0";
+  try{await perfSet({tipo:"pf",onb:f.tipo==="pf"&&f.fim==="go"?"passos":"feito"})}catch(er){}
+  entrar("p0");
+  if(f.tipo==="pj"){novoPjTut=true;setTimeout(()=>abrirPerfis(true,"pj"),300)}}
 document.addEventListener("click",e=>{if(e.target.closest("#pjToPf"))abrirPerfis(false,"pj")});
 
 
@@ -2811,8 +2819,8 @@ $("#tutSkip").addEventListener("click",()=>tutGoTo(TUT[tutTipo].length-1));
 $("#tutDots").addEventListener("click",e=>{const d=e.target.closest("[data-d]");if(d)tutGoTo(+d.dataset.d)});
 document.addEventListener("keydown",e=>{if($("#tutScr").hidden)return;if(e.key==="ArrowRight")tutGoTo(tutIdx()+1);if(e.key==="ArrowLeft")tutGoTo(Math.max(0,tutIdx()-1))});
 function fecharTut(){$("#tutScr").hidden=true;document.body.classList.remove("lock")}
-$("#tutGo").addEventListener("click",()=>{fecharTut();if(tutTipo==="pj"){perfSet({tutPj:1});go("pjloja");setTimeout(()=>$("#mkNome").focus(),100);return}perfSet({onb:"passos"});onbStep="consent";$("#onbBar").dataset.st="";onbTick();if(!dataReady)go("resumo")});
-$("#tutLater").addEventListener("click",()=>{fecharTut();if(tutTipo==="pj"){perfSet({tutPj:1});return}onbDone("hoje")});
+$("#tutGo").addEventListener("click",()=>{fecharTut();if(novoFluxo){novoFluxo.fim="go";abrirCadastro("gate");return}if(tutTipo==="pj"){perfSet({tutPj:1});go("pjloja");setTimeout(()=>$("#mkNome").focus(),100);return}perfSet({onb:"passos"});onbStep="consent";$("#onbBar").dataset.st="";onbTick();if(!dataReady)go("resumo")});
+$("#tutLater").addEventListener("click",()=>{fecharTut();if(novoFluxo){novoFluxo.fim="later";abrirCadastro("gate");return}if(tutTipo==="pj"){perfSet({tutPj:1});return}onbDone("hoje")});
 $("#pcTut").addEventListener("click",()=>{fecharPerfis();abrirTut(tipoAtual()==="pj"?"pj":"pf")});
 
 
@@ -3756,12 +3764,12 @@ async function nomearPerfilBase(pin){if(!db||!uid||!cadDados)return;const p0=per
   const ocupado=perfis.some(p=>p.id!=="p0"&&key(String(p.nome||""))===key(prim));
   const nome=(ocupado?full:prim)||full;if(!nome||nome==="Principal")return;
   const novo={...p0,nome,tipo:p0.tipo||"pf"};if(pin&&!p0.pin)novo.pin=await pinHash("p0",pin);
-  try{await perfPut(novo)}catch(e){}}
+  try{await perfPut(novo);perfis=normPerf(perfis.filter(x=>x.id!=="p0").concat([novo]));renderPerfChip()}catch(e){}}
 async function portaCadastro(){if(cadChecado||!db||!uid||demo)return;cadChecado=true;
   let s=null;try{s=await Promise.race([db.doc(CADP()).get(),new Promise((_,r)=>setTimeout(()=>r(new Error("tempo")),8000))])}catch(e){return}
   if(document.body.classList.contains("banido"))return;
   if(s&&s.exists){cadDados={...mut(s.data())};espelharCadastro(false);await nomearPerfilBase();publicarDiretorio();setTimeout(()=>{contaDoDev()},2500);return}
-  await souDonoApp();abrirCadastro("gate")}
+  await souDonoApp();if(!contaAntiga){return}abrirCadastro("gate")}
 // cadastro por perfil: cada pessoa que usa o mesmo login tem os seus dados de contato
 function ehTitular(p){if(!p)return false;if(p.cad)return false;if(p.id==="p0")return true;return!!(cadDados&&cadDados.nome&&key(primNome(p.nome))===key(primNome(cadDados.nome)))}
 function cadDoPerfil(p){if(!p)return null;if(p.cad&&p.cad.nome)return p.cad;return ehTitular(p)?cadDados:null}
@@ -3772,7 +3780,7 @@ function abrirCadastro(modo){cadModo=modo;const ed=modo==="editar",pa=perfAtual(
   $("#cadNome").value=d.nome||(ed?(pa.nome&&pa.nome!=="Principal"?pa.nome:""):(p0&&p0.nome&&p0.nome!=="Principal"?p0.nome:""));$("#cadEmail").value=d.email||"";$("#cadZap").value=d.zap?zapFmt(d.zap):"";$("#cadCid").value=d.cidade||"";
   try{cadVeicPoe(d.veic)}catch(e){}$("#cadErr").textContent="";$("#cadPular").hidden=true;$("#cadCancel").hidden=!ed;$("#cadPin").value="";
   {const p0b=perfis.find(p=>p.id==="p0");$("#cadPinBox").hidden=ed||!!(p0b&&p0b.pin)}
-  $("#cadTit").textContent=ed?"Meu cadastro":contaAntiga?"Complete seu cadastro":"Crie seu cadastro";
+  $("#cadTit").textContent=ed?"Meu cadastro":(typeof novoFluxo!=="undefined"&&novoFluxo)?"Crie o seu perfil":contaAntiga?"Complete seu cadastro":"Crie seu cadastro";
   $("#cadSub").textContent=ed?`Dados de contato do perfil ${pa.nome||""}. Cada perfil tem os seus.`:"Leva menos de um minuto.";
   $("#cadAntigo").hidden=ed||!contaAntiga;$("#cadGo").textContent=ed?"Salvar":"Criar cadastro";
   {const f=cadFalta(d);if(ed&&f.length&&d&&d.nome)$("#cadSub").textContent="Complete o seu cadastro: falta "+f.join(", ")+".";}
@@ -3806,7 +3814,7 @@ $("#cadForm").addEventListener("submit",async e=>{e.preventDefault();const err=m
   try{await db.doc(CADP()).set(d);cadDados=d;espelharCadastro(true);
     if(pinBase){const p0=perfis.find(p=>p.id==="p0");if(p0&&!p0.pin){const np={...p0,pin:await pinHash("p0",pinBase)};try{await perfPut(np);perfis=normPerf(perfis.filter(x=>x.id!=="p0").concat([np]))}catch(er){}}}
     await nomearPerfilBase(pinBase);publicarDiretorio();renderCfgCad();
-    const era=cadModo;fecharCadastro();if(era==="gate"){abrirApresentacao()}else{if(!$("#cfgScr").hidden)renderCfg();toast("Cadastro atualizado.")}}
+    const era=cadModo;fecharCadastro();if(era==="gate"){if(novoFluxo)terminarNovoFluxo();else abrirApresentacao()}else{if(!$("#cfgScr").hidden)renderCfg();toast("Cadastro atualizado.")}}
   catch(er){err(document.body.classList.contains("semEsc")?"Não deu para salvar: o seu acesso no Ecônomo só permite ver. Peça a quem administra o app para mudar o seu acesso para Editor.":"Não deu para salvar agora. Confira a internet e tente de novo.");if(cadModo==="gate")$("#cadPular").hidden=false}
   finally{b.disabled=false;b.textContent=txt}});
 function renderCfgCad(){const r=$("#cfgCad");if(!r)return;r.hidden=!(db&&uid);const cd=cadDoPerfil(perfAtual());$("#cfgCadR").textContent=cd?[cd.email,cd.zap?zapFmt(cd.zap):"",cd.cidade||"sem cidade"].filter(Boolean).join(" · "):"Complete o cadastro deste perfil"}
