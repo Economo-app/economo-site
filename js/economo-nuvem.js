@@ -17,7 +17,7 @@
   firebase.initializeApp(CFG);
   var auth = firebase.auth();
   var fs = firebase.firestore();
-  try { fs.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) {}
+  try { fs.settings({ ignoreUndefinedProperties: true, experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) {}
   try { auth.languageCode = "pt"; } catch (e) {}
 
   /* ---------- dados: cada documento é guardado como texto (JSON) ---------- */
@@ -94,15 +94,18 @@
   var TERMOS_V = 1;
   function pedirTermos(u) {
     var ref = docRef("usuarios/" + u.uid);
-    return ref.get().then(function (s) {
-      var cur = (s.exists && s.data()) || {};
+    var espera = new Promise(function (r) { setTimeout(function () { r(null); }, 6000); });
+    return Promise.race([ref.get(), espera]).then(function (s) {
+      var cur = (s && s.exists && s.data()) || {};
       if (cur.termos && cur.termos.v >= TERMOS_V) return;
+      var local = 0; try { local = +localStorage.getItem("eco.termos." + u.uid) || 0; } catch (e) {}
+      if (local >= TERMOS_V) { cur.termos = { v: TERMOS_V, em: new Date().toISOString() }; ref.set(cur).catch(function () {}); return; }
       return new Promise(function (ok) { mostrarTermos(function () {
-        return ref.get().then(function (s2) {
-          var c2 = (s2.exists && s2.data()) || {};
-          c2.termos = { v: TERMOS_V, em: new Date().toISOString() };
-          return ref.set(c2);
-        }).then(ok);
+        // grava o aceite; se a internet demorar, segue mesmo assim (a gravação termina sozinha depois)
+        var c2 = Object.assign({}, cur, { termos: { v: TERMOS_V, em: new Date().toISOString() } });
+        try { localStorage.setItem("eco.termos." + u.uid, String(TERMOS_V)); } catch (e) {}
+        var grava = ref.set(c2).catch(function () {});
+        return Promise.race([grava, new Promise(function (r) { setTimeout(r, 2500); })]).then(ok);
       }); });
     }, function () { /* sem internet: segue e pergunta na próxima vez */ });
   }
