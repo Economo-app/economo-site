@@ -2762,7 +2762,7 @@ function drawEvo(){if($("#tab-comparar").hidden||!evoCache)return;const e=evoCac
   const c=e.cesta.length?e.cst.filter(x=>x.v>0):[];svgLine($("#chCesta"),c.map(x=>x.m),c.map(x=>x.v))}
 
 // ---------- PERFIS ----------
-const MAXP=11,MAXNOVO=5,maxNovo=()=>ehDono===true?MAXP:MAXNOVO,PCOR=["#1A7A43","#C2410C","#6D4FC2","#0E7F77","#B7791F","#2F62D8","#B83280","#4A5568","#9C4221","#2C7A7B","#6B46C1"],LPF="minhasCompras.perfis",SPID="minhasCompras.pidSessao";
+const MAXP=11,MAXNOVO=5,maxNovo=()=>3,PCOR=["#1A7A43","#C2410C","#6D4FC2","#0E7F77","#B7791F","#2F62D8","#B83280","#4A5568","#9C4221","#2C7A7B","#6B46C1"],LPF="minhasCompras.perfis",SPID="minhasCompras.pidSessao";
 let perfis=[],subs=[],perfReady=false,perfGate=false,perfMode="grid",perfAlvo=null,perfDelArm=false,syncTo=null;
 const perfAtual=()=>perfis.find(p=>p.id===pid)||{id:"p0",nome:"Principal",cor:PCOR[0],pin:""};
 const ini=n=>(String(n).trim()[0]||"?").toUpperCase();
