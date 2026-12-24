@@ -1,6 +1,6 @@
-/* Ecônomo na nuvem: liga o app ao Firebase (login + banco de dados).
+/* Price City na nuvem: liga o app ao Firebase (login + banco de dados).
    O app foi feito para rodar dentro do Claude, que oferece window.claude.use("db"|"user"|...).
-   Este arquivo oferece a mesma "tomada", só que usando o Firebase do Ecônomo. */
+   Este arquivo oferece a mesma "tomada", só que usando o Firebase do Price City. */
 (function () {
   "use strict";
   var CFG = {
@@ -138,7 +138,7 @@
       montarTela(); tela.hidden = false;
       var bx = tela.querySelector(".bx");
       bx.innerHTML = '<h1 id="ecoTit" style="font-size:28px">Termos de uso e privacidade</h1>' +
-        '<p>Para usar o Ecônomo, leia e aceite como o app cuida dos seus dados.</p>' +
+        '<p>Para usar o Price City, leia e aceite como o app cuida dos seus dados.</p>' +
         '<div style="background:#fff;color:#1d1f1c;border-radius:14px;padding:14px 16px 4px;max-height:52vh;overflow:auto;font-size:14px;line-height:1.5"><ul style="padding-left:18px;margin:0">' + fonte.innerHTML + '</ul></div>' +
         '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;font-weight:600"><input type="checkbox" id="ecoTOk" style="width:22px;height:22px;min-height:0;margin:1px 0 0;flex:none"> Li e aceito os termos de uso e a política de privacidade.</label>' +
         '<button class="p" id="ecoTGo" type="button" disabled>Aceitar e continuar</button>' +
@@ -197,8 +197,8 @@
     tela.id = "ecoLogin";
     tela.innerHTML =
       '<div class="bx" role="dialog" aria-labelledby="ecoTit">' +
-      '<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#22B15A"/><rect x="28" y="18" width="6.5" height="28" rx="3.25" fill="#FBFBF8"/><rect x="28" y="18" width="22" height="6.5" rx="3.25" fill="#FBFBF8"/><rect x="28" y="28.75" width="18" height="6.5" rx="3.25" fill="#FBFBF8"/><rect x="28" y="39.5" width="15.5" height="6.5" rx="3.25" fill="#FF8A1F"/></svg>' +
-      '<h1 id="ecoTit">Ecônomo</h1><p id="ecoSub">Entre para guardar suas compras e ver as ofertas da sua cidade.</p>' +
+      '<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#22B15A"/><rect x="27" y="29" width="7.5" height="18" rx="1.6" fill="#FBFBF8"/><rect x="36" y="17" width="8.5" height="30" rx="1.6" fill="#FF8A1F"/><rect x="46" y="24.5" width="6.5" height="22.5" rx="1.6" fill="#FBFBF8"/><g fill="#22B15A"><rect x="29" y="32" width="3.5" height="3" rx=".8"/><rect x="29" y="38" width="3.5" height="3" rx=".8"/><rect x="47.8" y="28" width="3" height="3" rx=".8"/><rect x="47.8" y="34" width="3" height="3" rx=".8"/><rect x="47.8" y="40" width="3" height="3" rx=".8"/></g><g fill="#FBFBF8"><rect x="38.3" y="21" width="3.9" height="3" rx=".8"/><rect x="38.3" y="27" width="3.9" height="3" rx=".8"/><rect x="38.3" y="33" width="3.9" height="3" rx=".8"/><rect x="38.3" y="39" width="3.9" height="3" rx=".8"/></g></svg>' +
+      '<h1 id="ecoTit">Price <span style="color:#FF8A1F">City</span></h1><p id="ecoSub">Entre para guardar suas compras e ver as ofertas da sua cidade.</p>' +
       '<button class="g" id="ecoG" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continuar com o Google</button>' +
       '<div class="ou">ou com e-mail</div>' +
       '<form id="ecoF" novalidate><label for="ecoE">E-mail</label><input id="ecoE" type="email" autocomplete="email" inputmode="email">' +
@@ -227,7 +227,7 @@
     var modo = "entrar";
     function trocaModo(m) {
       modo = m; var cri = m === "criar";
-      $("ecoTit").textContent = cri ? "Criar sua conta" : "Ecônomo";
+      $("ecoTit").innerHTML = cri ? "Criar sua conta" : 'Price <span style="color:#FF8A1F">City</span>';
       $("ecoSub").textContent = cri ? "Digite o seu e-mail e escolha uma senha (pelo menos 6 letras ou números)." : "Entre para guardar suas compras e ver as ofertas da sua cidade.";
       $("ecoConfBx").hidden = !cri;
       $("ecoS").setAttribute("autocomplete", cri ? "new-password" : "current-password");

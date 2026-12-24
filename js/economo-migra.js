@@ -1,6 +1,6 @@
-/* Ecônomo: trazer os dados do app antigo.
+/* Price City: trazer os dados do app antigo.
    1) Desenvolvedor: painel → "Trazer dados do app antigo" (lojas, preços, folhetos, contas...).
-   2) Cada pessoa: na tela de cadastro → "Já usava o Ecônomo? Traga seus dados" (compras, renda, perfis...). */
+   2) Cada pessoa: na tela de cadastro → "Já usava o Price City? Traga seus dados" (compras, renda, perfis...). */
 (function () {
   "use strict";
   var PUBLICAS = ["mercados", "precos", "usuarios", "sugestoes", "folhetos", "cadastros", "diretorio", "feed", "feedimg", "rcom", "rcomimg", "play"];
@@ -309,7 +309,7 @@
   function linkPessoa() {
     var sub = document.getElementById("cadSub");
     if (!sub || document.getElementById("ecoMigEu")) return;
-    var c = el('<div id="ecoMigEu" class="cadAviso" style="margin-top:10px"><b>Já usava o Ecônomo antes?</b> Traga o seu histórico: no app antigo, toque em <b>"Levar meus dados para o app novo"</b> e depois escolha aqui o arquivo que ele baixou.' +
+    var c = el('<div id="ecoMigEu" class="cadAviso" style="margin-top:10px"><b>Já usava o Price City antes?</b> Traga o seu histórico: no app antigo, toque em <b>"Levar meus dados para o app novo"</b> e depois escolha aqui o arquivo que ele baixou.' +
       '<button class="btn ghost" type="button" id="ecoMigEuGo" style="width:100%;margin-top:8px">Trazer meus dados</button><span class="pmeta" id="ecoMigEuMsg" role="status" style="display:block;margin-top:6px"></span></div>');
     sub.parentNode.insertBefore(c, sub.nextSibling);
     var msg = c.querySelector("#ecoMigEuMsg");
