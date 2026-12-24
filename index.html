@@ -9,12 +9,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f3d2e">
 <script>window.ECONOMO_DONOS=["visualoop01@gmail.com"];</script>
-<script src="js/firebase-app-compat.js?v=2026.12.24.1305"></script>
-<script src="js/firebase-auth-compat.js?v=2026.12.24.1305"></script>
-<script src="js/firebase-firestore-compat.js?v=2026.12.24.1305"></script>
-<script src="js/economo-ia-sdk.js?v=2026.12.24.1305"></script>
-<script src="js/economo-nuvem.js?v=2026.12.24.1305"></script>
-<script src="js/economo-migra.js?v=2026.12.24.1305"></script>
+<script src="js/firebase-app-compat.js?v=2026.12.24.1759"></script>
+<script src="js/firebase-auth-compat.js?v=2026.12.24.1759"></script>
+<script src="js/firebase-firestore-compat.js?v=2026.12.24.1759"></script>
+<script src="js/economo-ia-sdk.js?v=2026.12.24.1759"></script>
+<script src="js/economo-nuvem.js?v=2026.12.24.1759"></script>
+<script src="js/economo-migra.js?v=2026.12.24.1759"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Price City</title>
 <script>try{if(localStorage.getItem("minhasCompras.tema")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
@@ -52,7 +52,47 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 #bkList{max-height:260px;overflow:auto;margin-top:6px}#bkList button{display:block;width:100%;text-align:left;min-height:44px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:transparent;font:inherit;color:inherit}#bkList button:last-child{border-bottom:0}#bkList button[aria-selected=true]{font-weight:800;color:var(--acc)}
 .cartDol{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--soft,rgba(0,0,0,.04));font-size:14px}
 .brandTx2{color:#FF8A1F}
-.pinMask{-webkit-text-security:disc;text-security:disc;letter-spacing:.3em}#pfWait{position:fixed;inset:0;z-index:54;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}#pfWait[hidden]{display:none!important}#pfWait.pfq>*{visibility:hidden}#pfWait .pfwSpin{width:42px;height:42px;border-radius:50%;border:4px solid rgba(34,177,90,.25);border-top-color:#22B15A;animation:pfwGira .8s linear infinite}@keyframes pfwGira{to{transform:rotate(360deg)}}#pfWait b{font-size:18px}#pfWait p{margin:0;color:var(--muted,#667);max-width:300px}#asFab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(145deg,#22B15A,#178a45);color:#fff;box-shadow:0 10px 26px rgba(10,80,40,.35),0 2px 6px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .15s}#asFab:active{transform:scale(.92)}#asFab svg{width:28px;height:28px}#asFab .asFabDot{position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#FF8A1F;border:2px solid #fff}#asFab[hidden],body.lock #asFab{display:none!important}</style>
+.pinMask{-webkit-text-security:disc;text-security:disc;letter-spacing:.3em}#pfWait{position:fixed;inset:0;z-index:54;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}#pfWait[hidden]{display:none!important}#pfWait.pfq>*{visibility:hidden}#pfWait .pfwSpin{width:42px;height:42px;border-radius:50%;border:4px solid rgba(34,177,90,.25);border-top-color:#22B15A;animation:pfwGira .8s linear infinite}@keyframes pfwGira{to{transform:rotate(360deg)}}#pfWait b{font-size:18px}#pfWait p{margin:0;color:var(--muted,#667);max-width:300px}#asFab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(145deg,#22B15A,#178a45);color:#fff;box-shadow:0 10px 26px rgba(10,80,40,.35),0 2px 6px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .15s}#asFab:active{transform:scale(.92)}#asFab svg{width:28px;height:28px}#asFab .asFabDot{position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#FF8A1F;border:2px solid #fff}#asFab[hidden],body.lock #asFab{display:none!important}.ecoHd{display:flex;gap:12px;align-items:center}.ecoHdI{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.ecoSegP{display:flex;gap:2px;margin-top:14px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.ecoSegP .chip,.ecoSegP .chip[aria-pressed=true]{border:0;background:transparent;color:var(--mut);min-height:38px;padding:0 6px;font-size:clamp(12px,3.4vw,13.5px);letter-spacing:-.1px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none;flex:1 1 auto;min-width:0}
+.ecoSegP .chip[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+@media (max-width:345px){.ecoSegP .chip,.ecoSegP .chip[aria-pressed=true]{font-size:11px;padding:0 2px;letter-spacing:-.2px}}
+.ecoSegM{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ecoCards .l{text-transform:uppercase;font-size:11px;letter-spacing:.06em;font-weight:800}.ecoCards b{font-size:clamp(13px,4.1vw,17px);overflow-wrap:normal}.ecoCards .ecoRs{font-size:.68em;font-weight:800;opacity:.85}.ecoCards .ecoRv{white-space:nowrap;display:inline-block;max-width:100%;overflow-wrap:anywhere}.ecoCards .paper:nth-child(1) b{color:var(--o,#ff8a1f)}.ecoCards .paper:nth-child(2) b{color:var(--acc)}
+.ecoMkH{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.ecoMkH b{font-size:13px;letter-spacing:.06em;display:inline-flex;gap:6px;align-items:center}
+.ecoMkL{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:10px}.ecoMkL>div{border-radius:14px;padding:8px 10px;background:color-mix(in srgb,var(--acc) 9%,transparent);min-width:0}
+.ecoMkL span{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--mut)}.ecoMkL b{font-size:19px;font-variant-numeric:tabular-nums}.ecoMkL small{font-size:11px;color:var(--mut);margin-left:3px}
+.ecoCapH{margin:0;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.ecoMeta{border:1.5px solid var(--line);border-radius:18px;padding:12px;margin-top:10px}.ecoMeta:last-child{border-bottom:1.5px solid var(--line)}
+.ecoMtH{display:flex;gap:10px;align-items:center}.ecoMtI{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--o,#ff8a1f) 16%,transparent)}
+.ecoMtH>div{flex:1;min-width:0}.ecoMtH b{display:block;overflow-wrap:anywhere}.ecoMtEd{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:50%;background:transparent;color:var(--mut);display:grid;place-items:center}
+.ecoMtP{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;margin-top:6px}.ecoMtP b{color:var(--acc)}
+.ecoApF .ecoApGo{width:100%;margin-top:8px}
+.s2Td{margin-top:10px;padding:10px 12px;border-radius:14px;border:1.5px dashed var(--acc);font-size:13.5px}.s2Td p{margin:0 0 8px}.s2Td .btn{width:100%;text-decoration:none;white-space:normal;text-align:center}
+.ecoMkL small{white-space:nowrap}.ecoMkL b{font-size:17px}
+.s2Grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.s2Card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:70px;padding:10px 12px;border:2px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font-weight:800;font-size:14.5px;line-height:1.2;overflow-wrap:anywhere}
+.s2Card small{font-weight:500;font-size:12px;color:var(--mut)}.s2Card .s2Ic{font-size:20px;line-height:1}
+.s2Card[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper))}
+.s2Chips{display:flex;flex-wrap:wrap;gap:6px}.s2Chips .chip{flex:0 1 auto;white-space:normal;min-height:38px}
+.s2Un{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,120px);gap:8px}
+.s2Det summary{margin-top:12px}.s2Ck{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px}.s2Ck input{width:20px;height:20px;flex:0 0 auto}
+.s2ResIn{margin-top:14px;border-top:1px dashed var(--line);padding-top:4px}
+.s2Big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.s2Big>div{border:1.5px solid var(--line);border-radius:14px;padding:9px 10px;min-width:0}
+.s2Big>div.top{grid-column:1/-1;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.s2Big span{display:block;font-size:12px;color:var(--mut);line-height:1.25}.s2Big b{display:block;font-size:16px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.s2Big b span{display:inline;font-size:inherit}.s2Big b span.pos{color:var(--down)}
+.s2Big .top b{font-size:26px}.s2Big small{font-size:11px;font-weight:600;color:var(--mut)}
+.s2Row{margin-top:8px}.s2Rl{display:flex;justify-content:space-between;gap:8px;font-size:13px}.s2Rl span{min-width:0;overflow-wrap:anywhere}.s2Rl b{white-space:nowrap}
+.s2Trk{height:12px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:3px}.s2Trk i{display:block;height:100%;border-radius:7px}
+.s2Stack{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--line);margin-top:12px}.s2Stack i{display:block;height:100%}
+.s2Leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin-top:6px}.s2Leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c);vertical-align:-1px}
+.s2Exp{margin-top:14px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--ipca) 10%,transparent);font-size:14px}.s2Exp>b{display:block;margin-bottom:2px}.s2Exp p{margin:6px 0 0}
+.s2Tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;font-variant-numeric:tabular-nums;margin-top:8px}
+.s2Tbl th,.s2Tbl td{padding:4px 2px;text-align:right;border-bottom:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.s2Tbl th{color:var(--mut);font-weight:700}
+.s2Tbl th:first-child,.s2Tbl td:first-child{text-align:left;width:32px}
+.s2Cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.s2Cmp>div{border:1.5px solid var(--line);border-radius:14px;padding:10px;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.s2Cmp>div.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}.s2Cmp b{display:block;font-size:13px;margin-bottom:4px}.s2Cmp .pmeta{display:block;margin-top:4px}
+</style>
 <script>try{const emb=(()=>{try{return window.self!==window.top}catch(e){return true}})();if(emb&&matchMedia("(pointer:coarse)").matches)document.documentElement.classList.add("embx")}catch(e){}</script></head>
 <body>
 <style>
@@ -936,6 +976,7 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
 </section>
 
 <section id="tab-cartao" class="tab" hidden>
+  <div class="seg bcoSeg" role="group" aria-label="Banco"><button type="button" data-bco="cartao" aria-pressed="true">Cartão</button><button type="button" data-bco="conta" aria-pressed="false">Conta</button></div>
   <div class="paper zig">
     <h2>Fatura do cartão</h2>
     <p class="hint">Envie o PDF da fatura. O app separa o que é fixo todo mês (parcelas, assinaturas, academia, contas) do que é variável.</p>
@@ -964,6 +1005,7 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
 </section>
 
 <section id="tab-conta" class="tab" hidden>
+  <div class="seg bcoSeg" role="group" aria-label="Banco"><button type="button" data-bco="cartao" aria-pressed="false">Cartão</button><button type="button" data-bco="conta" aria-pressed="true">Conta</button></div>
   <div class="paper zig">
     <h2>Extrato da conta</h2>
     <p class="hint">Envie o PDF do extrato da conta corrente. O app separa o que entrou e o que saiu e cruza com a fatura e os cupons para não contar nada duas vezes.</p>
@@ -988,24 +1030,26 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
 </section>
 <section id="tab-economias" class="tab" hidden>
   <div class="paper zig">
-    <h2>Economias</h2>
-    <p class="hint">Metas, o que você já investiu e simulações de investimento. Tudo fica só no seu perfil.</p>
-    <div class="ecoTx" id="ecoTx" aria-live="polite"></div>
-    <div class="row" role="tablist" aria-label="Partes de Economias" id="ecoSeg" style="gap:6px;flex-wrap:wrap;margin-top:12px">
+    <div class="ecoHd"><span class="ecoHdI" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0-3.3-3.1-6-7-6s-7 2.7-7 6c0 1.9 1 3.6 2.6 4.7L8 18h3l.5-1.5h1L13 18h3l.4-3.3c.9-.6 1.6-1.4 2-2.2H21v-3h-2.2"/><path d="M9 4.5 8 2.5M15.5 9.5h.01"/></svg></span><div><h2 style="margin:0">Economias</h2><p class="hint" style="margin:0">Metas, investimentos e simulações</p></div></div>
+    <div role="tablist" aria-label="Partes de Economias" id="ecoSeg" class="ecoSegP">
       <button class="chip" role="tab" data-es="metas" aria-pressed="true">Metas</button>
       <button class="chip" role="tab" data-es="inv" aria-pressed="false">Investidos</button>
       <button class="chip" role="tab" data-es="sim" aria-pressed="false">Simular</button>
+      <button class="chip" type="button" id="ecoSegMais" aria-expanded="false" aria-controls="ecoSegM">Mais ▾</button>
+    </div>
+    <div id="ecoSegM" class="ecoSegM" hidden role="tablist" aria-label="Mais partes de Economias">
       <button class="chip" role="tab" data-es="prev" aria-pressed="false">Previdência</button>
       <button class="chip" role="tab" data-es="calc" aria-pressed="false">Calculadoras</button>
     </div>
   </div>
   <div class="ecoTot" id="ecoTot"></div>
+  <div class="paper ecoTx" id="ecoTx" aria-live="polite"></div>
   <div id="ecoMetas">
-    <div class="paper"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Metas de economia</h2><button class="btn sm" id="ecoMetaNova" type="button">+ Nova meta</button></div>
+    <div class="paper"><div class="row" style="justify-content:space-between;align-items:center"><h2 class="ecoCapH">Metas de economia</h2><button class="btn sm" id="ecoMetaNova" type="button">+ Nova</button></div>
       <form id="ecoMetaF" hidden novalidate style="margin-top:12px">
         <label class="l" for="ecoMN">Nome da meta<span class="obr" aria-hidden="true">*</span></label><input id="ecoMN" maxlength="40" placeholder="Ex.: Reserva de emergência, Casamento, Viagem">
         <div class="grid2" style="margin-top:10px"><div><label class="l" for="ecoMV">Quanto quer juntar (R$)<span class="obr" aria-hidden="true">*</span></label><input id="ecoMV" inputmode="decimal" placeholder="20.000,00"></div><div><label class="l" for="ecoMP">Até quando (opcional)</label><input id="ecoMP" type="month"></div></div>
-        <label class="l" for="ecoMJ" style="margin-top:10px">Já tem guardado (opcional)</label><input id="ecoMJ" inputmode="decimal" placeholder="0,00">
+        <div id="ecoMJBox"><label class="l" for="ecoMJ" style="margin-top:10px">Já tem guardado (opcional)</label><input id="ecoMJ" inputmode="decimal" placeholder="0,00"></div>
         <div class="err" id="ecoMErr"></div>
         <div class="row" style="margin-top:10px;gap:8px"><button class="btn" id="ecoMSalvar">Salvar meta</button><button class="btn ghost" type="button" id="ecoMCanc">Cancelar</button></div>
       </form>
@@ -1013,26 +1057,69 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
     </div>
   </div>
   <div id="ecoInv" hidden>
-    <div class="paper"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Onde está o seu dinheiro</h2><button class="btn sm" id="ecoInvNovo" type="button">+ Adicionar</button></div>
+    <div class="paper"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Onde está o seu dinheiro</h2><button class="btn sm" id="ecoInvNovo" type="button">+ Novo</button></div>
       <form id="ecoInvF" hidden novalidate style="margin-top:12px">
         <div class="grid2"><div><label class="l" for="ecoIT">Tipo<span class="obr" aria-hidden="true">*</span></label><select id="ecoIT"></select></div><div><label class="l" for="ecoIV">Valor hoje (R$)<span class="obr" aria-hidden="true">*</span></label><input id="ecoIV" inputmode="decimal" placeholder="5.000,00"></div></div>
-        <div class="grid2" style="margin-top:10px"><div><label class="l" for="ecoIO">Onde (opcional)</label><input id="ecoIO" maxlength="40" placeholder="Ex.: banco, corretora"></div><div><label class="l" for="ecoIR">Rende (opcional)</label><input id="ecoIR" maxlength="30" placeholder="Ex.: 100% do CDI"></div></div>
+        <div class="grid2" style="margin-top:10px"><div><label class="l" for="ecoIO">Onde (opcional)</label><input id="ecoIO" maxlength="40" placeholder="Ex.: banco, corretora"></div><div><label class="l" for="ecoIX">Como rende<span class="obr" aria-hidden="true">*</span></label><select id="ecoIX"></select></div></div><div id="ecoITxBox" style="margin-top:10px"><label class="l" for="ecoITx" id="ecoITxL">Quanto do CDI (%)</label><input id="ecoITx" inputmode="decimal" placeholder="100"></div><p class="pmeta" style="margin:8px 0 0">Com a taxa, o app atualiza o saldo sozinho todo mês. É uma estimativa, antes do Imposto de Renda. Em previdência e fundos, use o rendimento já sem a taxa de administração.</p>
         <div class="err" id="ecoIErr"></div>
         <div class="row" style="margin-top:10px;gap:8px"><button class="btn" id="ecoISalvar">Salvar</button><button class="btn ghost" type="button" id="ecoICanc">Cancelar</button></div>
       </form>
-      <div id="ecoInvL" style="margin-top:8px"></div>
+      <div id="ecoInvL" style="margin-top:8px"></div><div class="s2Td" id="ecoB3"><p>Veja a sua carteira de verdade no site da B3, a bolsa do Brasil. Lá aparecem ações, fundos, Tesouro Direto e boa parte da renda fixa.</p><a class="btn" href="https://www.investidor.b3.com.br" target="_blank" rel="noopener">Conferir minha carteira na B3 ↗</a><p class="pmeta" style="margin:8px 0 0">Abre o site oficial, fora do app. O Price City não vê a sua senha nem a sua carteira.</p></div>
     </div>
   </div>
-  <div id="ecoSim" hidden>
+<div id="ecoSim" hidden>
     <div class="paper">
-      <h2>Simular investimento</h2>
-      <p class="hint">Veja quanto o seu dinheiro pode render em cada tipo de investimento, já descontado o Imposto de Renda.</p>
-      <div class="grid2"><div><label class="l" for="ecoSI">Valor inicial (R$)</label><input id="ecoSI" inputmode="decimal" value="1.000,00"></div><div><label class="l" for="ecoSM">Guardar por mês (R$)</label><input id="ecoSM" inputmode="decimal" value="200,00"></div></div>
-      <div class="grid2" style="margin-top:10px"><div><label class="l" for="ecoSP">Por quanto tempo</label><select id="ecoSP"><option value="6">6 meses</option><option value="12" selected>1 ano</option><option value="24">2 anos</option><option value="36">3 anos</option><option value="60">5 anos</option><option value="120">10 anos</option><option value="180">15 anos</option><option value="240">20 anos</option></select></div><div><label class="l" for="ecoSC">CDB/RDC (% do CDI)</label><input id="ecoSC" inputmode="decimal" value="100"></div></div>
-      <div class="grid2" style="margin-top:10px"><div><label class="l" for="ecoSL">LCI/LCA (% do CDI)</label><input id="ecoSL" inputmode="decimal" value="90"></div><div><label class="l" for="ecoSA">Taxa da previdência (% ao ano)</label><input id="ecoSA" inputmode="decimal" value="1"></div></div>
-      <button class="btn" id="ecoSGo" type="button" style="width:100%;margin-top:14px">Simular</button>
+      <h2>O que você quer simular?</h2>
+      <div class="s2Grid" id="s2PickS" role="group" aria-label="Escolha o simulador"><button class="s2Card" type="button" data-s2="inv" aria-pressed="false"><span class="s2Ic" aria-hidden="true">📈</span>Investimento<small>CDB, LCI, Tesouro…</small></button><button class="s2Card" type="button" data-s2="todos" aria-pressed="false"><span class="s2Ic" aria-hidden="true">⚖️</span>Comparar todos<small>Qual rende mais</small></button><button class="s2Card" type="button" data-s2="cred" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🚗</span>Empréstimo e financiamento<small>Carro, casa, crédito</small></button></div>
     </div>
-    <div class="paper" id="ecoSRes" hidden></div>
+    <div id="s2pInv" class="s2P">
+      <div class="paper">
+        <h2>Simular investimento</h2>
+        <p class="hint">Escolha o investimento e diga quanto e por quanto tempo. A conta já tira imposto e taxas.</p>
+        <span class="l">1. Qual investimento?</span>
+        <div class="s2Chips" id="s2Prod" role="group" aria-label="Investimento"><button class="chip" type="button" data-s2prod="cdb" aria-pressed="true">CDB</button><button class="chip" type="button" data-s2prod="rdc" aria-pressed="false">RDC</button><button class="chip" type="button" data-s2prod="lci" aria-pressed="false">LCI</button><button class="chip" type="button" data-s2prod="lca" aria-pressed="false">LCA</button><button class="chip" type="button" data-s2prod="tsel" aria-pressed="false">Tesouro Selic</button><button class="chip" type="button" data-s2prod="tpre" aria-pressed="false">Tesouro Prefixado</button><button class="chip" type="button" data-s2prod="tipca" aria-pressed="false">Tesouro IPCA+</button><button class="chip" type="button" data-s2prod="poup" aria-pressed="false">Poupança</button><button class="chip" type="button" data-s2prod="fdi" aria-pressed="false">Fundo DI</button></div>
+        <p class="pmeta" id="s2ProdD" style="margin:6px 0 0"></p>
+        <div id="s2IdxBox"><span class="l" style="margin-top:12px">2. Como ele rende?</span><div class="s2Chips" id="s2Idx" role="group" aria-label="Como rende"></div></div>
+        <p class="pmeta" id="s2IdxD" style="margin:6px 0 0"></p>
+        <div class="s2Td" id="s2TdBox" hidden><p id="s2TdT">As taxas do Tesouro mudam todo dia. Toque no link, veja a taxa do título e digite aqui.</p><a class="btn sm ghost" href="https://www.tesourodireto.com.br/produtos/dados-sobre-titulos/rendimento-dos-titulos" target="_blank" rel="noopener">Ver taxas de hoje no Tesouro Direto ↗</a></div>
+        <div class="grid2" style="margin-top:12px"><div><label class="l" for="s2Ini">Valor inicial (R$)</label><input id="s2Ini" inputmode="decimal" value="10.000,00"></div><div><label class="l" for="s2Mes">Guardar por mês (R$)</label><input id="s2Mes" inputmode="decimal" value="0,00"></div></div>
+        <div style="margin-top:10px"><div class="s2Un"><div><label class="l" for="s2Pz">Por quanto tempo</label><input id="s2Pz" inputmode="decimal" value="12"></div><div><label class="l" for="s2PzU">Em</label><select id="s2PzU"><option value="d">dias</option><option value="m" selected>meses</option><option value="a">anos</option></select></div></div></div>
+        <div class="grid2" style="margin-top:10px" id="s2TxRow"><div id="s2TxBox"><label class="l" for="s2Tx" id="s2TxL">Quanto do CDI (%)</label><input id="s2Tx" inputmode="decimal" value="100"></div><div id="s2AdmBox" hidden><label class="l" for="s2Adm">Taxa de adm. (% ao ano)</label><input id="s2Adm" inputmode="decimal" value="0,50"></div></div>
+        <details class="s2Det"><summary>Taxas usadas na conta (CDI, Selic, IPCA)</summary><div class="ecoG3" style="margin-top:8px"><div><label class="l" for="s2iCdi">CDI (% a.a.)</label><input id="s2iCdi" inputmode="decimal" data-tx="cdi"></div><div><label class="l" for="s2iSelic">Selic (% a.a.)</label><input id="s2iSelic" inputmode="decimal" data-tx="selic"></div><div><label class="l" for="s2iIpca">IPCA (% a.a.)</label><input id="s2iIpca" inputmode="decimal" data-tx="ipca"></div></div><p class="pmeta" style="margin:6px 0 0">Já vêm com as últimas taxas do app (veja a data no topo). Mude se souber um número mais novo.</p></details>
+        <button class="btn s2Go" id="s2InvGo" type="button" style="width:100%;margin-top:14px">Calcular</button>
+      </div>
+      <div class="paper s2ResP" id="s2InvRes" hidden aria-live="polite"></div>
+    </div>
+    <div id="s2pTodos" class="s2P" hidden>
+      <div class="paper">
+        <h2>Comparar todos</h2>
+        <p class="hint">Veja lado a lado quanto o mesmo dinheiro rende em cada investimento, já sem imposto e taxas.</p>
+        <div class="grid2"><div><label class="l" for="s2tIni">Valor inicial (R$)</label><input id="s2tIni" inputmode="decimal" value="1.000,00"></div><div><label class="l" for="s2tMes">Guardar por mês (R$)</label><input id="s2tMes" inputmode="decimal" value="200,00"></div></div>
+        <div style="margin-top:10px"><div class="s2Un"><div><label class="l" for="s2tPz">Por quanto tempo</label><input id="s2tPz" inputmode="decimal" value="2"></div><div><label class="l" for="s2tPzU">Em</label><select id="s2tPzU"><option value="d">dias</option><option value="m">meses</option><option value="a" selected>anos</option></select></div></div></div>
+        <div class="grid2" style="margin-top:10px"><div><label class="l" for="s2tCdb">CDB/RDC (% do CDI)</label><input id="s2tCdb" inputmode="decimal" value="100"></div><div><label class="l" for="s2tLci">LCI/LCA (% do CDI)</label><input id="s2tLci" inputmode="decimal" value="90"></div></div>
+        <div class="grid2" style="margin-top:10px"><div><label class="l" for="s2tPre">Tesouro Pré (% a.a.)</label><input id="s2tPre" inputmode="decimal" placeholder="Opcional"></div><div><label class="l" for="s2tIpc">Tesouro IPCA + (%)</label><input id="s2tIpc" inputmode="decimal" placeholder="Opcional"></div></div>
+        <div class="s2Td"><p>Para incluir o Tesouro Prefixado e o IPCA+, veja as taxas de hoje e digite acima.</p><a class="btn sm ghost" href="https://www.tesourodireto.com.br/produtos/dados-sobre-titulos/rendimento-dos-titulos" target="_blank" rel="noopener">Ver taxas de hoje no Tesouro Direto ↗</a></div>
+        <label class="l" for="s2tAdm" style="margin-top:10px">Taxa de administração da previdência (% ao ano)</label><input id="s2tAdm" inputmode="decimal" value="1,00">
+        <details class="s2Det"><summary>Taxas usadas na conta (CDI, Selic, IPCA)</summary><div class="ecoG3" style="margin-top:8px"><div><label class="l" for="s2tCdi">CDI (% a.a.)</label><input id="s2tCdi" inputmode="decimal" data-tx="cdi"></div><div><label class="l" for="s2tSelic">Selic (% a.a.)</label><input id="s2tSelic" inputmode="decimal" data-tx="selic"></div><div><label class="l" for="s2tIpca">IPCA (% a.a.)</label><input id="s2tIpca" inputmode="decimal" data-tx="ipca"></div></div><p class="pmeta" style="margin:6px 0 0">Já vêm com as últimas taxas do app (veja a data no topo). Mude se souber um número mais novo.</p></details>
+        <button class="btn s2Go" id="s2TodosGo" type="button" style="width:100%;margin-top:14px">Comparar</button>
+      </div>
+      <div class="paper s2ResP" id="s2TodosRes" hidden aria-live="polite"></div>
+    </div>
+    <div id="s2pCred" class="s2P" hidden>
+      <div class="paper">
+        <h2>Empréstimo e financiamento</h2>
+        <p class="hint">Veja as parcelas, o total pago, os juros e o custo efetivo (CET). Compare Price e SAC.</p>
+        <span class="l">Tipo</span>
+        <div class="s2Chips" id="s2CT" role="group" aria-label="Tipo de crédito"><button class="chip" type="button" data-s2ct="veic" aria-pressed="true">Veículo</button><button class="chip" type="button" data-s2ct="imov" aria-pressed="false">Imóvel</button><button class="chip" type="button" data-s2ct="pess" aria-pressed="false">Empréstimo pessoal</button><button class="chip" type="button" data-s2ct="cons" aria-pressed="false">Consignado</button></div>
+        <div class="grid2" style="margin-top:12px"><div><label class="l" for="s2cBem" id="s2cBemL">Valor do veículo (R$)</label><input id="s2cBem" inputmode="decimal"></div><div id="s2cEntBox"><label class="l" for="s2cEnt">Entrada (R$)</label><input id="s2cEnt" inputmode="decimal"></div></div>
+        <div class="s2Un" style="margin-top:10px"><div><label class="l" for="s2cTx">Juros (%)</label><input id="s2cTx" inputmode="decimal"></div><div><label class="l" for="s2cTxU">Taxa</label><select id="s2cTxU"><option value="am">ao mês</option><option value="aa">ao ano</option></select></div></div>
+        <div class="grid2" style="margin-top:10px"><div><label class="l" for="s2cN">Parcelas (meses)</label><input id="s2cN" inputmode="numeric"></div><div><label class="l" for="s2cSis">Sistema</label><select id="s2cSis"><option value="price">Price</option><option value="sac">SAC</option></select></div></div><p class="pmeta" style="margin:4px 0 0">Price: parcelas iguais. SAC: parcelas que começam maiores e caem.</p>
+        <div class="grid2" style="margin-top:10px"><div><label class="l" for="s2cIof">Cobrar IOF?</label><select id="s2cIof"><option value="1">Sim</option><option value="0">Não</option></select></div><div><label class="l" for="s2cRenda">Renda/mês (opcional)</label><input id="s2cRenda" inputmode="decimal" placeholder="R$"></div></div>
+        <div><div class="grid2" style="margin-top:10px"><div><label class="l" for="s2cTar">Tarifas adicionais (R$)</label><input id="s2cTar" inputmode="decimal" placeholder="Ex.: 800,00"></div><div><label class="l" for="s2cSeg">Seguro por mês (R$)</label><input id="s2cSeg" inputmode="decimal" placeholder="Ex.: 45,00"></div></div><p class="pmeta" style="margin:6px 0 0">Opcional. Some as tarifas cobradas uma vez (cadastro, avaliação do bem, registro do contrato, despachante). Elas entram no valor financiado.</p></div>
+        <button class="btn s2Go" id="s2CredGo" type="button" style="width:100%;margin-top:14px">Simular</button>
+      </div>
+      <div class="paper s2ResP" id="s2CredRes" hidden aria-live="polite"></div>
+    </div>
   </div>
   <div id="ecoPrev" hidden>
     <div class="paper">
@@ -1043,13 +1130,80 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
       <div class="grid2" style="margin-top:10px"><div><label class="l" for="pvRent">Rendimento esperado (% ao ano)</label><input id="pvRent" inputmode="decimal" value="10"></div><div><label class="l" for="pvAdm">Taxa de administração (% ao ano)</label><input id="pvAdm" inputmode="decimal" value="1"></div></div>
       <div class="grid2" style="margin-top:10px"><div><label class="l" for="pvTipo">Tipo de plano</label><select id="pvTipo"><option value="vgbl">VGBL</option><option value="pgbl">PGBL</option></select></div><div><label class="l" for="pvTab">Tabela do imposto</label><select id="pvTab"><option value="reg">Regressiva</option><option value="prog">Progressiva</option></select></div></div>
       <div class="grid2" style="margin-top:10px"><div><label class="l" for="pvAnos">Receber a renda por</label><select id="pvAnos"><option value="10">10 anos</option><option value="15">15 anos</option><option value="20" selected>20 anos</option><option value="25">25 anos</option><option value="30">30 anos</option></select></div><div id="pvRendaBox" hidden><label class="l" for="pvRenda">Sua renda bruta por ano (R$)</label><input id="pvRenda" inputmode="decimal" placeholder="Ex.: 96.000,00"></div></div>
-      <p class="pmeta" style="margin:8px 0 0">VGBL: o imposto é só sobre o rendimento, bom para quem faz a declaração simplificada. PGBL: o imposto é sobre o valor todo, mas o que você guarda pode ser abatido do Imposto de Renda (até 12% da renda), para quem faz a declaração completa.</p>
+      <p class="pmeta" style="margin:8px 0 0">VGBL: o imposto é só sobre o rendimento, bom para quem faz a declaração simplificada. PGBL: o imposto é sobre o valor todo, mas o que você guarda pode ser abatido do Imposto de Renda (até 12% da renda), para quem faz a declaração completa. Quem guarda mais de R$ 600 mil por ano em VGBL paga 5% de IOF sobre o que passar disso; a conta não inclui esse imposto.</p>
       <button class="btn" id="pvGo" type="button" style="width:100%;margin-top:14px">Simular previdência</button>
     </div>
     <div class="paper" id="pvRes" hidden></div>
   </div>
   <div id="ecoCalc" hidden>
     <div class="paper">
+      <h2>Calculadoras</h2>
+      <div class="s2Grid" id="s2PickC" role="group" aria-label="Escolha a calculadora"><button class="s2Card" type="button" data-s2="jc" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🌱</span>Juros compostos<small>Quanto vai juntar</small></button><button class="s2Card" type="button" data-s2="mil" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🏆</span>Primeiro milhão<small>Tempo ou quanto guardar</small></button><button class="s2Card" type="button" data-s2="ipca" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🛒</span>Corrigir pela inflação<small>Quanto vai valer</small></button><button class="s2Card" type="button" data-s2="res" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🛟</span>Reserva de emergência<small>Quanto ter guardado</small></button><button class="s2Card" type="button" data-s2="tx" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🔁</span>Converter taxa<small>Mês, ano e dia</small></button><button class="s2Card" type="button" data-s2="t13" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🎁</span>13º salário<small>1ª e 2ª parcela</small></button><button class="s2Card" type="button" data-s2="tfe" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🏖️</span>Férias<small>Quanto cai na conta</small></button><button class="s2Card" type="button" data-s2="tre" aria-pressed="false"><span class="s2Ic" aria-hidden="true">📄</span>Rescisão<small>Saída do emprego</small></button><button class="s2Card" type="button" data-s2="tdi" aria-pressed="false"><span class="s2Ic" aria-hidden="true">📅</span>Contador de dias<small>Entre datas e prazos</small></button><button class="s2Card" type="button" data-s2="av" aria-pressed="false"><span class="s2Ic" aria-hidden="true">💳</span>À vista ou parcelado?<small>Qual vale mais</small></button><button class="s2Card" type="button" data-s2="tv" aria-pressed="false"><span class="s2Ic" aria-hidden="true">⏱️</span>Quanto do seu trabalho<small>Preço em horas</small></button><button class="s2Card" type="button" data-s2="cred" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🚗</span>Empréstimo e financiamento<small>Parcelas e CET</small></button></div>
+    </div>
+    <div id="s2pJc" class="s2P" hidden><div class="paper">
+      <h2>Juros compostos</h2><p class="hint">Quanto você junta guardando todo mês, com juros sobre juros.</p>
+      <div class="grid2"><div><label class="l" for="s2jIni">Valor inicial (R$)</label><input id="s2jIni" inputmode="decimal" value="1.000,00"></div><div><label class="l" for="s2jMes">Por mês (R$)</label><input id="s2jMes" inputmode="decimal" value="300,00"></div></div>
+      <div class="s2Un" style="margin-top:10px"><div><label class="l" for="s2jTx">Juros (%)</label><input id="s2jTx" inputmode="decimal" value="0,90"></div><div><label class="l" for="s2jTxU">Taxa</label><select id="s2jTxU"><option value="am">ao mês</option><option value="aa">ao ano</option></select></div></div>
+      <div class="s2Un" style="margin-top:10px"><div><label class="l" for="s2jPz">Por quanto tempo</label><input id="s2jPz" inputmode="decimal" value="10"></div><div><label class="l" for="s2jPzU">Em</label><select id="s2jPzU"><option value="m">meses</option><option value="a" selected>anos</option></select></div></div>
+      <button class="btn s2Go" type="button" id="s2jGo" style="width:100%;margin-top:12px">Calcular</button>
+      <div id="s2jRes" class="s2ResIn" hidden aria-live="polite"></div></div></div>
+    <div id="s2pMil" class="s2P" hidden><div class="paper">
+      <h2>Primeiro milhão</h2><p class="hint">Descubra em quanto tempo chega à sua meta ou quanto guardar por mês.</p>
+      <div class="s2Chips" id="s2MM" role="group" aria-label="O que calcular"><button class="chip" type="button" data-s2mm="tempo" aria-pressed="true">Quanto tempo?</button><button class="chip" type="button" data-s2mm="aporte" aria-pressed="false">Quanto guardar?</button></div>
+      <div class="grid2" style="margin-top:12px"><div><label class="l" for="s2mMeta">Meta (R$)</label><input id="s2mMeta" inputmode="decimal" value="1.000.000,00"></div><div><label class="l" for="s2mIni">Já tenho (R$)</label><input id="s2mIni" inputmode="decimal" value="0,00"></div></div>
+      <div class="grid2" style="margin-top:10px"><div id="s2mMesBox"><label class="l" for="s2mMes">Guardo por mês (R$)</label><input id="s2mMes" inputmode="decimal" value="1.000,00"></div><div id="s2mAnosBox" hidden><label class="l" for="s2mAnos">Em quantos anos</label><input id="s2mAnos" inputmode="decimal" value="20"></div><div><label class="l" for="s2mTx">Rende (% a.a. líquido)<span class="s2Hj"></span></label><input id="s2mTx" inputmode="decimal" data-tx="cdi85"></div></div>
+      <label class="s2Ck"><input type="checkbox" id="s2mReal"> Descontar a inflação (meta no valor de hoje)</label>
+      <button class="btn s2Go" type="button" id="s2mGo" style="width:100%;margin-top:12px">Calcular</button>
+      <div id="s2mRes" class="s2ResIn" hidden aria-live="polite"></div></div></div>
+    <div id="s2pIpc" class="s2P" hidden><div class="paper">
+      <h2>Corrigir pela inflação</h2><p class="hint">Veja quanto um valor vai custar no futuro, ou quanto um valor antigo vale hoje.</p>
+      <div class="grid2"><div><label class="l" for="s2iVal">Valor (R$)</label><input id="s2iVal" inputmode="decimal" value="1.000,00"></div><div><label class="l" for="s2iDir">Quero saber</label><select id="s2iDir"><option value="fut">Quanto vai custar</option><option value="pas">Quanto vale hoje</option></select></div></div>
+      <div class="s2Un" style="margin-top:10px"><div><label class="l" for="s2iPz">Tempo</label><input id="s2iPz" inputmode="decimal" value="5"></div><div><label class="l" for="s2iPzU">Em</label><select id="s2iPzU"><option value="m">meses</option><option value="a" selected>anos</option></select></div></div>
+      <label class="l" for="s2iTx" style="margin-top:10px">Inflação por ano (%)<span class="s2Hj"></span></label><input id="s2iTx" inputmode="decimal" data-tx="ipca">
+      <button class="btn s2Go" type="button" id="s2iGo" style="width:100%;margin-top:12px">Calcular</button>
+      <div id="s2iRes" class="s2ResIn" hidden aria-live="polite"></div></div></div>
+    <div id="s2pRes" class="s2P" hidden><div class="paper">
+      <h2>Reserva de emergência</h2><p class="hint">Quanto ter guardado para imprevistos e em quanto tempo você chega lá.</p>
+      <div class="grid2"><div><label class="l" for="s2rGasto">Gasto por mês (R$)</label><input id="s2rGasto" inputmode="decimal" placeholder="3.000,00"></div><div><label class="l" for="s2rPerf">Seu trabalho</label><select id="s2rPerf"><option value="3">Estável (3 meses)</option><option value="6" selected>CLT (6 meses)</option><option value="12">Autônomo (12 meses)</option></select></div></div>
+      <div class="grid2" style="margin-top:10px"><div><label class="l" for="s2rTem">Já tenho (R$)</label><input id="s2rTem" inputmode="decimal" value="0,00"></div><div><label class="l" for="s2rMes">Guardo por mês (R$)</label><input id="s2rMes" inputmode="decimal" value="300,00"></div></div>
+      <label class="l" for="s2rCdi" style="margin-top:10px">Rende (% do CDI)</label><input id="s2rCdi" inputmode="decimal" value="100">
+      <button class="btn s2Go" type="button" id="s2rGo" style="width:100%;margin-top:12px">Calcular</button>
+      <div id="s2rRes" class="s2ResIn" hidden aria-live="polite"></div></div></div>
+    <div id="s2pTx" class="s2P" hidden><div class="paper">
+      <h2>Converter taxa</h2><p class="hint">Transforme juros ao mês em ao ano (e o contrário), do jeito certo.</p>
+      <div class="s2Un"><div><label class="l" for="s2xVal">Taxa (%)</label><input id="s2xVal" inputmode="decimal" value="1,00"></div><div><label class="l" for="s2xDe">Ela é</label><select id="s2xDe"><option value="am">ao mês</option><option value="aa">ao ano</option><option value="ad">ao dia útil</option></select></div></div>
+      <button class="btn s2Go" type="button" id="s2xGo" style="width:100%;margin-top:12px">Converter</button>
+      <div id="s2xRes" class="s2ResIn" hidden aria-live="polite"></div></div></div>
+    <div id="s2pT13" class="s2P" hidden><div class="paper">
+      <h2>13º salário</h2><p class="hint">Quanto cai em cada parcela, já com os descontos.</p>
+      <div class="grid2"><div><label class="l" for="t13Sal">Salário bruto (R$)</label><input id="t13Sal" data-trsal inputmode="decimal" placeholder="3.000,00"></div><div><label class="l" for="t13Mes">Meses trabalhados no ano</label><select id="t13Mes"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option></select></div></div>
+      <div class="grid2" style="margin-top:10px"><div><label class="l" for="t13Dep">Dependentes no IR</label><input id="t13Dep" inputmode="numeric" value="0"></div><div><label class="l" for="t13Ja">1ª parcela já recebida (opcional)</label><input id="t13Ja" inputmode="decimal" placeholder="Em branco = metade"></div></div>
+      <button class="btn s2Go" type="button" id="t13Go" style="width:100%;margin-top:12px">Calcular</button>
+      <div id="t13Res" class="s2ResIn" hidden aria-live="polite"></div></div></div>
+    <div id="s2pTfe" class="s2P" hidden><div class="paper">
+      <h2>Férias</h2><p class="hint">Quanto você recebe ao sair de férias, com 1/3 a mais.</p>
+      <div class="grid2"><div><label class="l" for="tfSal">Salário bruto (R$)</label><input id="tfSal" data-trsal inputmode="decimal" placeholder="3.000,00"></div><div><label class="l" for="tfDias">Dias de descanso</label><input id="tfDias" inputmode="numeric" value="30"></div></div>
+      <div class="grid2" style="margin-top:10px"><div><label class="l" for="tfAb">Vender 10 dias?</label><select id="tfAb"><option value="0">Não</option><option value="1">Sim</option></select></div><div><label class="l" for="tfDep">Dependentes no IR</label><input id="tfDep" inputmode="numeric" value="0"></div></div>
+      <button class="btn s2Go" type="button" id="tfGo" style="width:100%;margin-top:12px">Calcular</button>
+      <div id="tfRes" class="s2ResIn" hidden aria-live="polite"></div></div></div>
+    <div id="s2pTre" class="s2P" hidden><div class="paper">
+      <h2>Rescisão</h2><p class="hint">Quanto você recebe ao sair do emprego com carteira assinada.</p>
+      <label class="l" for="trMot">Como foi a saída?</label><select id="trMot"><option value="sem">Mandado embora sem justa causa</option><option value="ped">Pedi demissão</option><option value="aco">Acordo com a empresa</option><option value="fim">Acabou o contrato (experiência ou prazo)</option><option value="jus">Justa causa</option></select>
+      <label class="l" for="trSal" style="margin-top:10px">Salário bruto (R$)</label><input id="trSal" data-trsal inputmode="decimal" placeholder="3.000,00">
+      <div class="grid2" style="margin-top:10px"><div><label class="l" for="trAdm">Entrou em</label><input id="trAdm" type="date"></div><div><label class="l" for="trSai">Último dia de trabalho</label><input id="trSai" type="date"></div></div>
+      <div id="trAvBox" style="margin-top:10px"><label class="l" for="trAv">Aviso prévio</label><select id="trAv"></select></div>
+      <div class="grid2" style="margin-top:10px"><div><label class="l" for="trVenc">Férias vencidas (não tiradas)</label><select id="trVenc"><option value="0">Nenhuma</option><option value="1">1 período</option><option value="2">2 períodos</option></select></div><div><label class="l" for="trDep">Dependentes no IR</label><input id="trDep" inputmode="numeric" value="0"></div></div>
+      <div class="grid2" style="margin-top:10px"><div><label class="l" for="trFgts">Saldo do FGTS (opcional)</label><input id="trFgts" inputmode="decimal" placeholder="R$"></div><div><label class="l" for="trJa13">13º já recebido no ano (opcional)</label><input id="trJa13" inputmode="decimal" placeholder="R$"></div></div>
+      <button class="btn s2Go" type="button" id="trGo" style="width:100%;margin-top:12px">Calcular</button>
+      <div id="trRes" class="s2ResIn" hidden aria-live="polite"></div></div></div>
+    <div id="s2pTdi" class="s2P" hidden><div class="paper">
+      <h2>Contador de dias</h2><p class="hint">Conte os dias entre duas datas ou descubra em que dia cai um prazo.</p>
+      <label class="l" for="tdMod">O que você quer?</label><select id="tdMod"><option value="entre">Dias entre duas datas</option><option value="soma">Somar dias a uma data</option></select>
+      <div class="grid2" style="margin-top:10px"><div><label class="l" for="tdDe">De</label><input id="tdDe" type="date"></div><div id="tdAteBox"><label class="l" for="tdAte">Até</label><input id="tdAte" type="date"></div></div>
+      <div id="tdNBox" class="grid2" style="margin-top:10px" hidden><div><label class="l" for="tdN">Quantos</label><input id="tdN" value="30"></div><div><label class="l" for="tdU">Contar em</label><select id="tdU"><option value="dia">Dias corridos</option><option value="util">Dias úteis</option><option value="mes">Meses</option></select></div></div>
+      <button class="btn s2Go" type="button" id="tdGo" style="width:100%;margin-top:12px">Calcular</button>
+      <div id="tdRes" class="s2ResIn" hidden aria-live="polite"></div></div></div>
+    <div class="paper s2P" id="s2pAv" hidden>
       <h2>À vista ou parcelado?</h2>
       <p class="hint">Descubra se vale mais pagar à vista ou parcelar e deixar o dinheiro rendendo.</p>
       <div class="grid2"><div><label class="l" for="clcAv">Preço à vista (R$)</label><input id="clcAv" inputmode="decimal" placeholder="1.800,00"></div><div><label class="l" for="clcParc">Parcelado em</label><select id="clcParc"><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10" selected>10x</option><option value="11">11x</option><option value="12">12x</option><option value="15">15x</option><option value="18">18x</option><option value="24">24x</option></select></div></div>
@@ -1058,22 +1212,13 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
       <button class="btn" type="button" id="clcAvGo" style="width:100%;margin-top:12px">Comparar</button>
       <div id="clcAvRes" class="ecoSimL" hidden style="margin-top:12px"></div>
     </div>
-    <div class="paper">
+    <div class="paper s2P" id="s2pTv" hidden>
       <h2>Quanto do seu trabalho isso custa?</h2>
       <p class="hint">Transforme o preço em horas e dias do seu trabalho.</p>
       <div class="grid2"><div><label class="l" for="clcPreco">Preço da compra (R$)</label><input id="clcPreco" inputmode="decimal" placeholder="3.500,00"></div><div><label class="l" for="clcRenda">Renda líquida/mês (R$)</label><input id="clcRenda" inputmode="decimal" placeholder="3.000,00"></div></div>
       <label class="l" for="clcHoras" style="margin-top:10px">Horas de trabalho por semana</label><input id="clcHoras" inputmode="numeric" value="44">
       <button class="btn" type="button" id="clcTvGo" style="width:100%;margin-top:12px">Calcular</button>
       <div id="clcTvRes" class="ecoSimL" hidden style="margin-top:12px"></div>
-    </div>
-    <div class="paper">
-      <h2>Empréstimo e financiamento</h2>
-      <p class="hint">Veja a parcela, o total que você vai pagar e quanto vai só de juros.</p>
-      <div class="grid2"><div><label class="l" for="clcVal">Valor pego (R$)</label><input id="clcVal" inputmode="decimal" placeholder="20.000,00"></div><div><label class="l" for="clcTx">Juros (% ao mês)</label><input id="clcTx" inputmode="decimal" placeholder="1,99"></div></div>
-      <div class="grid2" style="margin-top:10px"><div><label class="l" for="clcN">Número de parcelas</label><input id="clcN" inputmode="numeric" placeholder="48"></div><div><label class="l" for="clcSis">Tipo de parcela</label><select id="clcSis"><option value="price">Iguais (Price)</option><option value="sac">Diminuem (SAC)</option></select></div></div>
-      <label class="l" for="clcRen2" style="margin-top:10px">Sua renda líquida por mês (opcional)</label><input id="clcRen2" inputmode="decimal" placeholder="Para ver quanto a parcela pesa">
-      <button class="btn" type="button" id="clcFiGo" style="width:100%;margin-top:12px">Simular</button>
-      <div id="clcFiRes" class="ecoSimL" hidden style="margin-top:12px"></div>
     </div>
   </div>
 
@@ -1542,8 +1687,7 @@ body.pj .fiSelo{display:none}
   <button data-t="comparar" data-a="mer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Comparar</button>
   <button data-t="resumo" data-a="fin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9l6.4 6.4"/><circle cx="12" cy="12" r="9"/></svg>Resumo</button>
   <button data-t="renda" data-a="fin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M7 3h10"/></svg>Renda</button>
-  <button data-t="cartao" data-a="fin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>Cartão</button>
-  <button data-t="conta" data-a="fin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Conta</button>
+  <button data-t="banco" data-a="fin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Banco</button>
   <button data-t="economias" data-a="fin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9.5c.7.4 1.4 1.3 1.5 2.5H22v3h-1.6a6 6 0 0 1-2.4 2.4V20h-3v-1.6h-4V20H8v-2.3A6.5 6.5 0 0 1 5.5 12c0-3.6 3.4-6.5 7.5-6.5 2.2 0 4.2.8 5.6 2.1"/><path d="M16 11h.01"/><path d="M3 9.5c0 1.5.8 2.5 2.3 2.5"/></svg>Economias</button>
 </div></nav>
 <nav id="pjNav"><div><button data-pt="pjp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button><button data-pt="pjprod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Produtos</button><button data-pt="pjpromo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Promoções</button><button data-pt="pjfol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Folheto</button><button data-pt="pjloja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/></svg>Loja</button></div></nav>
@@ -2113,11 +2257,12 @@ $("#demoOff").addEventListener("click",stopDemo);
 
 // ---------- NAVEGAÇÃO ----------
 const FINT=["resumo","renda","cartao","conta","economias","dados"],TABS=["hoje","pjp","pjprod","pjpromo","pjfol","pjloja","lista","ofertas","escanear","historico","comparar",...FINT],lastT={hoje:"hoje",mer:"lista",fin:"resumo",pj:"pjp"};
-function go(t){if(t==="hoje"&&document.body.dataset.tab&&document.body.dataset.tab!=="hoje")try{renderComAviso(true)}catch(e){}const pjm=document.body.classList.contains("pj");if(pjm&&!String(t).startsWith("pj"))t="pjp";if(!pjm&&String(t).startsWith("pj"))t="hoje";const a=pjm?"pj":t==="hoje"?"hoje":FINT.includes(t)?"fin":"mer";lastT[a]=t;const show=a==="fin"&&FINLD()?"fload":a==="fin"&&!okFin()?"gate":t;for(const s of document.querySelectorAll(".tab"))s.hidden=s.id!=="tab-"+show;document.body.dataset.tab=show;if(typeof moverHub==="function")moverHub(show);if(show==="pjfol"&&typeof carregarFolEnv==="function")carregarFolEnv();try{renderSujos()}catch(e){}for(const b of document.querySelectorAll("nav [data-t]")){b.hidden=b.dataset.a!==a;if(b.dataset.t===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
+let bcoUlt="cartao";function go(t){if(t==="banco")t=bcoUlt;if(t==="cartao"||t==="conta")bcoUlt=t;const tNav=t==="cartao"||t==="conta"?"banco":t;if(t==="hoje"&&document.body.dataset.tab&&document.body.dataset.tab!=="hoje")try{renderComAviso(true)}catch(e){}const pjm=document.body.classList.contains("pj");if(pjm&&!String(t).startsWith("pj"))t="pjp";if(!pjm&&String(t).startsWith("pj"))t="hoje";const a=pjm?"pj":t==="hoje"?"hoje":FINT.includes(t)?"fin":"mer";lastT[a]=t;const show=a==="fin"&&FINLD()?"fload":a==="fin"&&!okFin()?"gate":t;for(const s of document.querySelectorAll(".tab"))s.hidden=s.id!=="tab-"+show;document.body.dataset.tab=show;if(typeof moverHub==="function")moverHub(show);if(show==="pjfol"&&typeof carregarFolEnv==="function")carregarFolEnv();try{renderSujos()}catch(e){}for(const b of document.querySelectorAll("nav [data-t]")){b.hidden=b.dataset.a!==a;if(b.dataset.t===tNav)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
   for(const x of $("#segArea").children)x.setAttribute("aria-pressed",x.dataset.a===a);for(const x of document.querySelectorAll("#pjNav [data-pt]")){if(x.dataset.pt===t)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")}
   try{renderPendSel()}catch(e){}
   if(t==="comparar")drawChart();if(show==="economias"&&typeof renderEco==="function")renderEco();try{history.replaceState(null,"","#"+t)}catch(e){}window.scrollTo(0,0)}
 $("#segArea").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)go(lastT[b.dataset.a])});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bco]");if(b&&b.getAttribute("aria-pressed")!=="true")go(b.dataset.bco)});
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)go(b.dataset.t)});
 $("#mA").addEventListener("change",renderMes);$("#mB").addEventListener("change",renderMes);
 const ymdL=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -3012,90 +3157,122 @@ async function terminarNovoFluxo(){const f=novoFluxo;novoFluxo=null;if(!f)return
   try{await perfSet({tipo:"pf",onb:f.tipo==="pf"&&f.fim==="go"?"passos":"feito"})}catch(er){}
   entrar("p0");
   if(f.tipo==="pj"){novoPjTut=true;abrirPerfis(true,"pj")}}
-// ---------- Economias: metas, investidos e simulador (só no artefato por enquanto) ----------
-const ECO_ON=!window.firebase;
+// ---------- Economias: metas, investidos e simulador  ----------
+const ECO_ON=true;
 const ECO={key:"",itens:[],carregado:false,aba:"metas",tx:{selic:13.75,cdi:13.65,ipca:5.2,dolar:5.65,ipcaRot:"estimativa",em:"18/12/2026"},txLido:false,apagar:null};
 const ECO_TIPOS=[["cdb","CDB ou RDC"],["lci","LCI ou LCA"],["poup","Poupança"],["tesouro","Tesouro Direto"],["prev","Previdência (PGBL ou VGBL)"],["acoes","Ações ou fundos"],["outro","Outro"]];
 const ecoNome=t=>(ECO_TIPOS.find(x=>x[0]===t)||["","Outro"])[1];
 const ecoPct=v=>(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 const ecoCol=()=>PL("econ");
-async function ecoCarregar(force){const k=uid+"|"+pid;if(!force&&ECO.carregado&&ECO.key===k)return;ECO.key=k;ECO.carregado=true;
+/*A05-002*/ // poupança: Selic acima de 8,5% = 0,5% ao mês + TR; até 8,5% = 70% da Selic (aí a TR fica perto de zero). TR em % ao mês (Banco Central); troque TR_MES junto com as taxas ou grave "tr" em folhetos/_taxas.
+const TR_MES=.1196; // TR de 01/11 a 01/12/2026
+const poupMesDe=s=>s>8.5?1.005*(1+(+ECO.tx.tr>0&&+ECO.tx.tr<2?+ECO.tx.tr:TR_MES)/100)-1:Math.pow(1+s*.7/100,1/12)-1;
+async function ecoCarregar(force){const k=uid+"|"+pid;if(!force&&ECO.carregado&&ECO.key===k)return;ECO.key=k;ECO.carregado=true;ECO.falhou=false;
   if(!on()){ECO.itens=ECO.itens.filter(()=>ECO.key===k);return}
-  try{const s=await db.collection(ecoCol()).get();if(ECO.key!==k)return;ECO.itens=s.docs.map(d=>({...d.data(),id:d.id}))}catch(e){ECO.itens=[];ECO.carregado=false}}
-async function ecoTaxas(){if(ECO.txLido||!db)return;ECO.txLido=true;let doc=null;try{const d=await db.doc("folhetos/_taxas").get();if(d.exists){const x=d.data()||{};doc=x;for(const k of["selic","cdi","ipca","dolar"])if(isFinite(+x[k])&&+x[k]>0)ECO.tx[k]=+x[k];if(x.em)ECO.tx.em=String(x.em).slice(0,20);if(x.ipcaRot)ECO.tx.ipcaRot=String(x.ipcaRot).slice(0,30)}}catch(e){}ecoAutoTx(doc)}
+  try{const s=await db.collection(ecoCol()).get();if(ECO.key!==k)return;ECO.itens=s.docs.map(d=>({...d.data(),id:d.id}))}catch(e){ECO.itens=[];ECO.carregado=false;ECO.falhou=true}}
+/*A05-003*/ // sem taxas gravadas, o IPCA de 12 meses sai da tabela mensal do IBGE que o app já tem
+function ecoIpca12(){const ks=Object.keys(IPCA).sort().slice(-12);if(ks.length<12)return;ECO.tx.ipca=Math.round((ks.reduce((s,k)=>s*(1+IPCA[k]/100),1)-1)*1e4)/100;ECO.tx.ipcaRot="12m"}
+const ecoTxVelha=()=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(ECO.tx.em||"");return !m||Date.now()-new Date(+m[3],m[2]-1,+m[1])>10*864e5};
+ecoIpca12();
+async function ecoTaxas(){if(ECO.txLido||!db)return;ecoIpca12();ECO.txLido=true;let doc=null;try{const d=await db.doc("folhetos/_taxas").get();if(d.exists){const x=d.data()||{};doc=x;for(const k of["selic","cdi","ipca","dolar"])if(isFinite(+x[k])&&+x[k]>0)ECO.tx[k]=+x[k];if(x.em)ECO.tx.em=String(x.em).slice(0,20);if(x.ipcaRot)ECO.tx.ipcaRot=String(x.ipcaRot).slice(0,30)}}catch(e){}ecoAutoTx(doc)}
 // o desenvolvedor atualiza as taxas sozinho, uma vez por dia, quando abre o app (se o Banco Central responder)
-async function ecoAutoTx(doc){try{if((await souDonoApp())!==true)return;if(Date.now()-(+(doc&&doc.ts)||0)<20*3600e3)return;
-  const [s1,c1,i1,d1]=await Promise.all([txSerie(432),txSerie(4389),txSerie(13522),txSerie(1)]);if(!s1||!c1||!i1||!d1)return;
-  const o={selic:s1.v,cdi:c1.v,ipca:i1.v,dolar:d1.v,ipcaRot:"12m",em:new Date().toLocaleDateString("pt-BR"),ts:Date.now()};
-  if(!(o.selic>0&&o.selic<60&&o.cdi>0&&o.cdi<60&&o.ipca>-10&&o.ipca<60&&o.dolar>1&&o.dolar<20))return;
-  await db.doc("folhetos/_taxas").set(o);ECO.tx={...ECO.tx,...o};try{ecoTxRender()}catch(e){}}catch(e){}}
-async function ecoPut(o){const i=ECO.itens.findIndex(x=>x.id===o.id);if(i>=0)ECO.itens[i]=o;else ECO.itens.push(o);if(on()){try{await db.doc(ecoCol()+"/"+o.id).set(o)}catch(e){toast("Não deu para salvar agora. Confira a internet e tente de novo.");return false}}return true}
-async function ecoDel(id){ECO.itens=ECO.itens.filter(x=>x.id!==id);if(on()){try{await db.doc(ecoCol()+"/"+id).delete()}catch(e){toast("Não deu para apagar agora. Tente de novo.")}}}
+const ecoTxOk=(k,v)=>isFinite(v)&&(k==="dolar"?v>1&&v<20:k==="ipca"?v>-10&&v<60:v>0&&v<60);
+async function ecoAutoTx(doc){try{const T0=+(doc&&doc.ts)||0;if(Date.now()-T0<20*3600e3)return;let g=null;try{g=JSON.parse(localStorage.getItem("priceCity.taxas")||"null")}catch(e){}
+  let o=null;if(g&&Date.now()-(+g.ts||0)<20*3600e3&&(+g.ts||0)>T0)o=g;else{const r=await Promise.all([txSerie(432),txSerie(4389),txSerie(13522),txSerie(1)]),ks=["selic","cdi","ipca","dolar"];o={};r.forEach((x,i)=>{if(x&&ecoTxOk(ks[i],+x.v))o[ks[i]]=+x.v});
+    if(!(o.selic&&o.cdi))return;if(o.ipca!==undefined)o.ipcaRot="12m";o.em=new Date().toLocaleDateString("pt-BR");o.ts=Date.now();try{localStorage.setItem("priceCity.taxas",JSON.stringify(o))}catch(e){}}
+  ECO.tx={...ECO.tx,...o};try{ecoTxRender();sim2Pre();ecoListas()}catch(e){}
+  if((await souDonoApp())===true&&Date.now()-T0>20*3600e3)await db.doc("folhetos/_taxas").set({selic:ECO.tx.selic,cdi:ECO.tx.cdi,ipca:ECO.tx.ipca,dolar:ECO.tx.dolar,ipcaRot:ECO.tx.ipcaRot,em:o.em,ts:o.ts})}catch(e){}}
+/*A05-005*/const ecoPrazo=p=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(new Error("demorou")),12000))]);
+async function ecoPut(o){if(ECO.ocup)return false;ECO.ocup=1;try{if(on()){try{await ecoPrazo(db.doc(ecoCol()+"/"+o.id).set(o))}catch(e){toast("Não deu para salvar agora. Confira a internet e tente de novo.");return false}}const i=ECO.itens.findIndex(x=>x.id===o.id);if(i>=0)ECO.itens[i]=o;else ECO.itens.push(o);return true}finally{ECO.ocup=0}}
+async function ecoDel(id){if(on()){try{await ecoPrazo(db.doc(ecoCol()+"/"+id).delete())}catch(e){toast("Não deu para apagar agora. Tente de novo.");return false}}ECO.itens=ECO.itens.filter(x=>x.id!==id);return true}
 const ecoId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ecoMetas=()=>ECO.itens.filter(x=>x.k==="meta").sort((a,b)=>(a.criada||0)-(b.criada||0));
-const ecoInvs=()=>ECO.itens.filter(x=>x.k==="inv").sort((a,b)=>(b.valor||0)-(a.valor||0));
+const ecoInvs=()=>ECO.itens.filter(x=>x.k==="inv").sort((a,b)=>ecoSaldo(b)-ecoSaldo(a));
+/*A05-006*//*A14-05*/const ecoJunta=L=>L.length<=2000?L:[{v:Math.round(L.slice(0,L.length-1999).reduce((s,a)=>s+(+a.v||0),0)*100)/100,em:L[0].em,junto:1},...L.slice(-1999)];
 const ecoGuard=m=>(m.aportes||[]).reduce((s,a)=>s+(+a.v||0),0);
 function ecoMesesAte(ym){if(!ym)return 0;const[y,m]=ym.split("-").map(Number);const h=new Date();return (y-h.getFullYear())*12+(m-(h.getMonth()+1))}
-function renderEco(){if(!ECO_ON)return;ecoTaxas().then(ecoTxRender);ecoTxRender();
-  for(const b of $("#ecoSeg").children)b.setAttribute("aria-pressed",b.dataset.es===ECO.aba);
-  $("#ecoMetas").hidden=ECO.aba!=="metas";$("#ecoInv").hidden=ECO.aba!=="inv";$("#ecoSim").hidden=ECO.aba!=="sim";$("#ecoPrev").hidden=ECO.aba!=="prev";$("#ecoCalc").hidden=ECO.aba!=="calc";if(ECO.aba==="calc")ecoClcRenda();
-  const k=uid+"|"+pid;if(!ECO.carregado||ECO.key!==k){$("#ecoMetaL").innerHTML=$("#ecoInvL").innerHTML='<p class="pmeta">Abrindo…</p>';ecoCarregar().then(()=>{ecoListas()})}else ecoListas()}
-function ecoTxRender(){const t=ECO.tx;$("#ecoTx").innerHTML=`<div class="ecoTxL"><span><b>Selic</b> ${ecoPct(t.selic)} ao ano</span><span><b>CDI</b> ${ecoPct(t.cdi)} ao ano</span><span><b>IPCA</b> ${ecoPct(t.ipca)} (${esc(t.ipcaRot==="12m"?"últimos 12 meses":"estimativa")})</span></div><p class="pmeta" style="margin:6px 0 0">Taxas de referência de ${esc(t.em)}.</p>`}
-function ecoListas(){const ms=ecoMetas(),is=ecoInvs();
-  const gTot=ms.reduce((s,m)=>s+ecoGuard(m),0),iTot=is.reduce((s,x)=>s+(+x.valor||0),0);
-  $("#ecoTot").innerHTML=`<div class="ecoCards"><div class="paper"><span class="l">Guardado</span><b>${brl(gTot)}</b></div><div class="paper"><span class="l">Investido</span><b class="pos">${brl(iTot)}</b></div><div class="paper"><span class="l">Patrimônio</span><b>${brl(gTot+iTot)}</b></div></div>`;
+function renderEco(){if(!ECO_ON)return;ecoTaxas().then(()=>{ecoTxRender();try{sim2Pre()}catch(e){}});ecoTxRender();
+  for(const b of $("#ecoSeg").querySelectorAll("[data-es]"))b.setAttribute("aria-pressed",b.dataset.es===ECO.aba);for(const b of $("#ecoSegM").children)b.setAttribute("aria-pressed",b.dataset.es===ECO.aba);
+  {const mx=ECO.aba==="prev"||ECO.aba==="calc",mb=$("#ecoSegMais");if(mx)$("#ecoSegM").hidden=false;mb.setAttribute("aria-pressed",mx);mb.setAttribute("aria-expanded",!$("#ecoSegM").hidden);mb.textContent=mx?(ECO.aba==="prev"?"Previdência":"Calcular")+" ▾":"Mais ▾"}
+  $("#ecoMetas").hidden=ECO.aba!=="metas";$("#ecoInv").hidden=ECO.aba!=="inv";$("#ecoSim").hidden=ECO.aba!=="sim";$("#ecoPrev").hidden=ECO.aba!=="prev";$("#ecoCalc").hidden=ECO.aba!=="calc";if(ECO.aba==="calc"||ECO.aba==="sim")ecoClcRenda();if(ECO.aba==="calc"||ECO.aba==="sim")try{sim2Pre()}catch(e){}
+  const k=uid+"|"+pid;if(!ECO.carregado||ECO.key!==k){/*A05-019*/$("#ecoTot").innerHTML="";$("#ecoMetaL").innerHTML=$("#ecoInvL").innerHTML='<p class="pmeta">Abrindo…</p>';ecoCarregar().then(()=>{ecoListas()})}else ecoListas()}
+function ecoTxRender(){const f2=v=>(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}),t=ECO.tx,po=(Math.pow(1+poupMesDe(t.selic),12)-1)*100,hm=t.ts?" "+new Date(+t.ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"",c=(n,v,u)=>`<div><span>${n}</span><b>${v}</b><small>${u}</small></div>`;
+  $("#ecoTx").innerHTML=`<div class="ecoMkH"><b><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><rect x="1" y="9" width="3" height="6" rx="1"/><rect x="6.5" y="5" width="3" height="10" rx="1"/><rect x="12" y="1" width="3" height="14" rx="1"/></svg>MERCADO</b><span class="pmeta">Atualizado em ${esc(String(t.em||""))}${esc(hm)}</span></div>${ecoTxVelha()?`<p class="pmeta" role="status" style="margin:4px 0 6px">Taxas de ${esc(t.em)}: podem ter mudado. Confira antes de decidir.</p>`:""}<div class="ecoMkL">${c("SELIC",f2(t.selic),"% a.a.")}${c("CDI",f2(t.cdi),"% a.a.")}${c(t.ipcaRot==="12m"?"IPCA 12M":"IPCA (EST.)",f2(t.ipca),"%")}${c("DÓLAR",f2(t.dolar),"R$")}${c("POUPANÇA",f2(po),"% a.a.")}</div>`}
+function ecoListas(){/*A05-007*/if(ECO.falhou){$("#ecoTot").innerHTML="";$("#ecoMetaL").innerHTML=$("#ecoInvL").innerHTML='<p class="pmeta" role="status">Não consegui abrir as suas economias agora. Nada foi apagado. Confira a internet.</p><button type="button" class="btn sm" data-ecodenovo>Tentar de novo</button>';return}ecoMesInv();const ms=ecoMetas(),is=ecoInvs();
+  const gTot=ms.reduce((s,m)=>s+ecoGuard(m),0),iTot=is.reduce((s,x)=>s+ecoSaldo(x),0);
+  function ecoRs(v){const t=brl(v).slice(3),n=t.length,z=n<=8?1:n<=10?.9:n<=12?.78:.66;return `<small class="ecoRs">R$</small> <span class="ecoRv" style="font-size:${z}em">${t}</span>`}
+  $("#ecoTot").innerHTML=`<div class="ecoCards"><div class="paper"><span class="l">Guardado</span><b>${ecoRs(gTot)}</b></div><div class="paper"><span class="l">Investido</span><b class="pos">${ecoRs(iTot)}</b></div><div class="paper"><span class="l">Patrimônio</span><b>${ecoRs(gTot+iTot)}</b></div></div>`;
   $("#ecoMetaL").innerHTML=ms.length?ms.map(m=>{const g=ecoGuard(m),a=+m.alvo||0,p=a>0?Math.min(100,Math.round(g/a*100)):0,falta=Math.max(0,a-g),mm=ecoMesesAte(m.prazo);
     const sug=falta<=0?"Meta alcançada! 🎉":m.prazo?(mm>0?`Guarde ${brl(falta/mm)} por mês para chegar em ${mlabYM(m.prazo)}.`:`O prazo (${mlabYM(m.prazo)}) já chegou. Faltam ${brl(falta)}.`):`Faltam ${brl(falta)}.`;
-    return `<div class="ecoMeta" data-id="${esc(m.id)}"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(m.nome)}</b><span class="pmeta">${p}%</span></div><div class="pmeta">${brl(g)} de ${brl(a)}${m.prazo?" · até "+mlabYM(m.prazo):""}</div><div class="ecoBar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de ${esc(m.nome)}"><i style="width:${p}%"></i></div><p class="pmeta" style="margin:6px 0 0">${sug}</p><form class="ecoApF row" novalidate style="gap:6px;margin-top:8px"><label class="ecoSr" for="ap_${esc(m.id)}">Valor do aporte</label><input id="ap_${esc(m.id)}" inputmode="decimal" placeholder="Valor (R$)" style="flex:1;min-width:0"><button class="btn sm">+ Aporte</button><button class="btn sm ghost" type="button" data-ret>Retirar</button></form><div class="row" style="gap:12px;margin-top:6px"><button class="lnk" type="button" data-hist>Ver aportes (${(m.aportes||[]).length})</button><button class="lnk" type="button" data-del>${ECO.apagar===m.id?"Tocar de novo para excluir":"Excluir meta"}</button></div><div class="ecoHist" hidden>${(m.aportes||[]).slice().reverse().map(x=>`<div class="pmeta">${new Date(x.em||0).toLocaleDateString("pt-BR")} · ${(+x.v<0?"retirada ":"")+brl(Math.abs(+x.v||0))}</div>`).join("")||'<p class="pmeta">Nenhum aporte ainda.</p>'}</div></div>`}).join(""):'<p class="pmeta">Nenhuma meta ainda. Toque em "+ Nova meta" e diga quanto quer juntar, por exemplo para a reserva de emergência.</p>';
-  $("#ecoInvL").innerHTML=is.length?is.map(x=>`<div class="ecoInvI" data-id="${esc(x.id)}"><div class="row" style="justify-content:space-between;gap:8px"><div><b>${esc(ecoNome(x.tipo))}</b><div class="pmeta">${[x.onde,x.rende].filter(Boolean).map(esc).join(" · ")||"&nbsp;"}</div></div><b>${brl(x.valor)}</b></div><form class="ecoUpF row" novalidate style="gap:6px;margin-top:6px"><label class="ecoSr" for="up_${esc(x.id)}">Novo valor</label><input id="up_${esc(x.id)}" inputmode="decimal" placeholder="Valor de hoje (R$)" style="flex:1;min-width:0"><button class="btn sm ghost">Atualizar valor</button></form><button class="lnk" type="button" data-del style="margin-top:4px">${ECO.apagar===x.id?"Tocar de novo para excluir":"Excluir"}</button></div>`).join(""):'<p class="pmeta">Anote aqui onde você tem dinheiro guardado (CDB, poupança, previdência…) para ver o seu patrimônio somado.</p>'}
+    return `<div class="ecoMeta" data-id="${esc(m.id)}"><div class="ecoMtH"><span class="ecoMtI" aria-hidden="true">${ecoMtIc(m.nome)}</span><div><b>${esc(m.nome)}</b><div class="pmeta">${brl(g)} de ${brl(a)}${m.prazo?" · até "+mlabYM(m.prazo):""}</div></div><button class="ecoMtEd" type="button" data-ed aria-label="Editar ${esc(m.nome)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg></button></div><div class="ecoBar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de ${esc(m.nome)}"><i style="width:${p}%"></i></div><div class="ecoMtP"><span>${p}% alcançado</span>${falta>0&&m.prazo&&mm>0?`<span>Sugestão: <b>${brl(falta/mm)}/mês</b></span>`:""}</div><p class="pmeta" style="margin:6px 0 0">${sug}</p><form class="ecoApF" novalidate style="margin-top:8px"><div class="row" style="gap:6px"><label class="ecoSr" for="ap_${esc(m.id)}">Valor do aporte</label><input id="ap_${esc(m.id)}" inputmode="decimal" placeholder="Valor (R$)" style="flex:1;min-width:0"><button class="btn sm ghost" type="button" data-ret>Retirar</button></div><button class="btn ecoApGo">+ Aporte</button></form><div class="row" style="gap:12px;margin-top:6px"><button class="lnk" type="button" data-hist>Ver aportes (${(m.aportes||[]).length})</button><button class="lnk" type="button" data-del>${ECO.apagar===m.id?"Tocar de novo para excluir":"Excluir meta"}</button></div><div class="ecoHist" hidden>${(m.aportes||[]).slice().reverse().map(x=>`<div class="pmeta">${new Date(x.em||0).toLocaleDateString("pt-BR")} · ${(x.junto?"soma dos mais antigos ":+x.v<0?"retirada ":"")+brl(Math.abs(+x.v||0))}</div>`).join("")||'<p class="pmeta">Nenhum aporte ainda.</p>'}</div></div>`}).join(""):'<p class="pmeta">Nenhuma meta ainda. Toque em "+ Nova meta" e diga quanto quer juntar, por exemplo para a reserva de emergência.</p>';
+  $("#ecoInvL").innerHTML=is.length?is.map(ecoInvCard).join(""):'<p class="pmeta">Anote aqui onde você tem dinheiro guardado (CDB, poupança, previdência…) para ver o seu patrimônio somado.</p>'}
+const ecoMtIc=n=>{const t=String(n||"").toLowerCase();return /casa|apart|im[oó]vel|reforma/.test(t)?"🏠":/viag|f[eé]rias|passeio/.test(t)?"✈️":/carro|moto|ve[ií]culo/.test(t)?"🚗":/casament|noiv|alian/.test(t)?"💍":/reserva|emerg/.test(t)?"🛟":/estud|facul|curso|escola/.test(t)?"🎓":/beb[eê]|filh/.test(t)?"🍼":/celular|notebook|computador|tv/.test(t)?"📱":/aposent/.test(t)?"🌴":"🎯"};
 const mlabYM=ym=>{const[y,m]=String(ym).split("-");return (MES[(+m||1)-1]||"")+"/"+String(y).slice(2)};
 // ---------- contas do simulador ----------
 const ecnMes=a=>Math.pow(1+a/100,1/12)-1;
 const irRF=d=>d<=180?.225:d<=360?.2:d<=720?.175:.15;
 const irPrevReg=d=>{const a=d/365;return a<=2?.35:a<=4?.3:a<=6?.25:a<=8?.2:a<=10?.15:.1};
-function ecoSimular(ini,mes,N,taxaMes,irFn){const lotes=[];if(ini>0)lotes.push({v:ini,p:ini,t:0});for(let t=1;t<=N;t++){for(const l of lotes)l.v*=1+taxaMes;if(mes>0)lotes.push({v:mes,p:mes,t})}
-  let bruto=0,inv=0,ir=0;for(const l of lotes){bruto+=l.v;inv+=l.p;const g=Math.max(0,l.v-l.p);ir+=irFn?g*irFn((N-l.t)*30):0}return{inv,bruto,ir,liq:bruto-ir}}
-function ecoSimTodos(o){const t=ECO.tx,N=o.N;
-  const poupMes=t.selic>8.5?.005:ecnMes(t.selic*.7);
-  const admM=ecnMes(o.adm)||0,prevMes=(1+ecnMes(t.cdi))/(1+admM)-1;
-  return[
-    {k:"cdb",n:`CDB ou RDC (${String(o.cdb).replace(".",",")}% do CDI)`,...ecoSimular(o.ini,o.mes,N,ecnMes(t.cdi*o.cdb/100),irRF),nota:"Com Imposto de Renda pela tabela regressiva."},
-    {k:"lci",n:`LCI ou LCA (${String(o.lci).replace(".",",")}% do CDI)`,...ecoSimular(o.ini,o.mes,N,ecnMes(t.cdi*o.lci/100),null),nota:"Sem Imposto de Renda. Costuma ter prazo mínimo para resgatar."},
-    {k:"tesouro",n:"Tesouro Selic",...ecoSimular(o.ini,o.mes,N,ecnMes(t.selic),irRF),nota:"Com Imposto de Renda. Não conta a taxa de custódia da B3."},
-    {k:"poup",n:"Poupança",...ecoSimular(o.ini,o.mes,N,poupMes,null),nota:"Sem Imposto de Renda. Rende 0,5% ao mês (mais a TR) enquanto a Selic está acima de 8,5%."},
-    {k:"prev",n:`Previdência VGBL (100% do CDI, taxa de ${String(o.adm).replace(".",",")}% ao ano)`,...ecoSimular(o.ini,o.mes,N,prevMes,irPrevReg),nota:"Tabela regressiva: o imposto cai de 35% até 10% depois de 10 anos. No VGBL, o imposto é só sobre o rendimento."}]}
-function ecoSimRender(){const o={ini:num($("#ecoSI").value),mes:num($("#ecoSM").value),N:+$("#ecoSP").value||12,cdb:num($("#ecoSC").value)||100,lci:num($("#ecoSL").value)||90,adm:num($("#ecoSA").value)};
-  const box=$("#ecoSRes");if(o.ini<=0&&o.mes<=0){box.hidden=false;box.innerHTML='<p class="err">Digite um valor inicial ou quanto vai guardar por mês.</p>';return}
-  if(o.cdb>200||o.lci>200||o.adm>10){box.hidden=false;box.innerHTML='<p class="err">Confira as taxas: o % do CDI costuma ficar entre 80% e 130%, e a taxa de administração abaixo de 3% ao ano.</p>';return}
-  const R=ecoSimTodos(o).sort((a,b)=>b.liq-a.liq),best=R[0],poup=R.find(r=>r.k==="poup"),inv=R[0].inv;
-  const anos=o.N>=12?(o.N/12).toLocaleString("pt-BR")+(o.N===12?" ano":" anos"):o.N+" meses";
-  box.hidden=false;box.innerHTML=`<h2>Em ${anos}, você investe ${brl(inv)}</h2><p class="hint">Valor que você teria no final, já sem o Imposto de Renda:</p>`+R.map((r,i)=>`<div class="ecoSimL${i===0?" top":""}"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(r.n)}</b><b>${brl(r.liq)}</b></div><div class="pmeta">Rendeu ${brl(r.liq-r.inv)}${r.ir>0?" · imposto "+brl(r.ir):""}</div><div class="pmeta">${esc(r.nota)}</div></div>`).join("")+(poup&&best.k!=="poup"?`<p class="ecoDest">${esc(best.n.split(" (")[0])} rende ${brl(best.liq-poup.liq)} a mais que a poupança nesse período.</p>`:"")+`<p class="pmeta" style="margin-top:8px">Simulação, não é recomendação de investimento. As taxas mudam com o tempo e o resultado real pode ser diferente. Valores com garantia do FGC: CDB, RDC, LCI, LCA e poupança, até o limite do fundo.</p>`}
+// ---------- Investidos: saldo que se atualiza todo mês ----------
+// "valor" e "em" são o que a pessoa digitou e nunca são mexidos. A estimativa fica à parte, em "auto".
+const ECO_IDX=[["pos","% do CDI"],["pre","Taxa fixa por ano"],["ipca","IPCA + taxa"],["selic","Selic (Tesouro Selic)"],["poup","Poupança"],["nao","Varia ou não sei"]];
+// como rende: o que foi escolhido no cadastro ou, nos antigos, o texto livre quando não deixa dúvida
+function ecoComo(x){if(x.idx)return{idx:x.idx,tx:+x.tx||0};if(x.tipo==="poup")return{idx:"poup",tx:0};const s=String(x.rende||"").toLowerCase().replace(/\s+/g," ").trim(),n=v=>parseFloat(v.replace(",","."));let m;
+  if(m=/^(\d{2,3}(?:[.,]\d+)?) ?% ?(?:do|de|da)? ?(?:cdi|di)$/.exec(s))return{idx:"pos",tx:n(m[1])};if(m=/^ipca ?\+ ?(\d{1,2}(?:[.,]\d+)?) ?%?(?: ?(?:a\.? ?a\.?|ao ano))?$/.exec(s))return{idx:"ipca",tx:n(m[1])};
+  if(m=/^(\d{1,2}(?:[.,]\d+)?) ?% ?(?:a\.? ?a\.?|ao ano)$/.exec(s))return{idx:"pre",tx:n(m[1])};if(s==="selic"||s==="100% da selic")return{idx:"selic",tx:0};return null}
+const ecoComoTx=(idx,tx)=>{const t=sim2F(tx,tx%1?2:0);return idx==="pos"?t+"% do CDI":idx==="pre"?t+"% ao ano":idx==="ipca"?"IPCA + "+t+"%":idx==="selic"?"Selic":idx==="poup"?"Poupança":""};
+const ecoDt=ms=>{const d=new Date(+ms||0);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12)};
+// quanto rende um mês; ym = mês em que o período começou (usa o IPCA de verdade quando já saiu)
+function ecoTaxaMes(c,ym){const t=ECO.tx,ip=IPCA[ym]!=null?IPCA[ym]/100:ecnMes(+t.ipca||0);return c.idx==="pos"?Math.pow(1+sim2AnoPos(+t.cdi||0,c.tx),1/12)-1:c.idx==="pre"?ecnMes(c.tx):c.idx==="ipca"?(1+ip)*(1+ecnMes(c.tx))-1:c.idx==="selic"?ecnMes(+t.selic||0):c.idx==="poup"?poupMesDe(+t.selic||0):0}
+// soma os meses completos que faltam; devolve null quando não há nada novo
+function ecoRender1(x,agora){const c=ecoComo(x);if(!c||c.idx==="nao"||!(x.valor>0)||!(x.em>0))return null;const ini=ecoDt(x.em),hj=agora||new Date(),sig=c.idx+"|"+c.tx+"|"+x.em+"|"+x.valor,a=x.auto&&x.auto.sig===sig?x.auto:{sig,n:0,v:x.valor,h:[]};
+  let n=a.n,v=a.v;const h=a.h.slice();while(n<600&&trMeses(ini,n+1)<=hj){const p=trMeses(ini,n),r=ecoTaxaMes(c,p.getFullYear()+"-"+String(p.getMonth()+1).padStart(2,"0"));if(!isFinite(r)||r<=-1||r>.2)break;v=Math.round(v*(1+r)*100)/100;n++;h.push({d:trS(trMeses(ini,n)),v})}
+  return n>a.n?{sig,n,v,h:h.slice(-60)}:null}
+const ecoAutoOk=x=>{const c=ecoComo(x);return!!(x.auto&&c&&x.auto.n>0&&x.auto.sig===c.idx+"|"+c.tx+"|"+x.em+"|"+x.valor)};
+const ecoSaldo=x=>ecoAutoOk(x)?+x.auto.v:+x.valor||0;
+function ecoMesInv(){const k=ECO.key;for(const x of ecoInvs()){const a=ecoRender1(x);if(!a)continue;x.auto=a;if(on()&&k===uid+"|"+pid&&!demo)try{db.doc(ecoCol()+"/"+x.id).set({...x}).catch(()=>{})}catch(e){}}}
+function ecoInvUI(){const i=$("#ecoIX").value,semTx=i==="selic"||i==="poup"||i==="nao";$("#ecoITxBox").hidden=semTx;$("#ecoITxL").innerHTML=(i==="pos"?"Quanto do CDI (%)":i==="ipca"?"IPCA + quanto (% ao ano)":"Taxa (% ao ano)")+'<span class="obr" aria-hidden="true">*</span>';$("#ecoITx").placeholder=i==="pos"?"100":i==="ipca"?"6,50":"13,50"}
+const ECO_IDX0={cdb:"pos",lci:"pos",poup:"poup",tesouro:"selic",prev:"nao",acoes:"nao",outro:"nao"};
+function ecoInvForm(x){const f=$("#ecoInvF");ECO.edInv=x?x.id:null;ECO.idI="";f.reset();$("#ecoIErr").textContent="";$("#ecoIT").value=x?x.tipo:"cdb";const c=x?ecoComo(x):null;$("#ecoIX").value=c?c.idx:x?"nao":"pos";$("#ecoITx").value=c&&c.tx?String(c.tx).replace(".",","):"";$("#ecoIO").value=x?x.onde||"":"";$("#ecoIV").value=x?brl(ecoSaldo(x)).slice(3):"";$("#ecoISalvar").textContent=x?"Salvar alterações":"Salvar";f.dataset.mexeu="";ecoInvUI();f.hidden=false;f.scrollIntoView({block:"center"});$(x?"#ecoIX":"#ecoIV").focus()}
+function ecoInvFecha(){$("#ecoInvF").hidden=true;$("#ecoInvF").reset();ECO.edInv=null;ECO.idI="";$("#ecoIErr").textContent="";$("#ecoISalvar").textContent="Salvar"}
+function ecoInvCard(x){const c=ecoComo(x),s=ecoSaldo(x),au=ecoAutoOk(x),g=au?s-x.valor:0,dv=ecoDt(x.em);let nx="";if(c&&c.idx!=="nao"){const n=au?x.auto.n:0;nx=dbr(trS(trMeses(dv,n+1)))}
+  return `<div class="ecoInvI" data-id="${esc(x.id)}"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><b>${esc(ecoNome(x.tipo))}</b><div class="pmeta">${[x.onde,c&&c.idx!=="nao"?ecoComoTx(c.idx,c.tx):x.rende].filter(Boolean).map(esc).join(" · ")||"&nbsp;"}</div></div><div style="text-align:right;white-space:nowrap"><b>${brl(s)}</b>${au?`<div class="pmeta ${g>=0?"down":"up"}">${g>=0?"+":"−"} ${brl(Math.abs(g))}</div>`:""}</div></div>
+   <p class="pmeta" style="margin:6px 0 0">${au?`Saldo estimado. Você informou ${brl(x.valor)} em ${dbr(trS(dv))}. Próxima atualização: ${nx}.`:c&&c.idx!=="nao"?`Valor de ${dbr(trS(dv))}. O saldo se atualiza sozinho todo mês; a primeira vez é em ${nx}.`:"Este não se atualiza sozinho. Se ele tem uma taxa, toque em Editar e diga como rende."}</p>
+   <form class="ecoUpF row" novalidate style="gap:6px;margin-top:6px"><label class="ecoSr" for="up_${esc(x.id)}">Novo valor</label><input id="up_${esc(x.id)}" inputmode="decimal" placeholder="Valor de hoje" style="flex:1;min-width:0"><button class="btn sm ghost">Corrigir valor</button></form>
+   <div class="row" style="gap:16px;margin-top:4px"><button class="lnk" type="button" data-edinv>Editar</button>${au?'<button class="lnk" type="button" data-hinv>Ver mês a mês</button>':""}<button class="lnk" type="button" data-del>${ECO.apagar===x.id?"Tocar de novo para excluir":"Excluir"}</button></div>${au?`<div class="ecoHinv" hidden>${x.auto.h.slice(-24).reverse().map(m=>`<div class="ln"><span>${dbr(m.d)}</span><b class="m">${brl(m.v)}</b></div>`).join("")}</div>`:""}</div>`}
 // ---------- eventos ----------
 if(ECO_ON){
-  $("#ecoSeg").addEventListener("click",e=>{const b=e.target.closest("[data-es]");if(!b)return;ECO.aba=b.dataset.es;ECO.apagar=null;renderEco()});
-  $("#ecoMetaNova").addEventListener("click",()=>{const f=$("#ecoMetaF");f.hidden=!f.hidden;$("#ecoMErr").textContent="";if(!f.hidden)$("#ecoMN").focus()});
-  $("#ecoMCanc").addEventListener("click",()=>{$("#ecoMetaF").hidden=true});
+  $("#ecoSeg").addEventListener("click",e=>{if(e.target.closest("#ecoSegMais")){const m=$("#ecoSegM");m.hidden=!m.hidden;e.target.closest("#ecoSegMais").setAttribute("aria-expanded",!m.hidden);return}const b=e.target.closest("[data-es]");if(!b)return;ECO.aba=b.dataset.es;ECO.apagar=null;if(b.dataset.es!=="prev"&&b.dataset.es!=="calc")$("#ecoSegM").hidden=true;renderEco()});
+  $("#ecoSegM").addEventListener("click",e=>{const b=e.target.closest("[data-es]");if(!b)return;ECO.aba=b.dataset.es;ECO.apagar=null;renderEco()});
+  $("#ecoMetaNova").addEventListener("click",()=>{const f=$("#ecoMetaF");ECO.edMeta=null;$("#ecoMJBox").hidden=false;$("#ecoMSalvar").textContent="Salvar meta";if(!f.hidden)f.reset();f.hidden=!f.hidden;$("#ecoMErr").textContent="";if(!f.hidden)$("#ecoMN").focus()});
+  $("#ecoMCanc").addEventListener("click",()=>{$("#ecoMetaF").hidden=true;ECO.edMeta=null;$("#ecoMetaF").reset();$("#ecoMJBox").hidden=false;$("#ecoMSalvar").textContent="Salvar meta"});
   $("#ecoMetaF").addEventListener("submit",async e=>{e.preventDefault();const nome=$("#ecoMN").value.trim(),alvo=num($("#ecoMV").value),ja=num($("#ecoMJ").value),prazo=$("#ecoMP").value;const er=m=>$("#ecoMErr").textContent=m;
     if(!nome){er("Dê um nome para a meta.");$("#ecoMN").focus();return}if(!(alvo>0)){er("Digite quanto você quer juntar.");$("#ecoMV").focus();return}if(prazo&&ecoMesesAte(prazo)<1){er("Escolha um prazo a partir do mês que vem.");$("#ecoMP").focus();return}
-    const m={id:ecoId("m"),k:"meta",nome:nome.slice(0,40),alvo,prazo:prazo||"",aportes:ja>0?[{v:ja,em:Date.now()}]:[],criada:Date.now()};
-    if(await ecoPut(m)){$("#ecoMetaF").reset();$("#ecoMetaF").hidden=true;toast("Meta criada");ecoListas()}});
+    const ed=ECO.edMeta&&ECO.itens.find(x=>x.id===ECO.edMeta);
+    if(ed){const n2={...ed,nome:nome.slice(0,40),alvo,prazo:prazo||""};if(await ecoPut(n2)){ECO.edMeta=null;$("#ecoMetaF").reset();$("#ecoMetaF").hidden=true;$("#ecoMJBox").hidden=false;$("#ecoMSalvar").textContent="Salvar meta";toast("Meta atualizada");ecoListas()}return}
+    const m={id:ECO.idM=ECO.idM||ecoId("m"),k:"meta",nome:nome.slice(0,40),alvo,prazo:prazo||"",aportes:ja>0?[{v:ja,em:Date.now()}]:[],criada:Date.now()};
+    if(await ecoPut(m)){ECO.idM="";$("#ecoMetaF").reset();$("#ecoMetaF").hidden=true;toast("Meta criada");ecoListas()}});
   $("#ecoMetaL").addEventListener("submit",async e=>{const f=e.target.closest(".ecoApF");if(!f)return;e.preventDefault();ecoAporte(f,1)});
   $("#ecoMetaL").addEventListener("click",async e=>{const card=e.target.closest(".ecoMeta");if(!card)return;const m=ECO.itens.find(x=>x.id===card.dataset.id);if(!m)return;
     if(e.target.closest("[data-ret]")){ecoAporte(card.querySelector(".ecoApF"),-1);return}
+    if(e.target.closest("[data-ed]")){ECO.edMeta=m.id;const f=$("#ecoMetaF");f.hidden=false;$("#ecoMN").value=m.nome||"";$("#ecoMV").value=brl(m.alvo).slice(3);$("#ecoMP").value=m.prazo||"";$("#ecoMJBox").hidden=true;$("#ecoMErr").textContent="";$("#ecoMSalvar").textContent="Salvar alterações";f.scrollIntoView({block:"center"});$("#ecoMN").focus();return}
     if(e.target.closest("[data-hist]")){const h=card.querySelector(".ecoHist");h.hidden=!h.hidden;return}
-    if(e.target.closest("[data-del]")){if(ECO.apagar!==m.id){ECO.apagar=m.id;ecoListas();return}ECO.apagar=null;await ecoDel(m.id);toast("Meta excluída");ecoListas()}});
+    if(e.target.closest("[data-del]")){if(ECO.apagar!==m.id){ECO.apagar=m.id;ecoListas();return}ECO.apagar=null;if(await ecoDel(m.id))toast("Meta excluída");ecoListas()}});
   async function ecoAporte(f,sinal){const card=f.closest(".ecoMeta"),m=ECO.itens.find(x=>x.id===card.dataset.id),inp=f.querySelector("input"),v=num(inp.value);if(!m)return;
     if(!(v>0)){toast("Digite o valor primeiro");inp.focus();return}if(sinal<0&&v>ecoGuard(m)+.001){toast("Esse valor é maior do que está guardado nesta meta");inp.focus();return}
-    const n={...m,aportes:[...(m.aportes||[]),{v:sinal*v,em:Date.now()}].slice(-300)};if(await ecoPut(n)){toast(sinal>0?"Aporte registrado":"Retirada registrada");ecoListas()}}
+    const n={...m,aportes:ecoJunta([...(m.aportes||[]),{v:sinal*v,em:Date.now()}])};if(await ecoPut(n)){toast(sinal>0?"Aporte registrado":"Retirada registrada");ecoListas()}}
   $("#ecoIT").innerHTML=ECO_TIPOS.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
-  $("#ecoInvNovo").addEventListener("click",()=>{const f=$("#ecoInvF");f.hidden=!f.hidden;$("#ecoIErr").textContent="";if(!f.hidden)$("#ecoIV").focus()});
-  $("#ecoICanc").addEventListener("click",()=>{$("#ecoInvF").hidden=true});
-  $("#ecoInvF").addEventListener("submit",async e=>{e.preventDefault();const v=num($("#ecoIV").value);if(!(v>0)){$("#ecoIErr").textContent="Digite o valor que está lá hoje.";$("#ecoIV").focus();return}
-    const x={id:ecoId("i"),k:"inv",tipo:$("#ecoIT").value,valor:v,onde:$("#ecoIO").value.trim().slice(0,40),rende:$("#ecoIR").value.trim().slice(0,30),em:Date.now()};
-    if(await ecoPut(x)){$("#ecoInvF").reset();$("#ecoInvF").hidden=true;toast("Investimento anotado");ecoListas()}});
-  $("#ecoInvL").addEventListener("submit",async e=>{const f=e.target.closest(".ecoUpF");if(!f)return;e.preventDefault();const card=f.closest(".ecoInvI"),x=ECO.itens.find(y=>y.id===card.dataset.id),v=num(f.querySelector("input").value);if(!x)return;if(!(v>=0)||!f.querySelector("input").value.trim()){toast("Digite o valor de hoje");return}if(await ecoPut({...x,valor:v,em:Date.now()})){toast("Valor atualizado");ecoListas()}});
-  $("#ecoInvL").addEventListener("click",async e=>{if(!e.target.closest("[data-del]"))return;const card=e.target.closest(".ecoInvI"),id=card&&card.dataset.id;if(!id)return;if(ECO.apagar!==id){ECO.apagar=id;ecoListas();return}ECO.apagar=null;await ecoDel(id);toast("Excluído");ecoListas()});
-  $("#ecoSGo").addEventListener("click",ecoSimRender);
+  $("#ecoIX").innerHTML=ECO_IDX.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+  $("#ecoInvNovo").addEventListener("click",()=>{if(!$("#ecoInvF").hidden&&!ECO.edInv){ecoInvFecha();return}ecoInvForm(null)});
+  $("#ecoICanc").addEventListener("click",ecoInvFecha);$("#ecoIX").addEventListener("change",()=>{$("#ecoInvF").dataset.mexeu="1";ecoInvUI()});
+  $("#ecoIT").addEventListener("change",()=>{if($("#ecoInvF").dataset.mexeu!=="1"&&!ECO.edInv){$("#ecoIX").value=ECO_IDX0[$("#ecoIT").value]||"nao";ecoInvUI()}});
+  $("#tab-economias").addEventListener("click",e=>{if(e.target.closest("[data-ecodenovo]"))renderEco()});
+  $("#ecoInvF").addEventListener("submit",async e=>{e.preventDefault();const er=(m,k)=>{$("#ecoIErr").textContent=m;$(k).focus()},v=sim2Num("#ecoIV");if(!(v>0)||v>1e10)return er("Digite o valor que está lá hoje.","#ecoIV");
+    const idx=$("#ecoIX").value,pr=["pos","pre","ipca"].includes(idx),tx=pr?sim2Num("#ecoITx"):0;if(pr&&!(tx>0))return er("Digite quanto rende.","#ecoITx");if(idx==="pos"&&(tx<10||tx>300))return er("O % do CDI costuma ficar entre 80% e 130%. Confira o número.","#ecoITx");if((idx==="pre"||idx==="ipca")&&tx>40)return er("Essa taxa por ano parece alta demais. Confira.","#ecoITx");
+    const ed=ECO.edInv&&ECO.itens.find(y=>y.id===ECO.edInv),dados={tipo:$("#ecoIT").value,onde:$("#ecoIO").value.trim().slice(0,40),idx,tx,rende:idx==="nao"?(ed&&ed.rende&&!ecoComo({rende:ed.rende})?ed.rende:""):ecoComoTx(idx,tx)};
+    if(ed){const igual=Math.abs(v-ecoSaldo(ed))<.005,c=ecoComo(ed),mesma=c&&c.idx===idx&&(+c.tx||0)===(+tx||0),n={...ed,...dados};if(!(igual&&mesma)){n.valor=v;n.em=Date.now();delete n.auto}if(await ecoPut(n)){ecoInvFecha();toast("Investimento atualizado");ecoListas()}return}
+    const x={id:ECO.idI=ECO.idI||ecoId("i"),k:"inv",...dados,valor:v,em:Date.now()};if(await ecoPut(x)){ecoInvFecha();toast("Investimento anotado");ecoListas()}});
+  $("#ecoInvL").addEventListener("submit",async e=>{const f=e.target.closest(".ecoUpF");if(!f)return;e.preventDefault();const card=f.closest(".ecoInvI"),x=ECO.itens.find(y=>y.id===card.dataset.id),v=num(f.querySelector("input").value);if(!x)return;if(!(v>=0)||!f.querySelector("input").value.trim()){toast("Digite o valor de hoje");return}const nx={...x,valor:v,em:Date.now()};delete nx.auto;if(await ecoPut(nx)){toast("Valor atualizado");ecoListas()}});
+  $("#ecoInvL").addEventListener("click",async e=>{const ci=e.target.closest(".ecoInvI");if(ci&&e.target.closest("[data-edinv]")){const x=ECO.itens.find(y=>y.id===ci.dataset.id);if(x)ecoInvForm(x);return}if(ci&&e.target.closest("[data-hinv]")){const h=ci.querySelector(".ecoHinv"),b=e.target.closest("[data-hinv]");h.hidden=!h.hidden;b.textContent=h.hidden?"Ver mês a mês":"Fechar mês a mês";return}if(!e.target.closest("[data-del]"))return;const card=e.target.closest(".ecoInvI"),id=card&&card.dataset.id;if(!id)return;if(ECO.apagar!==id){ECO.apagar=id;ecoListas();return}ECO.apagar=null;if(await ecoDel(id))toast("Excluído");ecoListas()});
 }else{const b=document.querySelector('nav [data-t="economias"]');if(b)b.remove();const s=$("#tab-economias");if(s)s.remove()}
 
 // ---------- simulador de previdência ----------
@@ -3103,8 +3280,10 @@ function ecoPrevSimular(o){const N=Math.round((o.apos-o.idade)*12),am=(1+o.rent/
   const lotes=[];if(o.ini>0)lotes.push({v:o.ini,p:o.ini,t:0});for(let t=1;t<=N;t++){for(const l of lotes)l.v*=1+m;if(o.mes>0)lotes.push({v:o.mes,p:o.mes,t})}
   let bruto=0,inv=0,ir=0;for(const l of lotes){bruto+=l.v;inv+=l.p;const base=o.tipo==="pgbl"?l.v:Math.max(0,l.v-l.p),al=o.tab==="prog"?.15:irPrevReg((N-l.t)*30.4);ir+=base*al}
   const liq=bruto-ir,n=o.anos*12,renda=m>0?liq*m/(1-Math.pow(1+m,-n)):liq/n,inf=Math.pow(1+(ECO.tx.ipca||0)/100,N/12);
-  const deducAno=o.tipo==="pgbl"&&o.renda>0?Math.min(o.mes*12,o.renda*.12)*.275:0;
+  const deducAno=o.tipo==="pgbl"&&o.renda>0?ecoPgblDed(o.renda,Math.min(o.mes*12,o.renda*.12)):0;
   return{N,inv,bruto,ir,liq,renda,rendaHoje:renda/inf,liqHoje:liq/inf,deducAno,am}}
+/*A05-018*/ // quanto o PGBL abate: o imposto do ano com e sem ele, pela tabela mensal do app (Lei 15.270 inclusa)
+function ecoPgblDed(renda,v){try{const t=tabDoAno(new Date().getFullYear()).t,m=renda/12,i=inssCalc(m,t);return Math.max(0,Math.round((irrfCalc(m,i,t)-irrfCalc(m,i+v/12,t))*12*100)/100)}catch(e){return 0}}
 function ecoPrevRender(){const g=id=>num($(id).value),o={idade:Math.round(g("#pvIdade")),apos:Math.round(g("#pvApos")),ini:g("#pvIni"),mes:g("#pvMes"),rent:g("#pvRent"),adm:g("#pvAdm"),tipo:$("#pvTipo").value,tab:$("#pvTab").value,anos:+$("#pvAnos").value||20,renda:g("#pvRenda")};
   const box=$("#pvRes"),erro=m=>{box.hidden=false;box.innerHTML='<p class="err">'+m+'</p>'};
   if(!(o.idade>=14&&o.idade<=90))return erro("Digite a sua idade (entre 14 e 90 anos).");
@@ -3114,14 +3293,14 @@ function ecoPrevRender(){const g=id=>num($(id).value),o={idade:Math.round(g("#pv
   if(o.adm<0||o.adm>5)return erro("A taxa de administração costuma ficar entre 0% e 3% ao ano. Confira o número.");
   const r=ecoPrevSimular(o),anosAc=o.apos-o.idade;
   box.hidden=false;box.innerHTML=`<h2>Aos ${o.apos} anos, você terá cerca de ${brl(r.liq)}</h2><p class="hint">Já sem o Imposto de Renda, depois de ${anosAc} ${anosAc===1?"ano":"anos"} guardando.</p>
-   <div class="ecoSimL top"><div class="row" style="justify-content:space-between;gap:8px"><b>Renda por mês durante ${o.anos} anos</b><b>${brl(r.renda)}</b></div><div class="pmeta">No dinheiro de hoje, isso compra o mesmo que ${brl(r.rendaHoje)} (inflação de ${ecoPct(ECO.tx.ipca)} ao ano).</div></div>
+   <div class="ecoSimL top"><div class="row" style="justify-content:space-between;gap:8px"><b>Renda por mês durante ${o.anos} anos</b><b>${brl(r.renda)}</b></div><div class="pmeta">No 1º mês, isso compra o mesmo que ${brl(r.rendaHoje)} de hoje (inflação de ${ecoPct(ECO.tx.ipca)} ao ano). O valor é fixo: a cada ano, compra um pouco menos.</div></div>
    <div class="ecoSimL"><div class="pmeta">Você guarda no total: <b>${brl(r.inv)}</b></div><div class="pmeta">Com rendimento: <b>${brl(r.bruto)}</b></div><div class="pmeta">Imposto de Renda no resgate: <b>${brl(r.ir)}</b> (${o.tab==="prog"?"15% retido na hora; no ajuste da declaração pode ser de 0% a 27,5%, conforme a sua renda":"tabela regressiva: cai de 35% até 10% para o dinheiro que fica mais de 10 anos"}${o.tipo==="pgbl"?", sobre o valor todo, por ser PGBL":", só sobre o rendimento, por ser VGBL"})</div><div class="pmeta">Saldo final no dinheiro de hoje: <b>${brl(r.liqHoje)}</b></div></div>
-   ${o.tipo==="pgbl"?(r.deducAno>0?`<p class="ecoDest">No PGBL, você pode deixar de pagar até ${brl(r.deducAno)} de Imposto de Renda por ano (se fizer a declaração completa, contribuir para o INSS e estiver na faixa de 27,5%).</p>`:`<p class="pmeta" style="margin-top:8px">Informe a sua renda bruta por ano para ver quanto o PGBL pode abater do Imposto de Renda.</p>`):""}
-   <p class="pmeta" style="margin-top:8px">Simulação, não é recomendação de investimento. Conta feita com ${String(o.rent).replace(".",",")}% ao ano menos ${String(o.adm).replace(".",",")}% de taxa de administração, sem taxa de carregamento. O resultado real depende do plano, do mercado e das regras do imposto na época do resgate.</p>`}
+   ${o.tipo==="pgbl"?(r.deducAno>0?`<p class="ecoDest">No PGBL, você pode pagar cerca de ${brl(r.deducAno)} a menos de Imposto de Renda por ano, se fizer a declaração completa e contribuir para o INSS. Outras deduções mudam esse valor.</p>`:`<p class="pmeta" style="margin-top:8px">${o.renda>0?"Com essa renda, você provavelmente já não paga Imposto de Renda. Nesse caso o PGBL não traz abatimento, e o VGBL costuma ser melhor.":"Informe a sua renda bruta por ano para ver quanto o PGBL pode abater do Imposto de Renda."}</p>`):""}
+   <p class="pmeta" style="margin-top:8px">Simulação, não é recomendação de investimento. Conta feita com ${String(o.rent).replace(".",",")}% ao ano menos ${String(o.adm).replace(".",",")}% de taxa de administração, sem taxa de carregamento. O resultado real depende do plano, do mercado e das regras do imposto na época do resgate.</p>`;try{sim2PrevExtra(box,r)}catch(e){}}
 if(ECO_ON){$("#pvGo").addEventListener("click",ecoPrevRender);$("#pvTipo").addEventListener("change",()=>{$("#pvRendaBox").hidden=$("#pvTipo").value!=="pgbl"})}
 
 // ---------- calculadoras do dia a dia ----------
-function ecoClcRenda(){try{const r=(rendas||[]).filter(x=>+x.liquido>0).sort((a,b)=>String(b.competencia||"").localeCompare(String(a.competencia||"")))[0];if(r){const v=brl(r.liquido).slice(3);if(!$("#clcRenda").value)$("#clcRenda").value=v;if(!$("#clcRen2").value)$("#clcRen2").value=v}}catch(e){}}
+function ecoClcRenda(){try{const r=(rendas||[]).filter(x=>+x.liquido>0).sort((a,b)=>String(b.competencia||"").localeCompare(String(a.competencia||"")))[0];if(r){const v=brl(r.liquido).slice(3);if(!$("#clcRenda").value)$("#clcRenda").value=v;if(+r.bruto>0)for(const e of document.querySelectorAll("[data-trsal]"))if(!e.value)e.value=brl(r.bruto).slice(3);const r2=$("#s2cRenda");if(r2&&!r2.value)r2.value=v}}catch(e){}}
 function ecoClcTaxa(pv,pmt,n,ent){let lo=0,hi=1;const f=i=>{let s=0;for(let k=0;k<n;k++)s+=pmt/Math.pow(1+i,k+ent);return s-pv};if(f(0)<=0)return 0;for(let j=0;j<80;j++){const m=(lo+hi)/2;if(f(m)>0)lo=m;else hi=m}return(lo+hi)/2}
 function ecoClcAv(){const av=num($("#clcAv").value),n=+$("#clcParc").value,vp=num($("#clcVp").value),ent=+$("#clcEnt").value,cdi=num($("#clcCdi").value)||100,box=$("#clcAvRes");box.hidden=false;
   if(!(av>0&&vp>0)){box.innerHTML='<p class="err">Digite o preço à vista e o valor de cada parcela.</p>';return}
@@ -3134,14 +3313,322 @@ function ecoClcTv(){const pr=num($("#clcPreco").value),r=num($("#clcRenda").valu
   const vh=r/(h*52/12),horas=pr/vh,dias=horas/(h/5),pct=pr/r*100;
   const hTxt=horas<1?Math.round(horas*60)+" minutos":horas.toLocaleString("pt-BR",{maximumFractionDigits:1})+" horas";
   box.innerHTML=`<b>Isso custa ${hTxt} do seu trabalho</b><div class="pmeta" style="margin-top:4px">São cerca de <b>${dias.toLocaleString("pt-BR",{maximumFractionDigits:1})} dias</b> de trabalho, ou ${pct.toLocaleString("pt-BR",{maximumFractionDigits:0})}% da sua renda do mês.</div><div class="pmeta">Cada hora do seu trabalho vale cerca de ${brl(vh)}.</div>`}
-function ecoClcFi(){const v=num($("#clcVal").value),i=num($("#clcTx").value)/100,n=Math.round(num($("#clcN").value)),sis=$("#clcSis").value,ren=num($("#clcRen2").value),box=$("#clcFiRes");box.hidden=false;
-  if(!(v>0&&n>0)){box.innerHTML='<p class="err">Digite o valor, os juros e o número de parcelas.</p>';return}
-  if(!(i>=0&&i<.2)){box.innerHTML='<p class="err">Confira os juros: digite a taxa por mês (por exemplo, 1,99).</p>';return}
-  if(n>480){box.innerHTML='<p class="err">O número de parcelas parece alto demais. Confira.</p>';return}
-  let p1,pn,tot;if(sis==="price"){p1=pn=i>0?v*i/(1-Math.pow(1+i,-n)):v/n;tot=p1*n}else{const a=v/n;p1=a+v*i;pn=a+a*i;tot=v+i*a*n*(n+1)/2}
-  const jur=tot-v,peso=ren>0?p1/ren*100:0,anoTx=(Math.pow(1+i,12)-1)*100;
-  box.innerHTML=`<b>${sis==="price"?"Parcela de "+brl(p1):"Primeira parcela de "+brl(p1)+", última de "+brl(pn)}</b><div class="pmeta" style="margin-top:4px">Total pago: <b>${brl(tot)}</b>. Só de juros: <b>${brl(jur)}</b> (${(jur/v*100).toLocaleString("pt-BR",{maximumFractionDigits:0})}% a mais que o valor pego).</div><div class="pmeta">${ecoPct(i*100)} ao mês equivale a ${ecoPct(anoTx)} ao ano.</div>${peso?`<div class="pmeta">${sis==="price"?"A parcela":"A primeira parcela"} pesa <b>${peso.toLocaleString("pt-BR",{maximumFractionDigits:0})}%</b> da sua renda.${peso>30?" Cuidado: acima de 30% da renda costuma apertar o orçamento.":""}</div>`:""}<div class="pmeta">Não inclui seguros, tarifas e IOF, que entram no custo efetivo total (CET). Peça o CET ao banco para comparar.</div>`}
-if(ECO_ON){$("#clcAvGo").addEventListener("click",ecoClcAv);$("#clcTvGo").addEventListener("click",ecoClcTv);$("#clcFiGo").addEventListener("click",ecoClcFi)}
+if(ECO_ON){$("#clcAvGo").addEventListener("click",ecoClcAv);$("#clcTvGo").addEventListener("click",ecoClcTv)}
+// ---------- Simuladores 2 (inspirados no Clube dos Poupadores) ----------
+// sim2-calc-inicio (contas puras, testadas em /home/claude/agentes/casos.py)
+const SIM2_IOF=[96,93,90,86,83,80,76,73,70,66,63,60,56,53,50,46,43,40,36,33,30,26,23,20,16,13,10,6,3];
+const sim2IofPct=d=>d>=1&&d<30?SIM2_IOF[d-1]/100:0;
+const sim2IrPct=d=>d<=180?.225:d<=360?.2:d<=720?.175:.15;
+const sim2PrevPct=d=>{const a=d/365;return a<=2?.35:a<=4?.3:a<=6?.25:a<=8?.2:a<=10?.15:.1};
+/*A05-001*/ // Lei 15.588/2026, arts. 36, 38 e 40: LCI e LCA emitidas a partir de 01/01/2027 pagam 5% de IR; as de até 31/12/2026 seguem isentas. Cada depósito conta pela data dele.
+const LCI_NOVA=new Date(2027,0,1),sim2IrLci=(o,l)=>new Date(Date.now()+(o.dias-l.d)*864e5)>=LCI_NOVA?.05:0;
+const SIM2_PROD={
+  cdb:{n:"CDB",ir:"rf",idx:["pos","pre","ipca"]},
+  rdc:{n:"RDC",ir:"rf",idx:["pos","pre","ipca"]},
+  lci:{n:"LCI",ir:"li",idx:["pos","pre","ipca"],car:6,carI:36},
+  lca:{n:"LCA",ir:"li",idx:["pos","pre","ipca"],car:6,carI:12},
+  tsel:{n:"Tesouro Selic",ir:"rf",idx:["selic"],cust:10000},
+  tpre:{n:"Tesouro Prefixado",ir:"rf",idx:["pre"],cust:0},
+  tipca:{n:"Tesouro IPCA+",ir:"rf",idx:["ipca"],cust:0},
+  poup:{n:"Poupança",ir:0,idx:["poup"]},
+  fdi:{n:"Fundo DI",ir:"rf",idx:["pos"],adm:1,cc:1},
+  prev:{n:"Previdência VGBL",ir:"prev",idx:["pos"],adm:1}};
+/*A05-009*/ // fundo de longo prazo: 15% do rendimento sai no fim de maio e de novembro; no resgate, completa até a alíquota do prazo
+function sim2ComeCotas(p,a,s0,s1){const q=Math.pow(1+a,1/365),H=new Date(),h0=new Date(H.getFullYear(),H.getMonth(),H.getDate()),z=x=>Math.round((x-h0)/864e5);let v=p,base=p,pago=0,tot=0,d=s0;
+  for(let y=H.getFullYear();z(new Date(y,0,1))<s1;y++)for(const m of[5,11]){const u=new Date(y,m,0);while(u.getDay()%6===0)u.setDate(u.getDate()-1);const e=z(u);if(e<=s0||e>=s1)continue;v*=Math.pow(q,e-d);const g=v-base,t=.15*g;v-=t;pago+=t;tot+=g;base=v;d=e}
+  v*=Math.pow(q,s1-d);tot+=v-base;const ir=sim2IrPct(s1-s0)*tot;return{v:v-(ir-pago),ir}}
+const sim2AnoPos=(cdi,pct)=>Math.pow(1+(Math.pow(1+cdi/100,1/252)-1)*pct/100,252)-1;
+const sim2Mes=d=>{let k=0;while(Math.round((k+1)*365/12)<=d)k++;return k};
+function sim2Taxa(o){const P=SIM2_PROD[o.prod]||{};let a;
+  if(o.idx==="poup")return Math.pow(1+poupMesDe(o.selic),12)-1;
+  if(o.idx==="selic")a=o.selic/100;else if(o.idx==="pre")a=o.taxa/100;else if(o.idx==="ipca")a=(1+o.ipca/100)*(1+o.taxa/100)-1;else a=sim2AnoPos(o.cdi,o.taxa);
+  if(P.adm&&o.adm>0)a=(1+a)/(1+o.adm/100)-1;return a}
+function sim2Lotes(ini,mes,dias){const L=[];if(ini>0)L.push({p:ini,d:dias});if(mes>0)for(let k=1;Math.round(k*365/12)<=dias;k++)L.push({p:mes,d:dias-Math.round(k*365/12)});return L}
+function sim2TaxaEq(L,alvo){if(!L.some(l=>l.d>0))return 0;const f=R=>L.reduce((s,l)=>s+l.p*Math.pow(1+R,l.d/365),0)-alvo;let lo=-.99,hi=5;if(f(lo)>0||f(hi)<0)return NaN;for(let j=0;j<120;j++){const m=(lo+hi)/2;if(f(m)>0)hi=m;else lo=m}return(lo+hi)/2}
+function sim2Inv(o){const P=SIM2_PROD[o.prod];if(!P)return null;const a=sim2Taxa(o),L=sim2Lotes(o.ini,o.mes,o.dias),poup=o.idx==="poup",pm=poup?poupMesDe(o.selic):0;
+  let inv=0,bruto=0,iof=0,ir=0,gan=0,invCorr=0;
+  for(const l of L){const f=poup?Math.pow(1+pm,sim2Mes(l.d)):Math.pow(1+a,l.d/365),v=l.p*f,g=v-l.p;inv+=l.p;bruto+=v;gan+=g;invCorr+=l.p*Math.pow(1+(o.ipca||0)/100,l.d/365);
+    if(poup)continue;if(P.cc&&l.d>=30){const t=sim2ComeCotas(l.p,a,o.dias-l.d,o.dias);ir+=t.ir;bruto+=t.v+t.ir-v;gan+=t.v+t.ir-v;continue}if(P.ir==="prev"){ir+=g*sim2PrevPct(l.d);continue}
+    const io=g*sim2IofPct(l.d);iof+=io;if(P.ir==="rf")ir+=(g-io)*sim2IrPct(l.d);if(P.ir==="li")ir+=(g-io)*sim2IrLci(o,l)}
+  let cust=0;if(P.cust!==undefined){const fd=Math.pow(1+a,1/365),dep={};for(const l of L){const s=o.dias-l.d;dep[s]=(dep[s]||0)+l.p}let B=0;
+    for(let t=1;t<=o.dias;t++){B=(B+(dep[t-1]||0))*fd;cust+=Math.max(0,B-P.cust)*.002/365}}
+  const liq=bruto-iof-ir-cust;return{a,L,inv,bruto,gan,iof,ir,cust,liq,rend:liq-inv,rentAA:sim2TaxaEq(L,liq),invCorr,irAl:gan-iof>0?ir/(gan-iof):0}}
+// crédito: o={P (valor que a pessoa recebe), tar, n, i (ao mês, fração), sis:"price"|"sac", iof:bool, seg (R$/mês)}
+function sim2Agenda(F,n,i,sis){const R=[];let s=F;const pmt=sis==="price"?(i>0?F*i/(1-Math.pow(1+i,-n)):F/n):0;
+  for(let k=1;k<=n;k++){const j=s*i,am=sis==="price"?pmt-j:F/n;s-=am;if(k===n||Math.abs(s)<1e-7)s=Math.max(0,k===n?0:s);R.push({k,parc:am+j,j,am,s})}return R}
+function sim2Cred(o){const n=o.n,i=o.i,base=(o.P||0)+(o.tar||0);let c=0;
+  if(o.iof){c=.0038;for(const r of sim2Agenda(1,n,i,o.sis))c+=r.am*Math.min(Math.round(r.k*365/12),365)*.000082}
+  const F=base/(1-c),iofV=F*c,rows=sim2Agenda(F,n,i,o.sis),seg=o.seg||0;
+  let totParc=0,juros=0;for(const r of rows){totParc+=r.parc;juros+=r.j}const tot=totParc+seg*n;
+  const fl=r=>{let v=0;for(const x of rows)v+=(x.parc+seg)/Math.pow(1+r,x.k);return v-o.P};let cetM=0;
+  if(tot>o.P+1e-9&&fl(0)>0){let lo=0,hi=3;for(let j=0;j<120;j++){const m=(lo+hi)/2;if(fl(m)>0)lo=m;else hi=m}cetM=(lo+hi)/2}
+  return{F,iofV,rows,p1:rows[0].parc+seg,pn:rows[rows.length-1].parc+seg,tot,juros,cetM,cetA:Math.pow(1+cetM,12)-1}}
+function sim2Jc(ini,mes,i,n){const S=[];let s=ini,inv=ini;for(let k=1;k<=n;k++){s=s*(1+i)+mes;inv+=mes;S.push({k,s,inv})}return{fim:s,inv,juros:s-inv,S}}
+function sim2MesesMeta(ini,mes,i,meta,lim){let s=ini;if(s>=meta)return 0;for(let k=1;k<=lim;k++){s=s*(1+i)+mes;if(s>=meta-1e-6)return k}return -1}
+function sim2AporteMeta(ini,i,n,meta){const f=Math.pow(1+i,n),falta=meta-ini*f;if(falta<=0)return 0;return i>0?falta*i/(f-1):falta/n}
+function sim2Conv(x,de){const v=x/100;let am,aa,ad;if(de==="am"){am=v;aa=Math.pow(1+v,12)-1}else if(de==="ad"){ad=v;aa=Math.pow(1+v,252)-1;am=Math.pow(1+aa,1/12)-1}else{aa=v;am=Math.pow(1+v,1/12)-1}if(ad===undefined)ad=Math.pow(1+aa,1/252)-1;return{am,aa,ad}}
+// sim2-calc-fim
+const SIM2={prod:"cdb",idx:"pos",txv:{},ct:"veic",mm:"tempo"};
+const SIM2_DESC={cdb:"Emitido por bancos. Tem Imposto de Renda e garantia do FGC até R$ 250 mil.",rdc:"Das cooperativas de crédito, como o Sicredi. Funciona como o CDB: tem Imposto de Renda e garantia do FGCoop até R$ 250 mil.",lci:"Com garantia do FGC. Imposto de Renda: 5% nas emitidas a partir de 01/01/2027; as de antes seguem sem imposto. Costuma exigir pelo menos 6 meses.",lca:"Com garantia do FGC. Imposto de Renda: 5% nas emitidas a partir de 01/01/2027; as de antes seguem sem imposto. Costuma exigir pelo menos 6 meses.",tsel:"Título do governo que acompanha a Selic. Bom para reserva de emergência. Taxa da B3 de 0,20% ao ano só no que passar de R$ 10 mil.",tpre:"Título do governo com taxa fixa. Se vender antes do vencimento, o valor pode ser maior ou menor. Taxa da B3 de 0,20% ao ano.",tipca:"Título do governo que paga a inflação mais uma taxa fixa. Protege da inflação. Taxa da B3 de 0,20% ao ano.",poup:"Sem Imposto de Renda e com garantia do FGC. Rende 0,5% ao mês (mais a TR) com a Selic acima de 8,5%, e só no dia do aniversário.",fdi:"Fundo que aplica em títulos ligados ao CDI. Tem Imposto de Renda e taxa de administração. Não tem garantia do FGC."};
+const SIM2_IDXN={pos:"Pós-fixado",pre:"Prefixado",ipca:"IPCA +"};
+const SIM2_COR={inv:"var(--mut)",ren:"var(--acc)",ir:"var(--up)",tx:"var(--o,#ff8a1f)",inf:"var(--ipca)"};
+const sim2V=id=>{const e=$(id);return e?String(e.value).trim():""};
+const sim2Num=id=>{const s=sim2V(id);if(!s)return NaN;const v=parseFloat(s.replace(/[R$\s%]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."));return isFinite(v)?v:NaN};
+const sim2Opc=id=>sim2V(id)?sim2Num(id):0;
+const sim2F=(v,d=2)=>(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sim2Pc=(v,d=2)=>isFinite(v)?sim2F(v,d)+"%":"—";
+function sim2Err(box,m){box.hidden=false;box.innerHTML='<p class="err" role="alert">'+esc(m)+'</p>';return false}
+function sim2Prazo(vid,uid){const n=sim2Num(vid),u=sim2V(uid)||"m";if(!(n>0))return null;const dias=u==="d"?Math.round(n):u==="a"?Math.round(n*365):Math.round(n*365/12);
+  const nt=sim2F(n,Number.isInteger(n)?0:1),txt=u==="d"?nt+(n===1?" dia":" dias"):u==="a"?nt+(n===1?" ano":" anos"):nt+(n===1?" mês":" meses");return{dias,txt,n,u}}
+function sim2Refs(p){const g=(k,lo,hi)=>{const v=sim2V("#s2"+p+k)?sim2Num("#s2"+p+k):ECO.tx[k.toLowerCase()];return v>lo&&v<hi?v:NaN};return{cdi:g("Cdi",0,60),selic:g("Selic",0,60),ipca:g("Ipca",-10,60)}}
+function sim2Barras(L){const mx=Math.max(1e-9,...L.map(x=>Math.abs(x.v)));return '<div class="s2Bars">'+L.map(x=>`<div class="s2Row"><div class="s2Rl"><span>${esc(x.n)}</span><b>${brl(x.v)}</b></div><div class="s2Trk"><i style="width:${Math.max(1,Math.min(100,Math.abs(x.v)/mx*100)).toFixed(1)}%;background:${x.c||SIM2_COR.ren}"></i></div></div>`).join("")+'</div>'}
+function sim2Pilha(L){L=L.filter(x=>x.v>0.005);const t=L.reduce((s,x)=>s+x.v,0)||1;return `<div class="s2Stack" role="img" aria-label="${esc(L.map(x=>x.n+" "+brl(x.v)).join(", "))}">`+L.map(x=>`<i style="width:${(x.v/t*100).toFixed(2)}%;background:${x.c}"></i>`).join("")+`</div><div class="s2Leg">`+L.map(x=>`<span style="--c:${x.c}">${esc(x.n)} ${Math.round(x.v/t*100)}%</span>`).join("")+`</div>`}
+const sim2Card=(t,v,cls)=>`<div${cls?` class="${cls}"`:""}><span>${t}</span><b>${v}</b></div>`;
+const sim2Exp=L=>`<div class="s2Exp"><b>O que isso quer dizer</b>${L.filter(Boolean).map(x=>`<p>${x}</p>`).join("")}</div>`;
+const sim2Aviso=()=>`<p class="pmeta" style="margin-top:10px">Simulação, não é recomendação de investimento. Taxas de referência de ${esc(ECO.tx.em||"hoje")}; o resultado real pode ser diferente.</p>`;
+// preenche as taxas de hoje nos campos que a pessoa ainda não mexeu
+function sim2Pre(){const t=ECO.tx;for(const e of document.querySelectorAll("#tab-economias [data-tx]")){const k=e.dataset.tx,v=k==="cdi85"?Math.round(t.cdi*.85*10)/10:t[k];if(!isFinite(+v))continue;if(e.dataset.ed!=="1")e.value=sim2F(v);const h=e.parentNode.querySelector(".s2Hj");if(h)h.textContent=" ("+(ecoTxVelha()?"em "+String(t.em||"").slice(0,5):"hoje")+" "+sim2F(v)+"%)"}}
+function sim2Abrir(g,k){const M=g==="S"?{inv:"#s2pInv",todos:"#s2pTodos",cred:"#s2pCred"}:{jc:"#s2pJc",mil:"#s2pMil",ipca:"#s2pIpc",res:"#s2pRes",tx:"#s2pTx",av:"#s2pAv",tv:"#s2pTv",t13:"#s2pT13",tfe:"#s2pTfe",tre:"#s2pTre",tdi:"#s2pTdi"};if(!M[k])return;
+  for(const x in M){const e=$(M[x]);if(e)e.hidden=x!==k}for(const b of $(g==="S"?"#s2PickS":"#s2PickC").querySelectorAll("[data-s2]"))b.setAttribute("aria-pressed",b.dataset.s2===k);sim2Pre()}
+// ---- investimento ----
+function sim2ProdUI(){const P=SIM2_PROD[SIM2.prod];for(const b of $("#s2Prod").querySelectorAll("[data-s2prod]"))b.setAttribute("aria-pressed",b.dataset.s2prod===SIM2.prod);
+  if(!P.idx.includes(SIM2.idx)||SIM2.txProd!==SIM2.prod)sim2IdxSet(P.idx.includes(SIM2.idx)?SIM2.idx:P.idx[0],true);SIM2.txProd=SIM2.prod;
+  {const td=SIM2.prod==="tsel"||sim2TdP(SIM2.prod);$("#s2TdBox").hidden=!td;$("#s2TdT").textContent=SIM2.prod==="tsel"?"O Tesouro Selic rende a Selic de hoje, mais ou menos um pouquinho que muda todo dia. Para ver a taxa exata, toque no link.":"As taxas do Tesouro mudam todo dia. Toque no link, veja a taxa do título e digite aqui."}
+  $("#s2ProdD").textContent=SIM2_DESC[SIM2.prod]||"";
+  const vis=P.idx.length>1;$("#s2IdxBox").hidden=!vis;$("#s2Idx").innerHTML=vis?P.idx.map(k=>`<button class="chip" type="button" data-s2idx="${k}" aria-pressed="${k===SIM2.idx}">${SIM2_IDXN[k]}</button>`).join(""):"";
+  const semTx=SIM2.idx==="selic"||SIM2.idx==="poup";$("#s2TxBox").hidden=semTx;$("#s2AdmBox").hidden=!P.adm;$("#s2TxRow").hidden=semTx&&!P.adm;
+  $("#s2TxL").textContent=(SIM2.idx==="pre"?"Taxa (% ao ano)":SIM2.idx==="ipca"?"IPCA + quanto (% ao ano)":"Quanto do CDI (%)")+(sim2TdP(SIM2.prod)?" *":"");
+  $("#s2IdxD").textContent=SIM2.idx==="pos"?"Rende uma parte do CDI, que acompanha a Selic. Ex.: 100% do CDI.":SIM2.idx==="pre"?"Você já sabe a taxa no dia em que investe. Ex.: 14% ao ano.":SIM2.idx==="ipca"?"Rende a inflação (IPCA) mais uma taxa fixa. Ex.: IPCA + 6%.":SIM2.idx==="selic"?"Rende a taxa Selic.":"Rende pela regra da poupança."}
+const sim2TdP=p=>p==="tpre"||p==="tipca";
+function sim2TxGuarda(){const e=$("#s2Tx");if(e&&SIM2.idx&&!["selic","poup"].includes(SIM2.idx))SIM2.txv[(sim2TdP(SIM2.prod)?SIM2.prod:"")+"|"+SIM2.idx]=e.value}
+function sim2IdxSet(k,semGuardar){const e=$("#s2Tx");if(!semGuardar)sim2TxGuarda();SIM2.idx=k;
+  if(e&&!["selic","poup"].includes(k)){const td=sim2TdP(SIM2.prod),key=(td?SIM2.prod:"")+"|"+k,d={pos:"100",pre:sim2F(Math.round((ECO.tx.cdi||13)*2)/2),ipca:"6,50"};e.value=SIM2.txv[key]!=null?SIM2.txv[key]:td?"":d[k];e.placeholder=td?(k==="pre"?"Ex.: 13,50":"Ex.: 7,20"):""}}
+function sim2InvRender(){const box=$("#s2InvRes"),P=SIM2_PROD[SIM2.prod],er=m=>sim2Err(box,m);
+  const ini=sim2Opc("#s2Ini"),mes=sim2Opc("#s2Mes"),pz=sim2Prazo("#s2Pz","#s2PzU"),R=sim2Refs("i");
+  if(!isFinite(ini)||!isFinite(mes))return er("Confira os valores: use só números, por exemplo 10.000,00.");
+  if(ini<0||mes<0)return er("Os valores não podem ser negativos.");
+  if(ini<=0&&mes<=0)return er("Digite um valor inicial ou quanto vai guardar por mês.");
+  if(ini>1e10||mes>1e9)return er("O valor está alto demais. Confira.");
+  if(!pz)return er("Digite por quanto tempo vai deixar o dinheiro (por exemplo, 12 meses).");
+  if(pz.dias>365*50)return er("Use um prazo de até 50 anos.");
+  if(ini<=0&&pz.dias<30)return er("Com menos de 1 mês não dá para guardar por mês. Coloque um valor inicial ou aumente o prazo.");
+  if(!isFinite(R.cdi)||!isFinite(R.selic)||!isFinite(R.ipca))return er("Confira as taxas de referência (CDI, Selic e IPCA) em \"Taxas usadas na conta\".");
+  const semTx=SIM2.idx==="selic"||SIM2.idx==="poup",tx=semTx?0:sim2Num("#s2Tx"),adm=P.adm?sim2Opc("#s2Adm"):0;
+  if(!semTx){if(!isFinite(tx))return er(sim2TdP(SIM2.prod)?"Digite a taxa do título. Veja a taxa de hoje no link do Tesouro Direto.":"Digite a taxa do investimento.");
+    if(SIM2.idx==="pos"&&!(tx>0&&tx<=300))return er("O % do CDI costuma ficar entre 80% e 130%. Confira o número.");
+    if(SIM2.idx==="pre"&&!(tx>0&&tx<=60))return er("A taxa prefixada costuma ficar entre 8% e 18% ao ano. Confira o número.");
+    if(SIM2.idx==="ipca"&&!(tx>-5&&tx<=30))return er("A taxa acima do IPCA costuma ficar entre 4% e 9% ao ano. Confira o número.")}
+  if(!isFinite(adm)||adm<0||adm>5)return er("A taxa de administração costuma ficar entre 0% e 2% ao ano. Confira o número.");
+  const o={prod:SIM2.prod,idx:SIM2.idx,ini,mes,dias:pz.dias,taxa:tx,adm,...R},r=sim2Inv(o),rp=sim2Inv({...o,prod:"poup",idx:"poup"});
+  if(!r||!isFinite(r.liq))return er("Não deu para calcular com esses números. Confira e tente de novo.");
+  const li=P.ir==="li",isento=!P.ir||(li&&!(r.ir>0)),al=sim2IrPct(pz.dias),idxTxt=SIM2.idx==="pos"?sim2F(tx,tx%1?2:0)+"% do CDI":SIM2.idx==="pre"?sim2Pc(tx)+" ao ano":SIM2.idx==="ipca"?"IPCA + "+sim2Pc(tx):SIM2.idx==="selic"?"Selic "+sim2Pc(R.selic):"regra da poupança";
+  let eq="";if((isento||li)&&SIM2.prod!=="poup"){const k=(1-r.irAl)/(1-al);eq=SIM2.idx==="pos"?sim2F(tx*k,1)+"% do CDI":SIM2.idx==="pre"?sim2Pc(tx*k)+" ao ano":sim2Pc(r.a*k*100)+" ao ano"}
+  if(SIM2.prod==="poup")eq=sim2F(r.a/(1-al)/sim2AnoPos(R.cdi,100)*100,0)+"% do CDI";
+  const real=(1+r.rentAA)/(1+R.ipca/100)-1,ganhoReal=r.liq-r.invCorr,dif=r.liq-rp.liq,tax=r.iof+r.cust;
+  const meses=pz.dias*12/365;
+  box.hidden=false;box.innerHTML=`<h2>Em ${esc(pz.txt)}, você terá ${brl(r.liq)}</h2><p class="hint">${esc(P.n)} · ${esc(idxTxt)}${P.adm&&adm>0?" · taxa de "+sim2Pc(adm)+" ao ano":""}. Já sem imposto e taxas.</p>
+   <div class="s2Big">${sim2Card("Valor líquido (o que você resgata)",brl(r.liq),"top")}${sim2Card("Você investiu",brl(r.inv))}${sim2Card("Rendimento líquido",`<span class="pos">${brl(r.rend)}</span>`)}${sim2Card("Valor bruto",brl(r.bruto))}${sim2Card("Imposto de Renda",isento?"Isento":brl(r.ir)+` <small>(${sim2Pc(r.irAl*100,1)})</small>`)}${r.iof>0.005?sim2Card("IOF (menos de 30 dias)",brl(r.iof)):""}${r.cust>0.005?sim2Card("Taxa da B3 (custódia)",brl(r.cust)):""}${sim2Card("Rende por ano (líquido)",sim2Pc(r.rentAA*100))}${eq?sim2Card("Igual a um CDB de",esc(eq)):sim2Card("Rende por ano (bruto)",sim2Pc(r.a*100))}${sim2Card("Acima da inflação (por ano)",sim2Pc(real*100))}</div>
+   ${sim2Pilha([{n:"Investido",v:r.inv,c:SIM2_COR.inv},{n:"Rendimento",v:r.rend,c:SIM2_COR.ren},{n:"Imposto",v:r.ir,c:SIM2_COR.ir},{n:"IOF e taxas",v:tax,c:SIM2_COR.tx}])}
+   <p class="ecoDest">Comparando no mesmo prazo</p>${sim2Barras([{n:P.n,v:r.liq},...(SIM2.prod!=="poup"?[{n:"Poupança",v:rp.liq,c:SIM2_COR.inv}]:[]),{n:"Só repor a inflação",v:r.invCorr,c:SIM2_COR.inf}])}
+   ${sim2Exp([`Você coloca ${brl(r.inv)} e, depois de ${esc(pz.txt)}, pode resgatar <b>${brl(r.liq)}</b>. O dinheiro rendeu ${brl(r.rend)} já sem ${isento?"descontos":"o imposto"}.`,
+     li&&!isento?`${esc(P.n)} emitida a partir de 01/01/2027 paga 5% de Imposto de Renda sobre o que rende (aqui, ${brl(r.ir)}). Para render o mesmo, um CDB precisaria pagar cerca de <b>${esc(eq)}</b>.`:isento?`${esc(P.n)} não paga Imposto de Renda${li?" quando é emitida até 31/12/2026. As novas, de 2027 em diante, pagam 5%":""}.${eq?` Para render o mesmo, um CDB precisaria pagar cerca de <b>${esc(eq)}</b>.`:""}`:`O Imposto de Renda levou ${brl(r.ir)}. Quanto mais tempo o dinheiro fica, menor o imposto: começa em 22,5% e cai até 15% depois de 2 anos.`,
+     r.iof>0.005?`Como o resgate é antes de 30 dias, entra o IOF (${brl(r.iof)}). A partir do 30º dia ele some.`:"",
+     r.cust>0.005?`A B3 cobra 0,20% ao ano para guardar o título (${brl(r.cust)} no período)${SIM2.prod==="tsel"?", só sobre o que passar de R$ 10 mil":""}.`:"",
+     SIM2.prod!=="poup"?`Isso é ${brl(Math.abs(dif))} ${dif>=0?"a mais":"a menos"} que a poupança no mesmo prazo.`:"",
+     ganhoReal>0?`Descontada a inflação estimada (${sim2Pc(R.ipca)} ao ano), o seu ganho de verdade é de cerca de ${brl(ganhoReal)}.`:`Cuidado: com a inflação estimada de ${sim2Pc(R.ipca)} ao ano, esse dinheiro perde poder de compra.`,
+     P.car&&meses<(SIM2.idx==="ipca"?P.carI:P.car)-0.01?`Atenção: a ${esc(P.n)}${SIM2.idx==="ipca"?" ligada ao IPCA":""} costuma exigir pelo menos ${SIM2.idx==="ipca"?P.carI:P.car} meses. Com prazo menor, talvez não dê para resgatar.`:"",
+     SIM2.prod==="tpre"||SIM2.prod==="tipca"||((SIM2.idx==="pre"||SIM2.idx==="ipca")&&!["tsel","poup"].includes(SIM2.prod))?"A conta vale para quem fica até o fim. Se precisar resgatar antes, o valor pode ser diferente.":"",
+     SIM2.prod==="fdi"?"No fundo, 15% do rendimento sai em maio e novembro (come-cotas). A conta já considera isso.":""])}
+   ${sim2Aviso()}`;box.scrollIntoView({block:"nearest"})}
+// ---- comparar todos ----
+function sim2TodosRender(){const box=$("#s2TodosRes"),er=m=>sim2Err(box,m),ini=sim2Opc("#s2tIni"),mes=sim2Opc("#s2tMes"),pz=sim2Prazo("#s2tPz","#s2tPzU"),R=sim2Refs("t");
+  const cdb=sim2Num("#s2tCdb"),lci=sim2Num("#s2tLci"),pre=sim2Opc("#s2tPre"),ipc=sim2Opc("#s2tIpc"),adm=sim2Opc("#s2tAdm");
+  if(!isFinite(ini)||!isFinite(mes)||ini<0||mes<0)return er("Confira os valores: use só números, por exemplo 1.000,00.");
+  if(ini<=0&&mes<=0)return er("Digite um valor inicial ou quanto vai guardar por mês.");
+  if(!pz)return er("Digite por quanto tempo vai deixar o dinheiro.");if(pz.dias>365*50)return er("Use um prazo de até 50 anos.");
+  if(ini<=0&&pz.dias<30)return er("Com menos de 1 mês, coloque um valor inicial.");
+  if(!isFinite(R.cdi)||!isFinite(R.selic)||!isFinite(R.ipca))return er("Confira as taxas de referência (CDI, Selic e IPCA).");
+  if(!(cdb>0&&cdb<=300&&lci>0&&lci<=300))return er("O % do CDI costuma ficar entre 80% e 130%. Confira os números.");
+  if(!isFinite(pre)||pre<0||pre>60)return er("Confira a taxa do Tesouro Prefixado (% ao ano) ou deixe em branco.");if(!isFinite(ipc)||ipc<-5||ipc>30)return er("Confira a taxa do Tesouro IPCA+ (% ao ano) ou deixe em branco.");
+  if(!isFinite(adm)||adm<0||adm>5)return er("Confira a taxa da previdência (entre 0% e 3% ao ano).");
+  const b={ini,mes,dias:pz.dias,...R},L=[
+    {k:"cdb",n:`CDB ou RDC (${sim2F(cdb,cdb%1?2:0)}% do CDI)`,o:{prod:"cdb",idx:"pos",taxa:cdb},nota:"Com Imposto de Renda. Garantia do FGC (no RDC, do FGCoop)."},
+    {k:"lci",n:`LCI ou LCA (${sim2F(lci,lci%1?2:0)}% do CDI)`,o:{prod:"lci",idx:"pos",taxa:lci},nota:"Imposto de Renda de 5% no que for emitido a partir de 2027. Costuma exigir pelo menos 6 meses."},
+    {k:"tsel",n:"Tesouro Selic",o:{prod:"tsel",idx:"selic"},nota:"Com Imposto de Renda e taxa da B3 acima de R$ 10 mil."},
+    ...(pre>0?[{k:"tpre",n:`Tesouro Prefixado (${sim2Pc(pre)})`,o:{prod:"tpre",idx:"pre",taxa:pre},nota:"Taxa fixa até o vencimento. Taxa da B3 de 0,20% ao ano."}]:[]),
+    ...(sim2V("#s2tIpc")?[{k:"tipca",n:`Tesouro IPCA+ (${sim2Pc(ipc)})`,o:{prod:"tipca",idx:"ipca",taxa:ipc},nota:`Inflação de ${sim2Pc(R.ipca)} mais a taxa. Taxa da B3 de 0,20% ao ano.`}]:[]),
+    {k:"fdi",n:"Fundo DI (100% do CDI, taxa 0,5%)",o:{prod:"fdi",idx:"pos",taxa:100,adm:.5},nota:"Com come-cotas (imposto em maio e novembro) e taxa de administração."},
+    {k:"prev",n:`Previdência VGBL (taxa ${sim2Pc(adm,1)})`,o:{prod:"prev",idx:"pos",taxa:100,adm},nota:"Sem come-cotas. Pela tabela regressiva, o imposto cai de 35% até 10% no dinheiro que fica mais de 10 anos."},
+    {k:"poup",n:"Poupança",o:{prod:"poup",idx:"poup"},nota:"Sem Imposto de Renda. Rende no aniversário."}].map(x=>({...x,r:sim2Inv({...b,adm:0,...x.o})})).sort((a,c)=>c.r.liq-a.r.liq);
+  if(L.some(x=>!isFinite(x.r.liq)))return er("Não deu para calcular com esses números. Confira e tente de novo.");
+  const best=L[0],poup=L.find(x=>x.k==="poup"),inv=best.r.inv;
+  box.hidden=false;box.innerHTML=`<h2>Em ${esc(pz.txt)}, você investe ${brl(inv)}</h2><p class="hint">Quanto você teria no final, já sem imposto e taxas, do maior para o menor:</p>
+   ${sim2Barras(L.map((x,i)=>({n:x.n,v:x.r.liq,c:i===0?SIM2_COR.ren:x.k==="poup"?SIM2_COR.inv:"color-mix(in srgb,var(--acc) 45%,var(--line))"})))}
+   ${L.map((x,i)=>`<div class="ecoSimL${i===0?" top":""}"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(x.n)}</b><b>${brl(x.r.liq)}</b></div><div class="pmeta">Rendeu ${brl(x.r.rend)}${x.r.ir>0.005?" · imposto "+brl(x.r.ir):" · sem imposto"}${x.r.iof+x.r.cust>0.005?" · IOF e taxas "+brl(x.r.iof+x.r.cust):""} · ${sim2Pc(x.r.rentAA*100)} ao ano</div><div class="pmeta">${esc(x.nota)}</div></div>`).join("")}
+   ${sim2Exp([`O que mais rende nesse prazo é <b>${esc(best.n)}</b>: ${brl(best.r.liq)} no final.`,best.k!=="poup"?`Isso é ${brl(best.r.liq-poup.r.liq)} a mais que a poupança.`:"",`O prazo muda tudo: o Imposto de Renda cai com o tempo (22,5% até 6 meses, 15% depois de 2 anos), e a previdência pode chegar a 10% depois de 10 anos.`,pz.dias>3650?`Neste prazo, a previdência paga em média ${sim2Pc((L.find(x=>x.k==="prev").r.irAl||0)*100,1)} de imposto sobre o que rendeu, contra ${sim2Pc((L.find(x=>x.k==="cdb").r.irAl||0)*100,1)} no CDB, e não tem o come-cotas dos fundos.`:pz.dias<=1460?"Em prazo curto a previdência perde: o imposto dela começa em 35%. A vantagem aparece no longo prazo.":"",`Para a reserva de emergência, prefira o que você consegue resgatar no mesmo dia, como Tesouro Selic ou CDB de liquidez diária.`])}
+   ${sim2Aviso()}`;box.scrollIntoView({block:"nearest"})}
+// ---- crédito e financiamento ----
+const SIM2_CT={veic:{n:"Financiamento de veículo",bem:"Valor do veículo (R$)",tx:"1,99",u:"am",nn:"48",sis:"price",iof:"1",vb:"60.000,00",ve:"15.000,00"},
+  imov:{n:"Financiamento imobiliário",bem:"Valor do imóvel (R$)",tx:"11,00",u:"aa",nn:"360",sis:"sac",iof:"0",vb:"300.000,00",ve:"60.000,00"},
+  pess:{n:"Empréstimo pessoal",bem:"Valor que você precisa (R$)",tx:"5,00",u:"am",nn:"24",sis:"price",iof:"1",vb:"10.000,00"},
+  cons:{n:"Consignado",bem:"Valor que você precisa (R$)",tx:"1,80",u:"am",nn:"84",sis:"price",iof:"1",vb:"10.000,00"}};
+function sim2CredTipo(k){const c=SIM2_CT[k];if(!c)return;SIM2.ct=k;for(const b of $("#s2CT").querySelectorAll("[data-s2ct]"))b.setAttribute("aria-pressed",b.dataset.s2ct===k);
+  $("#s2cBemL").textContent=c.bem;const ent=!!c.ve;$("#s2cEntBox").hidden=!ent;
+  const bem=$("#s2cBem");if(bem.dataset.ed!=="1")bem.value=c.vb;const e=$("#s2cEnt");if(ent&&e.dataset.ed!=="1")e.value=c.ve;
+  $("#s2cTx").value=c.tx;$("#s2cTxU").value=c.u;$("#s2cN").value=c.nn;$("#s2cSis").value=c.sis;$("#s2cIof").value=c.iof;$("#s2CredRes").hidden=true}
+function sim2Tab(rows,seg){const tr=r=>`<tr><td>${r.k}</td><td>${sim2F(r.parc+seg)}</td><td>${sim2F(r.j)}</td><td>${sim2F(r.am)}</td><td>${sim2F(r.s)}</td></tr>`,th='<thead><tr><th>Mês</th><th>Parcela</th><th>Juros</th><th>Amortiza</th><th>Saldo</th></tr></thead>';
+  if(rows.length<=13)return `<table class="s2Tbl">${th}<tbody>${rows.map(tr).join("")}</tbody></table>`;
+  return `<table class="s2Tbl">${th}<tbody>${rows.slice(0,12).map(tr).join("")}<tr><td colspan="5" style="text-align:center">…</td></tr>${tr(rows[rows.length-1])}</tbody></table><details><summary>Ver a tabela completa (${rows.length} parcelas)</summary><table class="s2Tbl">${th}<tbody>${rows.map(tr).join("")}</tbody></table></details>`}
+function sim2CredRender(){const box=$("#s2CredRes"),er=m=>sim2Err(box,m),c=SIM2_CT[SIM2.ct],bem=sim2Num("#s2cBem"),ent=c.ve?sim2Opc("#s2cEnt"):0,n=sim2Num("#s2cN"),t=sim2Num("#s2cTx"),u=sim2V("#s2cTxU"),sis=sim2V("#s2cSis")||"price",iof=sim2V("#s2cIof")==="1",tar=sim2Opc("#s2cTar"),seg=sim2Opc("#s2cSeg"),ren=sim2Opc("#s2cRenda");
+  if(!(bem>0))return er(c.ve?"Digite o valor do bem.":"Digite o valor que você precisa.");if(bem>1e9)return er("O valor está alto demais. Confira.");
+  if(!isFinite(ent)||ent<0)return er("Confira o valor da entrada.");if(ent>=bem)return er("A entrada precisa ser menor que o valor do bem.");
+  if(!(n>=1&&n<=420&&Number.isInteger(n)))return er("Digite o número de parcelas (de 1 a 420).");
+  if(!isFinite(t)||t<0)return er("Digite a taxa de juros (por exemplo, 1,99).");
+  const i=u==="aa"?Math.pow(1+t/100,1/12)-1:t/100;if(i>.2)return er(u==="aa"?"Essa taxa ao ano parece alta demais. Confira.":"Essa taxa parece alta demais. Confira se é ao mês ou ao ano.");
+  if(!isFinite(tar)||tar<0||!isFinite(seg)||seg<0)return er("Confira as tarifas e os seguros (podem ficar em branco).");if(!isFinite(ren)||ren<0)return er("Confira a sua renda (pode ficar em branco).");
+  const P=bem-ent,base={P,tar,n,i,iof,seg},r=sim2Cred({...base,sis}),pr=sim2Cred({...base,sis:"price"}),sc=sim2Cred({...base,sis:"sac"});
+  if(!isFinite(r.tot)||!isFinite(r.cetM))return er("Não deu para calcular com esses números. Confira e tente de novo.");
+  const aa=(Math.pow(1+i,12)-1)*100,am=i*100,peso=ren>0?r.p1/ren*100:0,a=SIM2.ct,cmp=x=>`<div${x===r||(x===pr?sis==="price":sis==="sac")?' class="on"':""}><b>${x===pr?"Price (parcelas iguais)":"SAC (parcelas caem)"}</b><span class="pmeta">1ª parcela</span>${brl(x.p1)}<span class="pmeta">Última</span>${brl(x.pn)}<span class="pmeta">Total pago</span>${brl(x.tot)}<span class="pmeta">Só de juros</span>${brl(x.juros)}</div>`;
+  box.hidden=false;box.innerHTML=`<h2>${sis==="price"?"Parcela de "+brl(r.p1):"Parcelas de "+brl(r.p1)+" até "+brl(r.pn)}</h2><p class="hint">${esc(c.n)} · ${n} parcelas · ${sis==="price"?"Price":"SAC"} · ${sim2Pc(am)} ao mês (${sim2Pc(aa)} ao ano)</p>
+   <div class="s2Big">${sim2Card("Total que você vai pagar",brl(r.tot),"top")}${sim2Card("1ª parcela",brl(r.p1))}${sim2Card("Última parcela",brl(r.pn))}${sim2Card("Só de juros",brl(r.juros))}${sim2Card("IOF",iof?brl(r.iofV):"Isento")}${tar>0?sim2Card("Tarifas adicionais",brl(tar)):""}${sim2Card("Valor financiado",brl(r.F))}${sim2Card("Custo efetivo (CET)",sim2Pc(r.cetM*100)+" <small>ao mês</small>")}${sim2Card("CET ao ano",sim2Pc(r.cetA*100))}${ent>0?sim2Card("Entrada",brl(ent)):sim2Card("Você recebe",brl(P))}</div>
+   ${sim2Pilha([{n:"Valor "+(c.ve?"financiado do bem":"recebido"),v:P,c:SIM2_COR.inv},{n:"Juros",v:r.juros,c:SIM2_COR.ir},{n:"IOF, tarifas e seguros",v:r.iofV+tar+seg*n,c:SIM2_COR.tx}])}
+   <p class="ecoDest">Price x SAC</p><div class="s2Cmp">${cmp(pr)}${cmp(sc)}</div>
+   ${sim2Exp([`Você ${c.ve?"financia":"pega"} ${brl(P)} e devolve <b>${brl(r.tot)}</b> em ${n} meses: ${brl(r.tot-P)} a mais (${sim2F((r.tot-P)/P*100,0)}% do valor).`,
+     `O CET de ${sim2Pc(r.cetM*100)} ao mês (${sim2Pc(r.cetA*100)} ao ano) junta juros, IOF, tarifas e seguros. É o número certo para comparar bancos.`,
+     sc.juros<pr.juros-0.01?`No SAC você paga ${brl(pr.juros-sc.juros)} a menos de juros no total, mas a primeira parcela é ${brl(sc.p1-pr.p1)} mais alta.`:"",
+     iof?"O IOF de crédito para pessoa física é 0,38% mais 0,0082% por dia (até 1 ano) e já entra no valor financiado.":a==="imov"?"Financiamento de imóvel residencial não paga IOF. Não inclui a TR, que pode corrigir o saldo.":"",
+     peso>0?`${sis==="price"?"A parcela":"A primeira parcela"} pesa <b>${sim2F(peso,0)}%</b> da sua renda.${peso>30?" Acima de 30% costuma apertar o orçamento, e os bancos podem recusar.":""}`:"",
+     a==="imov"&&ent<bem*.2?"Os bancos costumam pedir pelo menos 20% de entrada no imóvel.":"",
+     "Pagar parcelas antes da hora tira os juros delas: é direito seu pedir o desconto."])}
+   <p class="ecoDest">Como fica cada parcela (R$)</p>${sim2Tab(r.rows,seg)}${seg>0?'<p class="pmeta">A parcela da tabela já inclui o seguro do mês.</p>':""}
+   <p class="pmeta" style="margin-top:10px">Simulação, não é proposta de crédito. Cada banco tem as suas taxas, tarifas e seguros. Peça sempre o CET antes de assinar.</p>`;box.scrollIntoView({block:"nearest"})}
+// ---- calculadoras ----
+function sim2JcRender(){const box=$("#s2jRes"),er=m=>sim2Err(box,m),ini=sim2Opc("#s2jIni"),mes=sim2Opc("#s2jMes"),t=sim2Num("#s2jTx"),pz=sim2Prazo("#s2jPz","#s2jPzU");
+  if(!isFinite(ini)||!isFinite(mes)||ini<0||mes<0)return er("Confira os valores: use só números.");if(ini<=0&&mes<=0)return er("Digite um valor inicial ou quanto vai guardar por mês.");
+  if(!isFinite(t)||t<0||t>(sim2V("#s2jTxU")==="aa"?200:20))return er("Confira a taxa de juros.");if(!pz)return er("Digite por quanto tempo.");
+  const n=pz.u==="a"?Math.round(pz.n*12):Math.round(pz.n);if(n<1||n>1200)return er("Use um prazo de 1 mês até 100 anos.");
+  const i=sim2V("#s2jTxU")==="aa"?Math.pow(1+t/100,1/12)-1:t/100,r=sim2Jc(ini,mes,i,n);if(!isFinite(r.fim))return er("Não deu para calcular com esses números.");
+  const anos=Math.ceil(n/12),passo=Math.max(1,Math.ceil(anos/8)),pts=[];for(let y=passo;y<anos;y+=passo)pts.push(r.S[y*12-1]);pts.push(r.S[n-1]);
+  box.hidden=false;box.innerHTML=`<h2>Você terá ${brl(r.fim)}</h2><div class="s2Big">${sim2Card("Valor final",brl(r.fim),"top")}${sim2Card("Você guardou",brl(r.inv))}${sim2Card("Juros ganhos",`<span class="pos">${brl(r.juros)}</span>`)}</div>
+   ${sim2Pilha([{n:"Guardado",v:r.inv,c:SIM2_COR.inv},{n:"Juros",v:r.juros,c:SIM2_COR.ren}])}<p class="ecoDest">Como cresce</p>${sim2Barras(pts.map(p=>({n:p.k%12===0?(p.k/12)+(p.k===12?" ano":" anos"):p.k+" meses",v:p.s})))}
+   ${sim2Exp([`Juros compostos são "juros sobre juros": o que rende passa a render também.`,`${sim2Pc(i*100)} ao mês é o mesmo que ${sim2Pc((Math.pow(1+i,12)-1)*100)} ao ano.`,`Os juros são ${sim2F(r.inv>0?r.juros/r.inv*100:0,0)}% do que você guardou. Quanto mais tempo, mais os juros pesam.`,"Conta sem Imposto de Renda e sem inflação."])}`}
+function sim2MilRender(){const box=$("#s2mRes"),er=m=>sim2Err(box,m),meta=sim2Num("#s2mMeta"),ini=sim2Opc("#s2mIni"),t=sim2Num("#s2mTx"),real=$("#s2mReal").checked,ip=+ECO.tx.ipca||0;
+  if(!(meta>0)||meta>1e11)return er("Digite a meta (por exemplo, 1.000.000,00).");if(!isFinite(ini)||ini<0)return er("Confira o valor que você já tem.");
+  if(!isFinite(t)||t<0||t>50)return er("Confira o rendimento por ano (costuma ficar entre 6% e 14%).");
+  const aa=real?(1+t/100)/(1+ip/100)-1:t/100,i=Math.pow(1+aa,1/12)-1,nota=real?`Conta com ${sim2Pc(t)} ao ano menos a inflação de ${sim2Pc(ip)}: a meta fica no valor do dinheiro de hoje.`:"Conta sem descontar a inflação: daqui a muitos anos, a meta vai comprar menos do que hoje.";
+  if(SIM2.mm==="tempo"){const mes=sim2Opc("#s2mMes");if(!isFinite(mes)||mes<0)return er("Confira quanto vai guardar por mês.");if(ini<=0&&mes<=0)return er("Digite quanto já tem ou quanto vai guardar por mês.");
+    const k=sim2MesesMeta(ini,mes,i,meta,1200);if(k<0)return er("Com esses valores, não chega lá em 100 anos. Tente guardar mais por mês.");
+    const k2=mes>0?sim2MesesMeta(ini,mes*1.2,i,meta,1200):-1,a=Math.floor(k/12),m=k%12,txt=k===0?"Você já chegou lá!":`${a?a+(a===1?" ano":" anos"):""}${a&&m?" e ":""}${m?m+(m===1?" mês":" meses"):""}`,guard=ini+mes*k;
+    box.hidden=false;box.innerHTML=`<h2>${k===0?txt:"Você chega lá em "+txt}</h2><div class="s2Big">${sim2Card("Tempo até a meta",txt,"top")}${sim2Card("Você vai guardar",brl(guard))}${sim2Card("Os juros fazem",`<span class="pos">${brl(Math.max(0,meta-guard))}</span>`)}</div>${k>0?sim2Pilha([{n:"Guardado",v:Math.min(guard,meta),c:SIM2_COR.inv},{n:"Juros",v:Math.max(0,meta-guard),c:SIM2_COR.ren}]):""}
+     ${sim2Exp([k2>=0&&k2<k?`Guardando 20% a mais (${brl(mes*1.2)} por mês), você chega ${k-k2} ${k-k2===1?"mês":"meses"} antes.`:"",nota,"Use o rendimento já sem imposto. Exemplo: 100% do CDI hoje rende perto de "+sim2Pc((ECO.tx.cdi||0)*.85,1)+" ao ano líquido."])}`}
+  else{const anos=sim2Num("#s2mAnos");if(!(anos>0&&anos<=80))return er("Digite em quantos anos quer chegar (de 1 a 80).");const n=Math.round(anos*12),p=sim2AporteMeta(ini,i,n,meta);if(!isFinite(p))return er("Não deu para calcular com esses números.");
+    box.hidden=false;box.innerHTML=`<h2>${p<=0?"Só o que você já tem chega lá":"Guarde "+brl(p)+" por mês"}</h2><div class="s2Big">${sim2Card("Por mês",brl(p),"top")}${sim2Card("Você vai guardar",brl(ini+p*n))}${sim2Card("Os juros fazem",`<span class="pos">${brl(Math.max(0,meta-ini-p*n))}</span>`)}</div>${p>0?sim2Pilha([{n:"Guardado",v:ini+p*n,c:SIM2_COR.inv},{n:"Juros",v:Math.max(0,meta-ini-p*n),c:SIM2_COR.ren}]):""}
+     ${sim2Exp([`Para juntar ${brl(meta)} em ${sim2F(anos,anos%1?1:0)} ${anos===1?"ano":"anos"}, guarde ${brl(Math.max(0,p))} todo mês.`,nota])}`}}
+function sim2IpcRender(){const box=$("#s2iRes"),er=m=>sim2Err(box,m),v=sim2Num("#s2iVal"),ip=sim2Num("#s2iTx"),pz=sim2Prazo("#s2iPz","#s2iPzU"),dir=sim2V("#s2iDir");
+  if(!(v>0)||v>1e11)return er("Digite o valor.");if(!pz)return er("Digite o tempo.");if(pz.dias>365*100)return er("Use até 100 anos.");if(!isFinite(ip)||ip<=-10||ip>100)return er("Confira a inflação por ano.");
+  const f=Math.pow(1+ip/100,pz.dias/365),c=v*f,perda=(1-1/f)*100;box.hidden=false;
+  box.innerHTML=dir==="pas"?`<h2>Hoje isso vale cerca de ${brl(c)}</h2><div class="s2Big">${sim2Card(`${brl(v)} de ${esc(pz.txt)} atrás`,brl(c),"top")}${sim2Card("Correção",sim2Pc((f-1)*100))}${sim2Card("Inflação usada",sim2Pc(ip)+" ao ano")}</div>${sim2Exp([`Para comprar hoje o mesmo que ${brl(v)} compravam há ${esc(pz.txt)}, você precisa de ${brl(c)}.`,"É uma estimativa com a inflação média que você digitou. O IPCA de cada mês muda."])}`
+   :`<h2>Vai custar cerca de ${brl(c)}</h2><div class="s2Big">${sim2Card(`O que custa ${brl(v)} hoje, em ${esc(pz.txt)}`,brl(c),"top")}${sim2Card("Aumento",sim2Pc((f-1)*100))}${sim2Card("Poder de compra perdido",sim2Pc(perda))}</div>${sim2Barras([{n:"Hoje",v:v,c:SIM2_COR.inv},{n:"Daqui a "+pz.txt,v:c,c:SIM2_COR.inf}])}${sim2Exp([`Com inflação de ${sim2Pc(ip)} ao ano, o que custa ${brl(v)} hoje vai custar ${brl(c)} daqui a ${esc(pz.txt)}.`,`Dinheiro parado perde ${sim2Pc(perda,1)} do poder de compra nesse tempo: ${brl(v)} vão comprar o que ${brl(v/f)} compram hoje.`,"Para não perder, o dinheiro precisa render mais que a inflação."])}`}
+function sim2ResRender(){const box=$("#s2rRes"),er=m=>sim2Err(box,m),g=sim2Num("#s2rGasto"),mm=+sim2V("#s2rPerf")||6,tem=sim2Opc("#s2rTem"),mes=sim2Opc("#s2rMes"),pct=sim2Num("#s2rCdi");
+  if(!(g>0)||g>1e8)return er("Digite quanto você gasta por mês com o essencial.");if(!isFinite(tem)||tem<0||!isFinite(mes)||mes<0)return er("Confira os valores.");if(!(pct>0&&pct<=300))return er("Confira o % do CDI.");
+  const meta=g*mm,falta=Math.max(0,meta-tem),i=Math.pow(1+sim2AnoPos(ECO.tx.cdi||0,pct)*(1-.2),1/12)-1,k=falta>0&&mes>0?sim2MesesMeta(tem,mes,i,meta,1200):falta>0?-1:0,p=Math.min(100,tem/meta*100);
+  const tt=k>0?`${Math.floor(k/12)?Math.floor(k/12)+(Math.floor(k/12)===1?" ano":" anos")+(k%12?" e ":""):""}${k%12?k%12+(k%12===1?" mês":" meses"):""}`:"";
+  box.hidden=false;box.innerHTML=`<h2>Sua reserva ideal: ${brl(meta)}</h2><div class="s2Big">${sim2Card(`${mm} meses do seu gasto`,brl(meta),"top")}${sim2Card("Você já tem",brl(tem))}${sim2Card("Falta",brl(falta))}${sim2Card("Tempo para completar",falta<=0?"Completa! 🎉":k>0?tt:"—")}</div><div class="ecoBar" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100" aria-label="Reserva completa"><i style="width:${p.toFixed(1)}%"></i></div><p class="pmeta">${sim2F(p,0)}% da reserva</p>
+   ${sim2Exp([`A reserva de emergência cobre ${mm} meses de gastos essenciais (casa, comida, contas, transporte) se a renda parar.`,falta>0&&mes<=0?"Diga quanto consegue guardar por mês para ver em quanto tempo completa.":"",k>0?`Guardando ${brl(mes)} por mês, rendendo ${sim2F(pct,0)}% do CDI, você completa em ${tt}.`:"","Onde guardar: algo que você resgata no mesmo dia e com baixo risco, como Tesouro Selic, CDB ou RDC de liquidez diária. Evite deixar na conta corrente."])}`}
+function sim2TxRender(){const box=$("#s2xRes"),er=m=>sim2Err(box,m),x=sim2Num("#s2xVal"),de=sim2V("#s2xDe")||"am";if(!isFinite(x)||x<=-100||x>1000)return er("Digite a taxa (por exemplo, 1,5).");
+  const r=sim2Conv(x,de),cdi=+ECO.tx.cdi||0;box.hidden=false;box.innerHTML=`<div class="s2Big">${sim2Card("Ao mês",sim2Pc(r.am*100,4),de==="am"?"":"top")}${sim2Card("Ao ano",sim2Pc(r.aa*100),de==="aa"?"":"top")}${sim2Card("Ao dia útil",sim2Pc(r.ad*100,4))}${cdi>0?sim2Card("Do CDI de hoje",sim2F(r.aa*100/cdi*100,0)+"%"):""}</div>
+   ${sim2Exp([`${sim2Pc(r.am*100)} ao mês é o mesmo que ${sim2Pc(r.aa*100)} ao ano, com juros compostos. Não dá para só multiplicar por 12.`,cdi>0?`Comparando com o CDI de hoje (${sim2Pc(cdi)} ao ano), essa taxa é cerca de ${sim2F(r.aa*100/cdi*100,0)}% do CDI.`:""])}`}
+function sim2PrevExtra(box,r){const h=box.querySelector(".hint");if(!h)return;h.insertAdjacentHTML("afterend",sim2Pilha([{n:"Você guardou",v:r.inv,c:SIM2_COR.inv},{n:"Rendimento",v:Math.max(0,r.liq-r.inv),c:SIM2_COR.ren},{n:"Imposto",v:r.ir,c:SIM2_COR.ir}])+sim2Exp([`De cada ${brl(100)} no final, cerca de ${brl(r.bruto>0?r.inv/r.bruto*100:0)} são o que você guardou e o resto veio do rendimento.`,`A renda por mês considera que o dinheiro continua rendendo enquanto você recebe e acaba no fim do prazo.`]))}
+if(ECO_ON){
+  const go=(b,f)=>$(b).addEventListener("click",f);
+  $("#s2PickS").addEventListener("click",e=>{const b=e.target.closest("[data-s2]");if(b)sim2Abrir("S",b.dataset.s2)});
+  $("#s2PickC").addEventListener("click",e=>{const b=e.target.closest("[data-s2]");if(!b)return;if(b.dataset.s2==="cred"){ECO.aba="sim";renderEco();sim2Abrir("S","cred");const p=$("#s2pCred");if(p)p.scrollIntoView({block:"start"});return}sim2Abrir("C",b.dataset.s2);const pc=[...document.querySelectorAll("#ecoCalc .s2P")].find(x=>!x.hidden);if(pc)pc.scrollIntoView({block:"start",behavior:"smooth"})});
+  $("#s2Prod").addEventListener("click",e=>{const b=e.target.closest("[data-s2prod]");if(!b)return;sim2TxGuarda();SIM2.prod=b.dataset.s2prod;sim2ProdUI();$("#s2InvRes").hidden=true});
+  $("#s2Idx").addEventListener("click",e=>{const b=e.target.closest("[data-s2idx]");if(!b)return;sim2IdxSet(b.dataset.s2idx);sim2ProdUI();$("#s2InvRes").hidden=true});
+  $("#s2CT").addEventListener("click",e=>{const b=e.target.closest("[data-s2ct]");if(b)sim2CredTipo(b.dataset.s2ct)});
+  $("#s2MM").addEventListener("click",e=>{const b=e.target.closest("[data-s2mm]");if(!b)return;SIM2.mm=b.dataset.s2mm;for(const x of $("#s2MM").children)x.setAttribute("aria-pressed",x.dataset.s2mm===SIM2.mm);$("#s2mMesBox").hidden=SIM2.mm!=="tempo";$("#s2mAnosBox").hidden=SIM2.mm==="tempo";$("#s2mRes").hidden=true});
+  go("#s2InvGo",sim2InvRender);go("#s2TodosGo",sim2TodosRender);go("#s2CredGo",sim2CredRender);go("#s2jGo",sim2JcRender);go("#s2mGo",sim2MilRender);go("#s2iGo",sim2IpcRender);go("#s2rGo",sim2ResRender);go("#s2xGo",sim2TxRender);
+  $("#tab-economias").addEventListener("input",e=>{const t=e.target;if(t&&t.id&&t.id.startsWith("s2"))t.dataset.ed="1"});
+  $("#tab-economias").addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target.matches||!e.target.matches(".s2P input"))return;const b=e.target.closest(".s2P").querySelector(".s2Go");if(b){e.preventDefault();b.click()}});
+  try{sim2ProdUI();sim2CredTipo("veic");sim2Abrir("S","inv");sim2Abrir("C","jc")}catch(e){}
+}
+// ---------- calculadoras do trabalho: 13º, férias, rescisão e contador de dias ----------
+// trab-calc-inicio (contas puras)
+const trR=v=>Math.round((+v||0)*100)/100;
+const trD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||""));if(!m)return null;const d=new Date(+m[1],m[2]-1,+m[3],12);return d.getFullYear()===+m[1]&&d.getMonth()===m[2]-1&&d.getDate()===+m[3]?d:null};
+const trS=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const trMais=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+const trDif=(a,b)=>Math.round((b-a)/864e5);
+const trUlt=(y,m)=>new Date(y,m+1,0,12).getDate();
+// soma meses sem pular para o mês seguinte (31/01 + 1 mês = 28 ou 29/02)
+const trMeses=(d,n)=>{const y=d.getFullYear(),m=d.getMonth()+n,a=new Date(y,m,1,12);return new Date(a.getFullYear(),a.getMonth(),Math.min(d.getDate(),trUlt(a.getFullYear(),a.getMonth())),12)};
+// meses do ano com 15 dias ou mais de trabalho (cada um vale 1/12 do 13º)
+function trAvos13(de,ate){let n=0;if(ate<de)return 0;for(let y=de.getFullYear(),m=de.getMonth();y<ate.getFullYear()||(y===ate.getFullYear()&&m<=ate.getMonth());m++){if(m>11){m=0;y++}const i=new Date(y,m,1,12),f=new Date(y,m,trUlt(y,m),12),a=de>i?de:i,b=ate<f?ate:f;if(trDif(a,b)+1>=15)n++}return n}
+// meses do período de férias: cada mês completo, ou resto de 15 dias ou mais, vale 1/12
+function trAvosFer(ini,ate){let n=0;while(n<12&&trMeses(ini,n+1)<=trMais(ate,1))n++;if(n<12&&trDif(trMeses(ini,n),ate)+1>=15)n++;return n}
+function trAnos(a,b){let n=0;while(trMeses(a,(n+1)*12)<=trMais(b,1))n++;return n}
+const trIr=(bruto,inss,dep,t)=>bruto>0?irrfCalc(bruto,inss+dep*t.dep,t):0;
+function trDecimo(o){const t=o.t,tot=trR(o.sal/12*o.meses),p1=o.adiant!=null?trR(o.adiant):trR(tot/2),inss=inssCalc(tot,t),ir=trIr(tot,inss,o.dep,t);return{tot,p1,inss,ir,p2:trR(tot-p1-inss-ir),liq:trR(tot-inss-ir)}}
+function trFerias(o){const t=o.t,dia=o.sal/30,gozo=trR(dia*o.dias),terco=trR(gozo/3),abono=trR(dia*o.vende),abT=trR(abono/3),base=trR(gozo+terco),inss=inssCalc(base,t),ir=trIr(base,inss,o.dep,t);return{gozo,terco,abono,abT,base,inss,ir,liq:trR(base+abono+abT-inss-ir)}}
+// motivos: sem (sem justa causa), ped (pedido de demissão), aco (acordo), jus (justa causa), fim (fim de contrato com prazo)
+function trRescisao(o){const t=o.t,dia=o.sal/30,anos=trAnos(o.adm,o.sai);let av=0,avD=0,avDesc=0;
+  if(o.mot==="sem"&&o.av==="ind"){avD=Math.min(90,30+3*anos);av=trR(dia*avD)}
+  if(o.mot==="aco"&&o.av==="ind"){avD=Math.floor(Math.min(90,30+3*anos)/2);av=trR(dia*Math.min(90,30+3*anos)/2)}
+  if(o.mot==="ped"&&o.av==="nao")avDesc=trR(o.sal);
+  const proj=trMais(o.sai,avD),ult=o.sai.getDate()===trUlt(o.sai.getFullYear(),o.sai.getMonth()),
+    i0=o.adm.getFullYear()===o.sai.getFullYear()&&o.adm.getMonth()===o.sai.getMonth()?o.adm.getDate():1,dSal=Math.max(0,(ult&&i0===1?30:Math.min(30,o.sai.getDate()))-i0+1),saldo=trR(dia*dSal);
+  const jan=new Date(o.sai.getFullYear(),0,1,12),de13=o.adm>jan?o.adm:jan,a13=o.mot==="jus"?0:trAvos13(de13,proj),dec=trR(o.sal/12*a13);
+  const nF=trAnos(o.adm,proj),iniF=trMeses(o.adm,nF*12),aF=o.mot==="jus"?0:trAvosFer(iniF,proj),fp=trR(o.sal/12*aF),fpT=trR(fp/3),fv=trR(o.sal*o.venc),fvT=trR(fv/3);
+  const inssS=inssCalc(saldo,t),irS=trIr(saldo,inssS,o.dep,t),inss13=inssCalc(dec,t),ir13=trIr(dec,inss13,o.dep,t),ja=trR(o.ja13);
+  // FGTS: o que a pessoa informou ou uma conta aproximada (8% do salário e do 13º)
+  let nm=0;while(trMeses(o.adm,nm+1)<=trMais(o.sai,1))nm++;const est=!(o.fgts>0),fg=est?trR(o.sal*.08*(nm+nm/12)):trR(o.fgts),fgR=trR((saldo+av+dec)*.08),base=trR(fg+fgR),mP=o.mot==="sem"?.4:o.mot==="aco"?.2:0,multa=trR(base*mP),saque=o.mot==="sem"||o.mot==="fim"?trR(base+multa):o.mot==="aco"?trR(base*.8+multa):0;
+  const venc=trR(saldo+av+dec+fp+fpT+fv+fvT),desc=trR(inssS+irS+inss13+ir13+avDesc+ja);
+  return{anos,av,avD,avDesc,proj,dSal,saldo,a13,dec,aF,fp,fpT,fv,fvT,inssS,irS,inss13,ir13,ja,venc,desc,liq:trR(venc-desc),est,base,multa,mP,saque}}
+function trPascoa(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),M=Math.floor((h+l-7*m+114)/31),D=(h+l-7*m+114)%31+1;return new Date(y,M-1,D,12)}
+// feriados nacionais (Lei 662/1949, Lei 6.802/1980 e Lei 14.759/2023) e a Sexta-feira Santa
+const trFerC={};function trFeriados(y){return trFerC[y]=trFerC[y]||new Set([...["01-01","04-21","05-01","09-07","10-12","11-02","11-15","12-25"],...(y>=2024?["11-20"]:[])].map(x=>y+"-"+x).concat(trS(trMais(trPascoa(y),-2))))}
+const trUtil=d=>d.getDay()>0&&d.getDay()<6&&!trFeriados(d.getFullYear()).has(trS(d));
+function trEntre(a,b){const n=trDif(a,b);let ut=0,fs=0,fe=0;for(let k=1;k<=n;k++){const d=trMais(a,k);if(trUtil(d))ut++;else if(d.getDay()===0||d.getDay()===6)fs++;else fe++}
+  let me=0;while(trMeses(a,me+1)<=b)me++;return{n,ut,fs,fe,anos:Math.floor(me/12),meses:me%12,dias:trDif(trMeses(a,me),b)}}
+function trSoma(a,n,util){if(!util)return trMais(a,n);let d=a,k=Math.abs(n),s=n<0?-1:1;while(k>0){d=trMais(d,s);if(trUtil(d))k--}return d}
+// trab-calc-fim
+const TR_SEM=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const trBr=d=>dbr(trS(d));
+const trL=(n,v,neg)=>v>0.004?`<div class="ln"><span>${n}</span><b class="m${neg?" up":""}">${neg?"− ":""}${brl(v)}</b></div>`:"";
+const trPl=(n,a,b)=>n+" "+(n===1?a:b);
+async function trTab(ano){try{await Promise.race([garanteTabs(),new Promise(r=>setTimeout(r,2500))])}catch(e){}return tabDoAno(ano)}
+const trFonte=(T,ano)=>`<p class="pmeta" style="margin-top:10px">Conta feita com as tabelas de INSS e Imposto de Renda de ${T.ano}${ano>T.ano?` (as de ${ano} ainda não estavam no app; os descontos podem mudar um pouco)`:""}. É uma estimativa: a sua convenção coletiva, faltas, horas extras, comissões e pensão mudam o valor.</p>`;
+function trSal(id,er){const s=sim2Num(id);if(!(s>0)){er("Digite o salário bruto (o valor antes dos descontos).");return null}if(s>1e6){er("O salário está alto demais. Confira.");return null}return s}
+function trDep(id){const n=sim2V(id)?sim2Num(id):0;return Number.isInteger(n)&&n>=0&&n<=20?n:NaN}
+async function trDecRender(){const box=$("#t13Res"),er=m=>sim2Err(box,m),sal=trSal("#t13Sal",er);if(!sal)return;const meses=+sim2V("#t13Mes"),dep=trDep("#t13Dep"),ad=sim2V("#t13Ja")?sim2Num("#t13Ja"):null;
+  if(!isFinite(dep))return er("Confira o número de dependentes (ou deixe 0).");if(ad!==null&&!(ad>=0))return er("Confira o valor da 1ª parcela ou deixe em branco.");
+  const ano=new Date().getFullYear(),T=await trTab(ano),r=trDecimo({sal,meses,dep,adiant:ad,t:T.t});if(ad!==null&&ad>r.tot)return er("A 1ª parcela informada é maior que o 13º inteiro. Confira.");
+  box.hidden=false;box.innerHTML=`<h2>13º líquido: ${brl(r.liq)}</h2><div class="s2Big">${sim2Card("1ª parcela (até 30/11)",brl(r.p1),"top")}${sim2Card("2ª parcela (até 20/12)",brl(r.p2),"top")}${sim2Card("13º bruto",brl(r.tot))}${sim2Card("Meses contados",meses+" de 12")}${sim2Card("INSS",brl(r.inss))}${sim2Card("Imposto de Renda",r.ir>0?brl(r.ir):"Não paga")}</div>
+   ${sim2Exp([`Cada mês com 15 dias ou mais de trabalho vale 1/12 do salário.`,"A 1ª parcela é metade, sem desconto. INSS e Imposto de Renda saem todos na 2ª, por isso ela é menor."])}${trFonte(T,ano)}`;box.scrollIntoView({block:"nearest"})}
+async function trFerRender(){const box=$("#tfRes"),er=m=>sim2Err(box,m),sal=trSal("#tfSal",er);if(!sal)return;const dep=trDep("#tfDep"),vende=sim2V("#tfAb")==="1"?10:0,dias=sim2Num("#tfDias");
+  if(!isFinite(dep))return er("Confira o número de dependentes (ou deixe 0).");if(!(Number.isInteger(dias)&&dias>=5&&dias<=30))return er("Digite quantos dias vai descansar (de 5 a 30).");if(dias+vende>30)return er("Vendendo 10 dias, você descansa no máximo 20.");
+  const ano=new Date().getFullYear(),T=await trTab(ano),r=trFerias({sal,dias,vende,dep,t:T.t});
+  box.hidden=false;box.innerHTML=`<h2>Férias líquidas: ${brl(r.liq)}</h2><div>${trL(`Férias (${dias} dias)`,r.gozo)}${trL("1/3 a mais das férias",r.terco)}${trL("Venda de 10 dias",r.abono)}${trL("1/3 da venda",r.abT)}${trL("INSS",r.inss,1)}${trL("Imposto de Renda",r.ir,1)}<div class="ln"><span><b>Você recebe</b></span><b class="m down">${brl(r.liq)}</b></div></div>
+   ${sim2Exp(["O dinheiro tem de cair até 2 dias antes de começar o descanso.",vende?"Os dias vendidos não têm desconto de INSS nem de Imposto de Renda.":"","Esse valor já é o salário dos dias de férias. No mês da volta, você recebe só pelos dias trabalhados."])}${trFonte(T,ano)}`;box.scrollIntoView({block:"nearest"})}
+function trResUI(){const m=sim2V("#trMot"),s=$("#trAv"),op=m==="sem"?[["ind","A empresa vai pagar sem eu trabalhar"],["trab","Vou trabalhar (ou já trabalhei)"]]:m==="aco"?[["ind","Vai ser pago (metade)"],["trab","Vou trabalhar (ou já trabalhei)"]]:m==="ped"?[["trab","Vou trabalhar, ou a empresa dispensou"],["nao","Não vou cumprir"]]:null;
+  $("#trAvBox").hidden=!op;if(op){const v=s.value;s.innerHTML=op.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("");if(op.some(x=>x[0]===v))s.value=v}$("#trRes").hidden=true}
+async function trResRender(){const box=$("#trRes"),er=m=>sim2Err(box,m),sal=trSal("#trSal",er);if(!sal)return;const adm=trD(sim2V("#trAdm")),sai=trD(sim2V("#trSai")),dep=trDep("#trDep"),venc=+sim2V("#trVenc")||0,fgts=sim2Opc("#trFgts"),ja13=sim2Opc("#trJa13"),mot=sim2V("#trMot"),av=sim2V("#trAv");
+  if(!adm)return er("Escolha a data em que você entrou.");if(!sai)return er("Escolha a data de saída (o último dia de trabalho).");if(sai<adm)return er("A data de saída precisa ser depois da data de entrada.");if(trDif(adm,sai)>365*60)return er("Confira as datas.");
+  if(!isFinite(dep))return er("Confira o número de dependentes (ou deixe 0).");if(!(fgts>=0)||!(ja13>=0))return er("Confira o FGTS e o 13º já recebido (podem ficar em branco).");if(venc>0&&trAnos(adm,sai)<venc)return er("Pelas datas, você ainda não completou esse tempo para ter férias vencidas. Confira.");
+  const T=await trTab(sai.getFullYear()),r=trRescisao({sal,adm,sai,dep,venc,fgts,ja13,mot,av,t:T.t}),semF=mot==="ped"||mot==="jus";
+  box.hidden=false;box.innerHTML=`<h2>Você recebe cerca de ${brl(Math.max(0,r.liq))}</h2><p class="hint">Da empresa, já sem os descontos.${r.saque>0?` Mais ${brl(r.saque)} do FGTS, na Caixa.`:""}</p><div>${trL(`Salário dos ${trPl(r.dSal,"dia","dias")} do mês`,r.saldo)}${trL(`Aviso prévio (${mot==="aco"?"metade":trPl(r.avD,"dia","dias")})`,r.av)}${trL(`13º proporcional (${r.a13}/12)`,r.dec)}${trL("Férias vencidas",r.fv)}${trL("1/3 das férias vencidas",r.fvT)}${trL(`Férias proporcionais (${r.aF}/12)`,r.fp)}${trL("1/3 das férias proporcionais",r.fpT)}${trL("INSS do salário",r.inssS,1)}${trL("Imposto de Renda do salário",r.irS,1)}${trL("INSS do 13º",r.inss13,1)}${trL("Imposto de Renda do 13º",r.ir13,1)}${trL("13º que você já recebeu",r.ja,1)}${trL("Aviso não cumprido",r.avDesc,1)}<div class="ln"><span><b>Total da empresa</b></span><b class="m">${brl(Math.max(0,r.liq))}</b></div></div>
+   ${r.liq<0?'<p class="pmeta">Os descontos passaram do que você tinha a receber. A empresa não pode descontar mais de um salário no acerto.</p>':""}
+   <p class="ecoDest">FGTS${r.est?" (valor aproximado)":""}</p><div>${trL("Saldo do FGTS",r.base)}${trL(`Multa de ${Math.round(r.mP*100)}%`,r.multa)}${semF?'<p class="pmeta">Nesse caso, o saldo fica guardado na conta do FGTS e não há multa.</p>':`<div class="ln"><span><b>Você pode sacar</b></span><b class="m down">${brl(r.saque)}</b></div>`}</div>
+   ${sim2Exp([mot==="sem"?"Quem é mandado embora sem justa causa pode ter direito ao seguro-desemprego, conforme o tempo de trabalho.":mot==="aco"?"No acordo, a multa do FGTS é de 20%, o saque é de 80% do saldo e não há seguro-desemprego.":mot==="ped"?"Quem pede para sair não recebe multa do FGTS nem seguro-desemprego.":mot==="jus"?"Na justa causa, a pessoa recebe só os dias trabalhados e as férias vencidas.":"No fim do contrato com prazo, não há aviso prévio nem multa do FGTS.",
+     r.avD>0?`O aviso pago conta como tempo de trabalho até ${trBr(r.proj)}, e isso aumenta o 13º e as férias.`:"","A empresa tem até 10 dias depois da saída para pagar.",r.est?"Para o valor certo do FGTS, veja o saldo no aplicativo FGTS, da Caixa, e digite no campo.":""])}${trFonte(T,sai.getFullYear())}<p class="pmeta">Antes de assinar, confira o acerto com o sindicato ou um advogado.</p>`;box.scrollIntoView({block:"nearest"})}
+function trDiaUI(){const e=sim2V("#tdMod")!=="soma";$("#tdAteBox").hidden=!e;$("#tdNBox").hidden=e;$("#tdRes").hidden=true}
+function trDiaRender(){const box=$("#tdRes"),er=m=>sim2Err(box,m),de=trD(sim2V("#tdDe"));if(!de)return er("Escolha a data de início.");
+  if(sim2V("#tdMod")==="soma"){const n=sim2Num("#tdN"),u=sim2V("#tdU");if(!Number.isInteger(n)||n===0||Math.abs(n)>20000)return er("Digite quantos dias (por exemplo, 30). Para voltar no tempo, use -30.");const f=u==="mes"?trMeses(de,n):trSoma(de,n,u==="util");if(f.getFullYear()<1900||f.getFullYear()>2200)return er("Essa conta vai longe demais. Use um número menor.");
+    box.hidden=false;box.innerHTML=`<h2>${trBr(f)}, ${TR_SEM[f.getDay()]}</h2><p class="hint">${n<0?"Voltando":"Contando"} ${Math.abs(n)} ${u==="util"?(Math.abs(n)===1?"dia útil":"dias úteis"):u==="mes"?(Math.abs(n)===1?"mês":"meses"):(Math.abs(n)===1?"dia":"dias")} a partir de ${trBr(de)}.</p>${u==="util"?'<p class="pmeta">Dias úteis: de segunda a sexta, sem os feriados nacionais. Feriados do estado e da cidade não entram.</p>':""}`;return}
+  let a=de,b=trD(sim2V("#tdAte"));if(!b)return er("Escolha a data final.");const inv=b<a;if(inv)[a,b]=[b,a];if(trDif(a,b)>75000)return er("Use datas mais próximas.");
+  const r=trEntre(a,b),p=[r.anos?trPl(r.anos,"ano","anos"):"",r.meses?trPl(r.meses,"mês","meses"):"",r.dias?trPl(r.dias,"dia","dias"):""].filter(Boolean),hj=trD(today()),fut=!inv&&trDif(hj,b)>0&&trDif(hj,a)===0;
+  box.hidden=false;box.innerHTML=`<h2>${r.n===0?"É o mesmo dia":(fut?"Faltam ":"")+trPl(r.n,"dia","dias")}</h2><p class="hint">De ${trBr(a)} (${TR_SEM[a.getDay()]}) até ${trBr(b)} (${TR_SEM[b.getDay()]}).</p>${r.n?`<div class="s2Big">${sim2Card("Dias úteis",r.ut,"top")}${sim2Card("Fins de semana",trPl(r.fs,"dia","dias"))}${sim2Card("Feriados em dia de semana",r.fe)}${sim2Card("Semanas",Math.floor(r.n/7)+(r.n%7?" e "+trPl(r.n%7,"dia","dias"):""))}${sim2Card("O mesmo que",p.length>1?p.slice(0,-1).join(", ")+" e "+p[p.length-1]:p[0])}</div><p class="pmeta" style="margin-top:10px">O dia de início não entra na conta. Contando com ele, são ${trPl(r.n+1,"dia","dias")}. Só feriados nacionais são descontados dos dias úteis.</p>`:""}`;box.scrollIntoView({block:"nearest"})}
+if(ECO_ON){const go=(b,f)=>$(b).addEventListener("click",f);go("#t13Go",trDecRender);go("#tfGo",trFerRender);go("#trGo",trResRender);go("#tdGo",trDiaRender);$("#trMot").addEventListener("change",trResUI);$("#tdMod").addEventListener("change",trDiaUI);$("#tfAb").addEventListener("change",()=>{const d=$("#tfDias"),v=$("#tfAb").value==="1";if(v&&+d.value>20)d.value="20";else if(!v&&d.value==="20")d.value="30"});try{trResUI();trDiaUI();$("#tdDe").value=today()}catch(e){}}
 // ---------- Meus cartões (perfil) e taxas do desenvolvedor ----------
 const CART={key:"",itens:[],editando:null,apagar:null};
 const cartTipoN={credito:"Crédito",debito:"Débito",ambos:"Crédito e débito"};
@@ -3199,7 +3686,7 @@ $("#txSalvar").addEventListener("click",async()=>{if((await souDonoApp())!==true
   if(!(s>0&&s<60&&c>0&&c<60&&i>-10&&i<60&&d>1&&d<20)){$("#txMsg").textContent="Confira os números: algum está fora do normal.";return}
   const em=new Date().toLocaleDateString("pt-BR"),o={selic:s,cdi:c,ipca:i,dolar:d,ipcaRot:"12m",em,ts:Date.now()};try{await db.doc("folhetos/_taxas").set(o)}catch(e){$("#txMsg").textContent="Não deu para salvar agora. Tente de novo.";return}ECO.tx={...ECO.tx,...o};ECO.txLido=true;$("#txMsg").textContent="Salvo para todos em "+em+".";toast("Taxas atualizadas")});
 document.addEventListener("click",e=>{const b=e.target.closest('[data-dtab="tab"]');if(b)ecoTaxas().then(txDevPoe).catch(()=>{})});
-if(!ECO_ON){for(const k of["#cfgCart","#cartScr","#txDevBox"]){const e=$(k);if(e)e.remove()}}
+if(window.firebase){for(const k of["#cfgCart","#cartScr"]){const e=$(k);if(e)e.remove()}}
 
 
 document.addEventListener("click",e=>{if(e.target.closest("#pjToPf"))abrirPerfis(false,"pj")});
@@ -3631,7 +4118,7 @@ $("#pinFid").addEventListener("click",async()=>{if(!perfAlvo)return;$("#pinErr")
 $("#perfGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;setTimeout(()=>{try{const v=fidPode&&perfAlvo&&perfAlvo.id===b.dataset.pf&&fidTem(perfAlvo.id)&&!$("#pinForm").hidden;const f=$("#pinFid");f.hidden=!v;if(v){f.textContent="Entrar com "+FIDNOME;f.click()}}catch(er){}},0)});
 setInterval(()=>{try{if(!$("#cfgScr").hidden)fidAtualiza()}catch(e){}},1500);
 // ---------- PAINEL DO DESENVOLVEDOR ----------
-const APPV="2026.12.24.1305";
+const APPV="2026.12.24.1759";
 $("#devForgot").addEventListener("click",async()=>{$("#devErr").textContent="";if(typeof window.economoConfirmarConta==="function"){const r=await window.economoConfirmarConta();if(r!==true){if(r)$("#devErr").textContent=r;return}}$("#devForm").dataset.novo="1";$("#devPinL").textContent="Crie o PIN novo do desenvolvedor (4 a 6 números)";$("#devPin").value="";$("#devPin").focus()});
 const NOVIDADES=[["11/12","Entrada separada: pessoa física ou estabelecimento, cada um com seus perfis e PIN"],["11/12","Área do estabelecimento: painel, produtos, promoções, folheto com fotos e loja"],["11/12","Tela Hoje, onde comprar mais barato, preços da comunidade, despensa, avisos de preço, trocas e retrato do mês"],["11/12","Vale-alimentação, extrato da conta corrente com cruzamento, cidade da compra"],["11/12","Renda, fatura, reserva de emergência, perfis com PIN, pedido de entrega pelo WhatsApp"]];
 let devOk=false,devUsers=[];
