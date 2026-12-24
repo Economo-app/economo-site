@@ -63,11 +63,11 @@
   /*A14-20*/
   /* O pacote do Google guarda a gravação só na memória e fica calado enquanto não há internet: se o app for fechado antes, ela some.
      Aqui o app conta o que ainda não foi confirmado pelo banco e avisa a pessoa. Só conta o que é dela (não as anotações internas do app). */
-  var falta = {}, faltaN = 0, seqF = 0, relF = null, avisou = false, naoFoi = false, avF = 0;
-  var DELA = /^(data\/users|mercados|folhetos|play|feed|feedimg|rcom|rcomimg|sugestoes)\//;
+  var falta = {}, copia = {}, faltaN = 0, seqF = 0, relF = null, avisou = false, naoFoi = false, avF = 0;
+  /*A14-59*/ var DELA = /^(data\/users|mercados|folhetos|play|feed|feedimg|rcom|rcomimg|sugestoes)\//;
   function pend() {
     var ks = Object.keys(falta), velha = ks.length ? Math.min.apply(null, ks.map(function (k) { return falta[k]; })) : 0;
-    return { n: ks.length, falhou: naoFoi, demorou: ks.length > 0 && (navigator.onLine === false || Date.now() - velha > 7000) };
+    return { n: ks.length, guardado: ks.length > 0 && ks.every(function (k) { return copia[k]; }), falhou: naoFoi, demorou: ks.length > 0 && (navigator.onLine === false || Date.now() - velha > 7000) };
   }
   window.economoPend = pend;
   function faixaPend(txt, bom) {
@@ -83,17 +83,52 @@
   }
   function vePend() {
     var p = pend();
-    if (p.demorou) { avisou = true; faixaPend((navigator.onLine === false ? "Sem internet" : "Internet lenta") + ": ainda não foi salvo. Não feche o app."); }
+    if (p.demorou) { avisou = true; faixaPend((navigator.onLine === false ? "Sem internet" : "Internet lenta") + (p.guardado ? ": guardado neste aparelho. Vai para a sua conta quando a internet voltar." : ": ainda não foi salvo. Não feche o app.")); }
     else if (!p.n && avisou) { avisou = false; faixaPend("Pronto, salvo na sua conta.", true); setTimeout(function () { if (!avisou) faixaPend(""); }, 3000); }
     if (p.n && !relF) relF = setInterval(vePend, 1000);
     if (!p.n && relF) { clearInterval(relF); relF = null; }
     try { window.dispatchEvent(new Event("eco:pend")); } catch (e) {}
   }
   window.addEventListener("online", vePend); window.addEventListener("offline", vePend);
-  function conta(path, p) {
+  /*A14-55*/
+  /* SEM SINAL: o que a pessoa grava fica copiado neste aparelho (eco.fila.<conta>|<onde>) até o banco confirmar. Se o app for fechado
+     antes, ele manda na próxima vez que ela abrir com internet. Cada cópia leva o código da conta: nunca vai para outra conta, e tudo
+     some quando a pessoa sai da conta. Se outro aparelho gravou algo mais novo no mesmo lugar, o mais novo fica. */
+  var FILA = "eco.fila.", seqTok = 0, emVoo = {};
+  function filaGuarda(path, raw) {
+    var u = auth.currentUser; if (!u || !DELA.test(path)) return "";
+    var k = FILA + u.uid + "|" + path, tok = Date.now() + "." + (++seqTok) + "." + Math.random().toString(36).slice(2, 7);
+    try { var tx = JSON.stringify({ p: path, r: raw, em: Date.now(), k: tok }); if (tx.length > 1500000) throw 0; localStorage.setItem(k, tx); emVoo[tok] = 1; return tok; }
+    catch (e) { try { localStorage.removeItem(k); } catch (x) {} return ""; }   // não coube: segue avisando para não fechar o app
+  }
+  function filaTira(uid, path, tok) {
+    delete emVoo[tok]; var k = FILA + uid + "|" + path;
+    try { var x = JSON.parse(localStorage.getItem(k) || "null"); if (x && x.k === tok) localStorage.removeItem(k); } catch (e) {}
+  }
+  function filaLimpa(menos) { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(FILA) === 0 && !(menos && k.indexOf(FILA + menos + "|") === 0)) localStorage.removeItem(k); }); } catch (e) {} }
+  function filaEnvia(u) {
+    filaLimpa(u.uid);   // sobra de outra conta neste aparelho não fica
+    var pre = FILA + u.uid + "|", L = [];
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(pre) !== 0) return; var x = null; try { x = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+      var certo = x && x.p === k.slice(pre.length) && DELA.test(x.p) && (/^data\/users\//.test(x.p) ? x.p.indexOf("data/users/" + u.uid + "/") === 0 : x.p.split("/")[1] === u.uid);
+      if (!certo) { localStorage.removeItem(k); return; } if (!emVoo[x.k]) L.push(x); }); } catch (e) {}
+    if (!L.length) return Promise.resolve(0);
+    L.sort(function (a, b) { return a.em - b.em; }); var n = 0;
+    return Promise.all(L.map(function (x) {
+      emVoo[x.k] = 1; var r = fs.doc(x.p);
+      return comPrazo(r.get(), 10000).then(function (s) {
+        if (s.metadata && s.metadata.fromCache) throw new Error("sem internet");
+        var raw = s.exists ? s.data() : null;
+        if (raw && +raw.t > (x.r ? +x.r.t : x.em)) { filaTira(u.uid, x.p, x.k); return; }
+        n++; return comPrazo(conta(x.p, x.r ? r.set(x.r) : r.delete(), x.k), 10000);
+      }).catch(function () { if (!n) delete emVoo[x.k]; });
+    })).then(function () { if (n && !pend().n) { faixaPend(n === 1 ? "Pronto: o que você fez sem internet foi salvo na sua conta." : "Pronto: " + n + " mudanças feitas sem internet foram salvas na sua conta.", true); setTimeout(function () { if (!avisou) faixaPend(""); }, 5000); } return n; });
+  }
+  window.addEventListener("online", function () { var u = auth.currentUser; if (u && window.__ecoUid === u.uid) setTimeout(function () { filaEnvia(u); }, 1500); });
+  function conta(path, p, tok) {
     if (!DELA.test(path)) return p;
-    var k = ++seqF; falta[k] = Date.now(); vePend();
-    var fim = function () { delete falta[k]; vePend(); };
+    var k = ++seqF, dq = (auth.currentUser || {}).uid; falta[k] = Date.now(); if (tok) copia[k] = 1; vePend();
+    var fim = function () { delete falta[k]; delete copia[k]; if (tok) filaTira(dq, path, tok); vePend(); };
     p.then(function () { naoFoi = false; fim(); }, function (e) {
       fim(); if (/permission-denied|unauthenticated/.test(String((e && e.code) || ""))) return;   // sem permissão: a própria tela explica
       naoFoi = true; avisou = false; var q = ++avF; faixaPend("Isso não foi salvo. Espere um pouco e faça de novo."); setTimeout(function () { if (q === avF && !avisou) faixaPend(""); }, 9000); try { window.dispatchEvent(new Event("eco:pend")); } catch (x) {}
@@ -155,6 +190,7 @@
         });
       },
       set: function (o) {
+        if (window.__ecoExcl) return Promise.reject(Object.assign(new Error("conta sendo excluída"), { code: "cancelled" }));
         return novo().then(function (n) {
           if (!n) return velho.set(enc(o));
           return n.set(enc(o)).then(function () { return pronto(n); }, function (e) { if (eu && semRegra(e)) return velho.set(enc(o)); throw e; });
@@ -181,8 +217,8 @@
     return {
       id: r.id, path: path,
       get: function () { return r.get().then(wDoc); },
-      set: function (o) { return ehMeuUsuario(path) ? gravaJuntando(r, o) : conta(path, r.set(enc(o))); },
-      delete: function () { return conta(path, r.delete()); },
+      set: function (o) { if (window.__ecoExcl) return Promise.reject(Object.assign(new Error("conta sendo excluída"), { code: "cancelled" })); return ehMeuUsuario(path) ? gravaJuntando(r, o) : (function () { var raw = enc(o), t = filaGuarda(path, raw); return conta(path, r.set(raw), t); })(); },
+      delete: function () { var t = window.__ecoExcl ? "" : filaGuarda(path, null); return conta(path, r.delete(), t); },
       update: function (parte) {   // junta só a parte deste perfil, sem apagar a publicada por outro aparelho
         return Promise.resolve().then(function () {
           return comPrazo(fs.runTransaction(function (tx) { return tx.get(r).then(function (s) {
@@ -238,7 +274,8 @@
   }
 
   /* ---------- termos de uso: aceitar uma vez (e de novo quando mudarem) ---------- */
-  var TERMOS_V = 2;   /*A14-P2*/ // 2 (24/12/2026): os preços dos cupons ajudam a cidade automaticamente
+  var TERMOS_V = 3;   /*A14-P2*/ /*A14-61*/ // 2 (24/12/2026): os preços dos cupons ajudam a cidade automaticamente
+                      // 3 (24/12/2026): quem mantém o app, uso do Google na leitura e no Assistente, 18 anos, dado de saúde, guarda sem prazo, excluir a conta
   window.economoTermos = { v: 0 };   // versão que esta conta aceitou: o app só compartilha preços a partir da 2
   /*A14-32*/
   // lê até conseguir; enquanto não consegue, mostra "Não consegui abrir os seus dados agora" (nunca os termos nem o cadastro)
@@ -270,7 +307,8 @@
       // grava só o aceite; a gravação de usuarios/<id> junta com o que já existe (não apaga e-mail, dias...)
       if (local >= TERMOS_V) { window.economoTermos.v = local; if (s) ref.set({ termos: { v: TERMOS_V, em: new Date().toISOString() } }).catch(function () {}); return; }
       // quem já usava o app e não quiser aceitar agora segue usando, sem compartilhar preços; o app pergunta de novo na próxima abertura
-      var jaUsava = local > 0 || !!(cur.termos && cur.termos.v);
+      var antes = Math.max(local, +(cur.termos && cur.termos.v) || 0), jaUsava = antes > 0;
+      window.economoTermos.v = antes;   // quem não aceitar agora continua com o que já tinha aceitado
       return new Promise(function (ok) { mostrarTermos(function () {
         // grava o aceite; se a internet demorar, segue mesmo assim (a gravação termina sozinha depois)
         var c2 = { termos: { v: TERMOS_V, em: new Date().toISOString() } };
@@ -278,21 +316,22 @@
         window.economoTermos.v = TERMOS_V;
         var grava = ref.set(c2).catch(function () {});
         return Promise.race([grava, new Promise(function (r) { setTimeout(r, 2500); })]).then(ok);
-      }, jaUsava ? ok : null); });
+      }, jaUsava ? ok : null, antes); });
     }, function () { /* sem internet: segue e pergunta na próxima vez */ });
   }
-  function mostrarTermos(aceitar, depois) {
+  function mostrarTermos(aceitar, depois, antes) {
     function monta() {
       var fonte = document.querySelector("#termScr .privTxt");
       if (!document.body || !fonte || !fonte.children.length) { setTimeout(monta, 200); return; }
       montarTela(); tela.hidden = false;
       var bx = tela.querySelector(".bx");
       bx.innerHTML = '<h1 id="ecoTit" style="font-size:28px">Termos de uso e privacidade</h1>' +
-        (depois ? '<p><b>Os termos mudaram.</b> Os preços dos produtos dos seus cupons passam a ajudar a cidade automaticamente. Vão só data, cidade, mercado, produto e preço. Seu nome não aparece.</p>' : '<p>Para usar o Price City, leia e aceite como o app cuida dos seus dados.</p>') +
+        (depois ? '<p><b>Os termos mudaram.</b> ' + (antes < 2 ? 'Os preços dos produtos dos seus cupons passam a ajudar a cidade automaticamente. Vão só data, cidade, mercado, produto e preço. Seu nome não aparece. ' : '') +
+          'Agora eles dizem quem mantém o app e o contato; que a leitura automática e o Assistente enviam o conteúdo ao Google, que no plano grátis pode usá-lo para melhorar os produtos dele; que o app é para quem tem 18 anos ou mais; que dado de saúde só é guardado com a sua autorização; que nada é apagado sozinho; e como excluir a sua conta.</p>' : '<p>Para usar o Price City, leia e aceite como o app cuida dos seus dados.</p>') +
         '<div style="background:#fff;color:#1d1f1c;border-radius:14px;padding:14px 16px 4px;max-height:52vh;overflow:auto;font-size:14px;line-height:1.5"><ul style="padding-left:18px;margin:0">' + fonte.innerHTML + '</ul></div>' +
         '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;font-weight:600"><input type="checkbox" id="ecoTOk" style="width:22px;height:22px;min-height:0;margin:1px 0 0;flex:none"> Li e aceito os termos de uso e a política de privacidade.</label>' +
         '<button class="p" id="ecoTGo" type="button" disabled>Aceitar e continuar</button>' +
-        '<button class="lk" id="ecoTSai" type="button">' + (depois ? 'Agora não: continuar sem compartilhar' : 'Agora não (sair)') + '</button><div class="er" id="ecoTEr" role="status"></div>';
+        '<button class="lk" id="ecoTSai" type="button">' + (depois ? (antes < 2 ? 'Agora não: continuar sem compartilhar' : 'Agora não: perguntar depois') : 'Agora não (sair)') + '</button><div class="er" id="ecoTEr" role="status"></div>';
       var ck = document.getElementById("ecoTOk"), go = document.getElementById("ecoTGo");
       ck.addEventListener("change", function () { go.disabled = !ck.checked; });
       go.addEventListener("click", function () {
@@ -334,7 +373,7 @@
       "#ecoLogin input{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:0;padding:0 14px;font:16px Figtree,system-ui,sans-serif;color:#1d1f1c;background:#fff}" +
       "#ecoLogin button{width:100%;min-height:50px;border-radius:12px;border:0;font:800 16px Figtree,system-ui,sans-serif;cursor:pointer;margin-top:12px}" +
       "#ecoLogin .g{background:#fff;color:#1d1f1c;display:flex;align-items:center;justify-content:center;gap:10px}" +
-      "#ecoLogin .p{background:#22b15a;color:#fff}" +
+      "#ecoLogin .p{background:#15803d;color:#fff}" +
       "#ecoLogin .s{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}" +
       "#ecoLogin .lk{background:none;min-height:40px;color:#bfe9cf;font-weight:600;text-decoration:underline;margin-top:6px}" +
       "#ecoLogin .ou{display:flex;align-items:center;gap:10px;margin:18px 0 4px;opacity:.7;font-size:14px}#ecoLogin .ou:before,#ecoLogin .ou:after{content:'';flex:1;height:1px;background:rgba(255,255,255,.35)}" +
@@ -347,7 +386,7 @@
     tela.id = "ecoLogin";
     tela.innerHTML =
       '<div class="bx" role="dialog" aria-labelledby="ecoTit">' +
-      '<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#22B15A"/><rect x="27" y="29" width="7.5" height="18" rx="1.6" fill="#FBFBF8"/><rect x="36" y="17" width="8.5" height="30" rx="1.6" fill="#FF8A1F"/><rect x="46" y="24.5" width="6.5" height="22.5" rx="1.6" fill="#FBFBF8"/><g fill="#22B15A"><rect x="29" y="32" width="3.5" height="3" rx=".8"/><rect x="29" y="38" width="3.5" height="3" rx=".8"/><rect x="47.8" y="28" width="3" height="3" rx=".8"/><rect x="47.8" y="34" width="3" height="3" rx=".8"/><rect x="47.8" y="40" width="3" height="3" rx=".8"/></g><g fill="#FBFBF8"><rect x="38.3" y="21" width="3.9" height="3" rx=".8"/><rect x="38.3" y="27" width="3.9" height="3" rx=".8"/><rect x="38.3" y="33" width="3.9" height="3" rx=".8"/><rect x="38.3" y="39" width="3.9" height="3" rx=".8"/></g></svg>' +
+      '<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#15803d"/><rect x="27" y="29" width="7.5" height="18" rx="1.6" fill="#FBFBF8"/><rect x="36" y="17" width="8.5" height="30" rx="1.6" fill="#FF8A1F"/><rect x="46" y="24.5" width="6.5" height="22.5" rx="1.6" fill="#FBFBF8"/><g fill="#15803d"><rect x="29" y="32" width="3.5" height="3" rx=".8"/><rect x="29" y="38" width="3.5" height="3" rx=".8"/><rect x="47.8" y="28" width="3" height="3" rx=".8"/><rect x="47.8" y="34" width="3" height="3" rx=".8"/><rect x="47.8" y="40" width="3" height="3" rx=".8"/></g><g fill="#FBFBF8"><rect x="38.3" y="21" width="3.9" height="3" rx=".8"/><rect x="38.3" y="27" width="3.9" height="3" rx=".8"/><rect x="38.3" y="33" width="3.9" height="3" rx=".8"/><rect x="38.3" y="39" width="3.9" height="3" rx=".8"/></g></svg>' +
       '<h1 id="ecoTit">Price <span style="color:#FF8A1F">City</span></h1><p id="ecoSub">Entre para guardar suas compras e ver as ofertas da sua cidade.</p>' +
       '<button class="g" id="ecoG" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continuar com o Google</button>' +
       '<div class="ou">ou com e-mail</div>' +
@@ -433,7 +472,8 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(d.e)) { $("ecoEr").textContent = ERR["auth/invalid-email"]; $("ecoE").focus(); return; }
         if (d.s.length < 6) { $("ecoEr").textContent = "Crie uma senha com pelo menos 6 letras ou números."; $("ecoS").focus(); return; }
         if (d.s !== d.s2) { $("ecoEr").textContent = "As duas senhas não estão iguais. Digite de novo."; $("ecoS2").focus(); return; }
-        ocupado(true); auth.createUserWithEmailAndPassword(d.e, d.s).catch(falha); return;
+        /*A14-58*/ try { sessionStorage.setItem("eco.contaNova", d.e.toLowerCase()); } catch (e) {}   // o link sai quando a conta abrir (a página pode recarregar antes)
+        ocupado(true); auth.createUserWithEmailAndPassword(d.e, d.s).catch(function (e) { try { sessionStorage.removeItem("eco.contaNova"); } catch (x) {} return falha(e); }); return;
       }
       if (!d.e) { $("ecoEr").textContent = "Digite o seu e-mail."; $("ecoE").focus(); return; }
       if (!d.s) { $("ecoEr").textContent = "Digite a senha."; $("ecoS").focus(); return; }
@@ -455,12 +495,14 @@
       try { if (sessionStorage.getItem("eco.uidSessao") !== u.uid) { sessionStorage.removeItem("minhasCompras.pidSessao"); sessionStorage.setItem("eco.uidSessao", u.uid); } } catch (e) {}
       try { var ultU = localStorage.getItem("eco.uidAparelho"); if (ultU !== u.uid) { localStorage.setItem("eco.uidAparelho", u.uid); if (ultU) { Object.keys(localStorage).forEach(function (k) { if (/^(minhasCompras\.(pref|lgpd|ocultar)|finIntroVisto|ocCidBusca|apMercAtual)(@|$)/.test(k)) localStorage.removeItem(k); }); location.reload(); return; } } } catch (e) {}
       if (tela) { tela.hidden = true; try { ["ecoG", "ecoEnt", "ecoCri", "ecoEsq"].forEach(function (i) { var b = document.getElementById(i); if (b) b.disabled = false; }); } catch (e) {} }
+      try { var nv = sessionStorage.getItem("eco.contaNova"); if (nv) { sessionStorage.removeItem("eco.contaNova"); if (nv === String(u.email || "").toLowerCase() && !u.emailVerified) mandaLink(u).then(function (ok) { if (ok) { faixaPend("Mandamos um link para " + u.email + ". Abra o e-mail e toque nele para confirmar. Você já pode usar o app.", true); setTimeout(function () { if (!avisou) faixaPend(""); }, 9000); } }); } } catch (e) {}
       guardarEmail(u);
       preencherEmail(u);
-      if (resolveUser) { var r = resolveUser; resolveUser = null; pedirTermos(u).then(function () { r(u); }); }
+      if (resolveUser) { var r = resolveUser; resolveUser = null; filaEnvia(u).catch(function () {}).then(function () { return pedirTermos(u); }).then(function () { r(u); }); }
       else if (window.__ecoUid && window.__ecoUid !== u.uid) location.reload();
       window.__ecoUid = u.uid;
     } else {
+      if (window.__ecoExcl) return;   // conta excluída: a tela de despedida fica até a pessoa fechar
       if (window.__ecoUid) { location.reload(); return; }
       if (document.body) montarTela(); else document.addEventListener("DOMContentLoaded", montarTela);
     }
@@ -469,7 +511,7 @@
   var saiMesmo = 0;
   window.economoSair = function () {
     if (pend().n && Date.now() - saiMesmo > 8000) { saiMesmo = Date.now(); avisou = true; faixaPend("A sua última mudança ainda não foi salva. Se sair agora, ela se perde. Para sair assim mesmo, toque de novo."); return; }
-    auth.signOut().then(function () { location.reload(); }); };
+    filaLimpa(); auth.signOut().then(function () { location.reload(); }); };
 
   /* ---------- outras "tomadas" que o app pede ---------- */
   var downloads = {
@@ -562,6 +604,17 @@
   };
 
   // dono que entrou com e-mail e senha: o painel exige e-mail confirmado. Manda o link de confirmação.
+  // link de confirmação do e-mail: ajuda a recuperar a conta. Não tranca nada de quem não confirmou.
+  function mandaLink(u) { return Promise.resolve().then(function () { return u.sendEmailVerification(); }).then(function () { try { localStorage.setItem("eco.verifEnviado", String(Date.now())); } catch (e) {} return true; }, function () { return false; }); }
+  window.economoEmail = function () { var u = auth.currentUser; return u && u.email ? { email: u.email, ok: u.emailVerified !== false } : null; };
+  window.economoMandarLink = async function () {
+    var u = auth.currentUser; if (!u || !u.email) return "Entre na sua conta de novo.";
+    try { if (typeof u.reload === "function") await comPrazo(u.reload(), 8000); u = auth.currentUser || u; } catch (e) {}
+    if (u.emailVerified) return "ok";
+    var ult = 0; try { ult = +localStorage.getItem("eco.verifEnviado") || 0; } catch (e) {}
+    if (Date.now() - ult < 2 * 60000) return "O link já foi enviado para " + u.email + ". Olhe também o lixo eletrônico (spam).";
+    return (await mandaLink(u)) ? "Link enviado para " + u.email + ". Abra o e-mail e toque nele. Olhe também o lixo eletrônico (spam)." : "Não consegui mandar agora. Tente de novo em alguns minutos.";
+  };
   window.economoVerificarDono = async function () {
     var u = auth.currentUser;
     if (!u || !u.email || DONOS.indexOf(u.email.toLowerCase()) < 0) return "";
@@ -576,9 +629,11 @@
   };
 
   // "Esqueci o PIN": confirma que é o dono da conta (entra de novo com o Google ou com a senha da conta)
-  window.economoConfirmarConta = function () {
+  /*A14-52*/
+  window.economoExcluirLogin = function () { var u = auth.currentUser; if (!u) return Promise.resolve(true); window.__ecoExcl = true; return comPrazo(u.delete(), 20000).then(function () { return true; }); };
+  window.economoConfirmarConta = function (motivo) {
     var u = auth.currentUser;
-    if (!u) return Promise.resolve("Entre na sua conta de novo para redefinir o PIN.");
+    if (!u) return Promise.resolve("Entre na sua conta de novo e repita.");
     var prov = (u.providerData || []).map(function (x) { return x && x.providerId; });
     if (prov.indexOf("google.com") >= 0) {
       var g = new firebase.auth.GoogleAuthProvider();
@@ -587,7 +642,7 @@
         var c = (e && e.code) || "";
         if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return "";
         if (c === "auth/user-mismatch") return "Escolha a mesma conta do Google com que você entrou no app.";
-        if (c === "auth/popup-blocked") return "O celular bloqueou a janela do Google. Toque de novo em \"Esqueci o PIN\".";
+        if (c === "auth/popup-blocked") return "O celular bloqueou a janela do Google. Toque de novo no botão.";
         return "Não consegui confirmar a sua conta agora. Confira a internet e tente de novo.";
       });
     }
@@ -597,10 +652,10 @@
       f.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px";
       f.innerHTML = '<form style="background:#fff;color:#1b1b1b;border-radius:18px;padding:20px;max-width:380px;width:100%;font:16px/1.4 Nunito,system-ui,sans-serif">' +
         '<b style="font-size:19px;display:block;margin-bottom:6px">Confirme que é você</b>' +
-        '<p style="margin:0 0 12px;color:#555">Digite a senha da sua conta (' + String(u.email || "").replace(/[<>&"]/g, "") + '). Depois você cria um PIN novo.</p>' +
+        '<p style="margin:0 0 12px;color:#555">Digite a senha da sua conta (' + String(u.email || "").replace(/[<>&"]/g, "") + '). ' + (motivo === "excluir" ? "Depois disso a conta é excluída para sempre." : "Depois você cria um PIN novo.") + '</p>' +
         '<input type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;font-size:17px;padding:12px;border:1.5px solid #ccc;border-radius:12px">' +
         '<div style="color:#b42318;min-height:20px;margin-top:6px;font-size:14px"></div>' +
-        '<div style="display:flex;gap:8px;margin-top:8px"><button type="submit" style="flex:1;padding:12px;border:0;border-radius:12px;background:#22B15A;color:#fff;font-weight:800;font-size:16px">Confirmar</button>' +
+        '<div style="display:flex;gap:8px;margin-top:8px"><button type="submit" style="flex:1;padding:12px;border:0;border-radius:12px;background:#15803d;color:#fff;font-weight:800;font-size:16px">Confirmar</button>' +
         '<button type="button" style="flex:1;padding:12px;border:1.5px solid #ccc;border-radius:12px;background:#fff;font-weight:800;font-size:16px">Cancelar</button></div></form>';
       document.body.appendChild(f);
       var fm = f.querySelector("form"), inp = f.querySelector("input"), er = fm.children[3], bts = f.querySelectorAll("button");
