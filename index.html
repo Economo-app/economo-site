@@ -9,12 +9,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f3d2e">
 <script>window.ECONOMO_DONOS=["visualoop01@gmail.com"];</script>
-<script src="js/firebase-app-compat.js?v=2026.12.24.2127"></script>
-<script src="js/firebase-auth-compat.js?v=2026.12.24.2127"></script>
-<script src="js/firebase-firestore-compat.js?v=2026.12.24.2127"></script>
-<script src="js/economo-ia-sdk.js?v=2026.12.24.2127"></script>
-<script src="js/economo-nuvem.js?v=2026.12.24.2127"></script>
-<script src="js/economo-migra.js?v=2026.12.24.2127"></script>
+<script src="js/firebase-app-compat.js?v=2026.12.24.2143"></script>
+<script src="js/firebase-auth-compat.js?v=2026.12.24.2143"></script>
+<script src="js/firebase-firestore-compat.js?v=2026.12.24.2143"></script>
+<script src="js/economo-ia-sdk.js?v=2026.12.24.2143"></script>
+<script src="js/economo-nuvem.js?v=2026.12.24.2143"></script>
+<script src="js/economo-migra.js?v=2026.12.24.2143"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Price City</title>
 <script>try{if(localStorage.getItem("minhasCompras.tema")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
@@ -1999,7 +1999,7 @@ function renderMerc(){if(!$("#mercTable"))return;
 
 // ---------- HISTÓRICO ----------
 function renderHist(){renderCityF();return withCity(_renderHist)}
-function histDet(b,vm){const c=b.conferencia;if(!vm){vm={};const vp=vsPrev(b,sorted());for(const x of vp.itens)vm[key(x.nome)]=x}return`${c&&c.resumo?`<div class="pmeta" style="display:block">${esc(c.resumo)}</div>`:""}${b.itens.map(i=>{const bs=base(i);return`<div><span>${esc(i.nome)}<br><span class="pmeta m">${(+i.qtd).toLocaleString("pt-BR")} ${esc(i.un)} × ${brl(i.preco)} · ${brl(bs.v)}/${bs.u}</span>${(v=>v?`<br><span class="pmeta ${v.d>.05?"up":v.d<-.05?"down":""}">${pct(v.d)} vs ${brl(v.ant)} em ${v.data.slice(8)}/${v.data.slice(5,7)}</span>`:"")(vm[key(i.nome)])}</span><span class="m">${brl(i.qtd*i.preco)}</span></div>`}).join("")}<div class="row" style="border:0;margin-top:10px;flex-wrap:nowrap"><input data-mnin="${esc(b.id)}" value="${esc(b.mercado||"")}" maxlength="60" placeholder="Nome do mercado" aria-label="Nome do mercado" style="flex:1;padding:8px"><button class="btn sm ghost" data-mnsave="${esc(b.id)}">Trocar nome</button></div>${b.mOrig&&b.mOrig!==b.mercado?`<div class="pmeta" style="display:block;margin-top:4px">No cupom: ${esc(b.mOrig)}</div>`:""}<div class="row" style="border:0;margin-top:8px;flex-wrap:nowrap"><div style="flex:1;min-width:0"><span class="pmeta">Cidade da compra</span><input data-cityin="${esc(b.id)}" value="${esc(b.cidade||"")}"></div></div><div class="row" style="border:0;margin-top:10px"><button class="btn sm ghost" data-copy="${esc(b.id)}">Copiar resumo</button>${demo?"":`<button class="btn sm ghost" data-del="${esc(b.id)}">Excluir</button>`}</div>`}
+function histDet(b,vm){const c=b.conferencia;if(!vm){vm={};const vp=vsPrev(b,sorted());for(const x of vp.itens)vm[key(x.nome)]=x}return`${c&&c.resumo?`<div class="pmeta" style="display:block">${esc(c.resumo)}</div>`:""}${b.itens.map(i=>{const bs=base(i);return`<div><span>${esc(i.nome)}<br><span class="pmeta m">${(+i.qtd).toLocaleString("pt-BR")} ${esc(i.un)} × ${brl(i.preco)} · ${brl(bs.v)}/${bs.u}</span>${(v=>v?`<br><span class="pmeta ${v.d>.05?"up":v.d<-.05?"down":""}">${pct(v.d)} vs ${brl(v.ant)} em ${v.data.slice(8)}/${v.data.slice(5,7)}</span>`:"")(vm[key(i.nome)])}</span><span class="m">${brl(i.qtd*i.preco)}</span></div>`}).join("")}<div class="row" style="border:0;margin-top:10px;flex-wrap:nowrap"><input data-mnin="${esc(b.id)}" value="${esc(b.mercado||"")}" maxlength="60" placeholder="Nome do mercado" aria-label="Nome do mercado" style="flex:1;padding:8px"><button class="btn sm ghost" data-mnsave="${esc(b.id)}">Trocar nome</button></div>${b.mOrig&&b.mOrig!==b.mercado?`<div class="pmeta" style="display:block;margin-top:4px">No cupom: ${esc(b.mOrig)}</div>`:""}<div class="row" style="border:0;margin-top:8px;flex-wrap:nowrap"><div style="flex:1;min-width:0"><span class="pmeta">Cidade da compra</span><input data-cityin="${esc(b.id)}" value="${esc(cid4Rot(b.cidade,cid4Uf(b.cidade||"",b.uf)))}"></div></div><div class="row" style="border:0;margin-top:10px"><button class="btn sm ghost" data-copy="${esc(b.id)}">Copiar resumo</button>${demo?"":`<button class="btn sm ghost" data-del="${esc(b.id)}">Excluir</button>`}</div>`}
 const histAb=new Set();
 function _renderHist(){
   const q=key($("#busca").value),el=$("#hist");
@@ -2018,7 +2018,7 @@ function resumo(b){const c=b.conferencia;return`${b.mercado||"Mercado"} · ${b.d
 $("#hist").addEventListener("click",async e=>{
   const t=e.target.closest("[data-id]");if(t){const o=t.getAttribute("aria-expanded")!=="true",box=t.nextElementSibling,b=buys.find(x=>x.id===t.dataset.id);t.setAttribute("aria-expanded",o);if(o){histAb.add(t.dataset.id);if(b&&!box.innerHTML)box.innerHTML=histDet(b)}else histAb.delete(t.dataset.id);box.hidden=!o;return}
   const cp=e.target.closest("[data-copy]");if(cp){const b=buys.find(x=>x.id===cp.dataset.copy);try{await navigator.clipboard.writeText(resumo(b));cp.textContent=toast("Copiado")}catch(er){cp.textContent="Não foi possível copiar"}return}
-  const cs=e.target.closest("[data-citysave]");if(cs){const b=buys.find(x=>x.id===cs.dataset.citysave),inp=document.querySelector(`[data-cityin="${CSS.escape(cs.dataset.citysave)}"]`);if(b&&inp){const c=normCidade(inp.value);try{await put({...b,cidade:c,uf:b.uf||(c&&CIDADES.includes(c)?"MT":"")});cs.textContent="Salvo"}catch(er){cs.textContent="Não salvou"}}return}
+  const cs=e.target.closest("[data-citysave]");if(cs){const b=buys.find(x=>x.id===cs.dataset.citysave),inp=document.querySelector(`[data-cityin="${CSS.escape(cs.dataset.citysave)}"]`);if(b&&inp){const c=normCidade(inp.value);try{await put({...b,cidade:c,uf:cid4UfPk(inp)||b.uf||(c&&CIDADES.includes(c)?"MT":"")});cs.textContent="Salvo"}catch(er){cs.textContent="Não salvou"}}return}
   const d=e.target.closest("[data-del]");if(d){if(d.dataset.sure)delBuy(d.dataset.del);else{d.dataset.sure=1;d.textContent="Toque de novo para excluir"}}
 });
 $("#busca").addEventListener("input",renderHist);
@@ -2893,7 +2893,7 @@ function secao(nome){const n=" "+key(nome)+" ";if(secCache.has(n))return secCach
   secCache.set(n,r);return r}
 let oSec="";
 function aliasCom(){const a={};for(const c of mercsCom()){const l=lojaDoCom(c);if(l&&!l.suspenso)a[c.id]=l.id}return a}
-const naBusca=c=>{if(ocTudo)return true;const b=cidadePadrao();return !b||!c||key(normCidade(c))===key(b)};
+const naBusca=c=>{if(ocTudo)return true;const b=cidadePadrao();return !b||!c||key(normCidade(c))===key(b)&&cid4MesmoUf(cid4Uf(c,""),cid4UfSel())};
 function renderMercs(){const ofs=vivas().filter(o=>naBusca(o.cid)),AL=aliasCom(),sel0=$("#oMerc").value,sel=AL[sel0]||sel0,el=$("#oMercs"),mercados=globalMercsAtivos().filter(m=>naBusca(m.cidade)),cmT=mercsCom().filter(c=>naBusca(c.cidade)),cm=cmT.filter(c=>!AL[c.id]);
   setOpts($("#oMerc"),`<option value="">Todos os mercados</option>`+(mercados.length?`<optgroup label="No Price City">`+mercados.map(m=>`<option value="${esc(m.id)}"${m.id===sel?" selected":""}>${esc(m.nome)}</option>`).join("")+`</optgroup>`:"")+(cm.length?`<optgroup label="Vistos em cupons de clientes">`+cm.map(m=>`<option value="${esc(m.id)}"${m.id===sel?" selected":""}>${esc(m.nome)}</option>`).join("")+`</optgroup>`:""));
   const comHtml=cmT.length?`<div class="cfgLab" style="margin:14px 0 4px">Vistos nos cupons de clientes</div>`+cmT.map(m=>`<div class="mcard com${m.id===sel?" on":""}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start;gap:10px"><div style="min-width:0"><b style="font-size:17px">${esc(m.nome)}</b><div class="pmeta">${esc(m.cidade||"cidade não informada")} · atualizado em ${esc(m.atualizado.slice(8)+"/"+m.atualizado.slice(5,7))}</div>${(()=>{const l=lojaDoCom(m);return l?`<div class="pmeta" style="margin-top:2px"><b class="down">No Price City${l.entrega?" · faz entrega":""}</b>${zapLink(l.zap)?" · pedido vai para o WhatsApp do mercado":""}</div>`:""})()}</div><div class="chipN"><b class="m">${m.n}</b><span>${m.n===1?"preço":"preços"}</span></div></div><div class="prev">${ofertasCom().filter(o=>o.mid===m.id).sort((a,b)=>String(b.data).localeCompare(String(a.data))||a.preco-b.preco).slice(0,3).map(o=>`<div><span>${esc(o.nome)}</span><b class="m">${brl(o.preco)}</b></div>`).join("")}</div><div class="pmeta" style="margin-top:6px">Preços pagos por clientes nas compras do dia e da semana.</div><div class="row" style="margin-top:8px;gap:8px"><button class="btn sm" data-pm="${esc(m.id)}">Pedir entrega</button><button class="btn sm${m.id===sel?"":" ghost"}" data-vm="${esc(m.id)}">${m.id===sel?"Mostrando os preços":"Ver preços"}</button><a class="btn sm ghost" href="${esc(mapLink(m))}" target="_blank" rel="noopener">Ver no mapa</a></div></div>`).join(""):"";
@@ -3077,7 +3077,7 @@ const pedMercs=()=>mercados.filter(m=>!m.suspenso&&ehMercLoja(m)&&zapLink(m.zap)
 const ehCom=mid=>String(mid||"").startsWith("com:");
 // mercado visto nos cupons que já tem cadastro no Price City (mesmo CNPJ, ou nome parecido na mesma cidade)
 function lojaDoCom(c){if(!c)return null;const cn=String((comunidade.find(x=>x&&x.m===c.nome&&x.cn)||{}).cn||"").replace(/\D/g,""),k=key(c.nome),ci=key(normCidade(c.cidade||""));
-  return mercados.find(m=>!m.suspenso&&((cn&&m.cnpj&&String(m.cnpj).replace(/\D/g,"")===cn)||((!ci||!m.cidade||key(normCidade(m.cidade))===ci)&&(key(m.nome)===k||sim(m.nome,c.nome)>=.82))))||null}
+  return mercados.find(m=>!m.suspenso&&((cn&&m.cnpj&&String(m.cnpj).replace(/\D/g,"")===cn)||((!ci||!m.cidade||key(normCidade(m.cidade))===ci&&cid4MesmoUf(cid4Uf(m.cidade,""),cid4Uf(c.cidade||"","")))&&(key(m.nome)===k||sim(m.nome,c.nome)>=.82))))||null}
 const comDaLoja=m=>mercsCom().filter(c=>lojaDoCom(c)===m);
 function pedAlvo(mid){if(ehCom(mid)){const c=mercsCom().find(x=>x.id===mid),l=lojaDoCom(c);if(l&&zapLink(l.zap))return l.id}return mid}
 function pedMercado(mid){if(!mid)return null;if(ehCom(mid)){const c=mercsCom().find(x=>x.id===mid);return c?{...c,com:true,zap:((pedDados.zaps||{})[mid])||""}:null}return mercados.find(x=>x.id===mid)||null}
@@ -3693,6 +3693,82 @@ if(window.firebase){for(const k of["#cfgCart","#cartScr"]){const e=$(k);if(e)e.r
 document.addEventListener("click",e=>{if(e.target.closest("#pjToPf"))abrirPerfis(false,"pj")});
 
 
+// ---------- CIDADE (leitura): ler só os preços da cidade da pessoa e separar cidades de mesmo nome por estado ----------
+var CID4={srv:{},cb:{},er:{},ass:{},modo:"",ix:null,res:null,tem:null,sub:[],ocup:false};
+const cid4Prazo=(p,ms)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(new Error("demorou")),ms))]);
+function cid4Mudou(){}
+
+// ===== o estado junto da cidade: "Rio Branco" existe no Acre e em Mato Grosso =====
+var cid4DupM=null,cid4UfC=new Map();
+function cid4Ufs(n){if(!cid4DupM){cid4DupM=new Map();for(const u of UFL)for(const c of cidsUF(u)){const k=cidK(c),L=cid4DupM.get(k);if(L)L.push(u);else cid4DupM.set(k,[u])}}return cid4DupM.get(cidK(n))||[]}
+// estado certo de uma cidade: o que está escrito, ou o único possível. Sem certeza devolve "" (aparece nos dois, como sempre foi)
+function cid4Uf(c,uf){const k=c+"|"+(uf||"");let r=cid4UfC.get(k);if(r!==undefined)return r;const p=cidSepara(c),L=cid4Ufs(normCidade(c)||p.nome),u=String(uf||"").toUpperCase();r=p.uf&&L.includes(p.uf)?p.uf:u&&L.includes(u)?u:L.length===1?L[0]:"";if(cid4UfC.size>5000)cid4UfC.clear();cid4UfC.set(k,r);return r}
+const cid4MesmoUf=(a,b)=>!a||!b||a===b;
+const cid4Rot=(c,uf)=>c&&uf&&cid4Ufs(c).length>1?c+" - "+uf:c||"";
+function cid4UfSel(){try{if(ocCid)return cid4Uf(ocCid,ocUfSel);const pc=cidadeDoPerfil();if(pc)return cid4Uf(pc,"");const lb=[...buys].filter(b=>b.cidade).sort((a,b)=>b.data.localeCompare(a.data))[0];return lb?cid4Uf(lb.cidade,lb.uf):""}catch(e){return""}}
+const cid4UfIdx=cid=>!cid?"":key(cid)===key(cidadePadrao())?cid4UfSel():cid4Uf(cid,"");
+// o que vai junto do preço público: só quando há certeza
+function cid4Grava(x){if(!x||!x.cidade)return{};const uf=cid4Uf(x.cidOrig&&cidSepara(x.cidOrig).uf?x.cidOrig:x.cidade,x.uf);return uf?{uf}:{}}
+// estado escolhido na lista ao lado do campo da cidade
+function cid4UfPk(inp){try{const s=inp&&inp.closest(".cidPk")&&inp.closest(".cidPk").querySelector(".ufSel");return s&&CIDBR[s.value]?s.value:""}catch(e){return""}}
+function cid4TemUf(c,uf){if(cid4Ufs(c).length<2)return true;const k=key(c),ok=(n,u)=>key(normCidade(n))===k&&cid4MesmoUf(cid4Uf(n,u),uf);return buys.some(b=>b.cidade&&ok(b.cidade,b.uf))||mercados.some(m=>m.cidade&&ok(m.cidade,""))||comunidade.some(x=>x.c&&ok(x.c,x.uf))}
+
+// ===== ler só os preços da cidade da pessoa =====
+// O aparelho do dono deixa pronto um resumo por cidade em folhetos/_cp_<cidade>_<parte> e a lista das cidades em folhetos/_cp_idx.
+// Quem abre o app lê a lista (1 leitura), a sua cidade (1 ou poucas) e só as fichas que mudaram depois do resumo, ao vivo.
+// Sem resumo, com resumo de mais de 7 dias, com poucas fichas no banco, com "Tudo" escolhido ou com qualquer erro: lê tudo, como sempre foi.
+const CID4MIN=60,CID4VALE=7*864e5,CID4FOLGA=2*36e5;
+function cid4Fb(){try{return window.claude&&claude.economoNuvem&&window.firebase&&typeof firebase.firestore==="function"?firebase.firestore():null}catch(e){return null}}
+function cid4Dec(s){try{if(!s||!s.exists)return null;const r=s.data();return r&&typeof r.j==="string"?JSON.parse(r.j):r||null}catch(e){return null}}
+const cid4Hex=b=>Array.from(new Uint8Array(b),x=>("0"+x.toString(16)).slice(-2)).join("");
+const cid4Sha=async t=>cid4Hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)));
+// a ficha antiga tem o código da conta no nome: no resumo ele vai embaralhado
+const cid4H=async id=>/^[0-9a-f]{64}$/.test(id)?id:"h"+await cid4Sha(id);
+const cid4Soma=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return(h>>>0).toString(36)+t.length.toString(36)};
+function cid4Col(nome){return{onSnapshot(cb,er){CID4.cb[nome]=cb;CID4.er[nome]=er||(()=>{});setTimeout(cid4Mudou,12500);if(CID4.modo==="tudo"){cid4Tudo(nome);return}if(!CID4.dec){CID4.dec=1;setTimeout(cid4Decide,0)}}}}
+function cid4Tudo(nome){if(CID4.ass[nome]||!CID4.cb[nome])return;CID4.ass[nome]=1;dbR.collection(nome).onSnapshot(s=>{if(!(s.metadata&&s.metadata.fromCache))CID4.srv[nome]=1;CID4.cb[nome](s);cid4Mudou()},CID4.er[nome])}
+function cid4VaiTudo(){CID4.modo="tudo";for(const f of CID4.sub)try{f()}catch(e){}CID4.sub=[];CID4.res=null;cid4Tudo("precos");cid4Tudo("conferidos")}
+async function cid4Decide(){let ok=false;try{ok=await cid4Resumido()}catch(e){}if(!ok)cid4VaiTudo()}
+const cid4IxBom=x=>!!(x&&x.v===1&&x.c&&+x.docs>=CID4MIN&&Date.now()-x.em<CID4VALE&&x.em<Date.now()+864e5);
+// cidades de que a tela precisa agora (null = todas)
+function cid4Quer(){try{if(ocTudo)return null}catch(e){}const S=new Set(),p=c=>{const k=cidK(normCidade(c||""));if(k)S.add(k)};
+ for(const f of[()=>cidadeDoPerfil(),()=>ocCid,()=>cidadeF!=="__sem"&&cidadeF,()=>(meu()||{}).cidade,()=>!$("#pvScr").hidden&&pvAtual==="cidades"&&pvCid,()=>!$("#pvScr").hidden&&rcCidSel])try{p(f())}catch(e){}
+ if(!S.size)try{const lb=[...buys].filter(b=>b.cidade).sort((a,b)=>b.data.localeCompare(a.data))[0];if(lb)p(lb.cidade)}catch(e){}return[...S]}
+async function cid4Resumido(){const fs=cid4Fb();if(!fs||!uid||typeof fs.collection("precos").where!=="function")return false;
+ if(await cid4Prazo(souDonoApp(),5000)===true)return false;
+ const ix=cid4Dec(await cid4Prazo(fs.doc("folhetos/_cp_idx").get(),5000));if(!cid4IxBom(ix))return false;
+ let L=[];for(let i=0;i<30;i++){L=cid4Quer();if(L===null)return false;if(L.length)break;if(!i){try{const g=localStorage.getItem("eco.cid4.cid."+uid);if(g){L=[g];break}}catch(e){}}await new Promise(r=>setTimeout(r,200))}
+ if(!L.length)return false;CID4.ix=ix;CID4.res={precos:new Map(),conferidos:new Map()};CID4.novo={precos:new Set(),conferidos:new Set()};CID4.tem=new Set();CID4.meuH=await cid4H(uid);
+ for(const k of L)await cid4Carrega(k);CID4.modo="resumo";CID4.srv={precos:1,conferidos:1};cid4Emite();cid4Delta();setInterval(cid4Confere,1500);return true}
+async function cid4Carrega(k){if(CID4.tem.has(k))return;const o=CID4.ix.c[k];if(o){const fs=cid4Fb(),P=(await cid4Prazo(Promise.all(Array.from({length:o.p},(_,i)=>fs.doc("folhetos/_cp_"+k+"_"+i).get())),8000)).map(cid4Dec);
+  if(P.some(x=>!x||x.v!==1||x.h!==P[0].h||x.np!==o.p))throw new Error("resumo incompleto");
+  for(const x of P){for(const d of x.p||[]){const id=d._id===CID4.meuH?uid:d._id;if(!CID4.novo.precos.has(d._id)&&!CID4.novo.precos.has(id))CID4.res.precos.set(id,d)}for(const d of x.x||[])if(!CID4.novo.conferidos.has(d.id))CID4.res.conferidos.set(d.id,d)}}
+ CID4.tem.add(k);try{const m=cidK(normCidade(cidadeDoPerfil()));if(m)localStorage.setItem("eco.cid4.cid."+uid,m)}catch(e){}}
+function cid4Emite(){if(CID4.modo!=="resumo"||!CID4.res)return;for(const n of["conferidos","precos"])if(CID4.cb[n])CID4.cb[n]({docs:[...CID4.res[n]].map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});cid4Mudou()}
+// fichas gravadas depois do resumo, ao vivo (o banco cobra só as que mudaram)
+function cid4Delta(){const fs=cid4Fb(),de=CID4.ix.em-CID4FOLGA;for(const n of["precos","conferidos"])try{CID4.sub.push(fs.collection(n).where("t",">",de).onSnapshot(async q=>{const M=typeof q.docChanges==="function"?q.docChanges():q.docs.map(d=>({type:"added",doc:d}));if(!M.length)return;
+  for(const c of M){const id=c.doc.id,h=n==="precos"?await cid4H(id):id;if(CID4.modo!=="resumo")return;const R=CID4.res[n];R.delete(h);R.delete(id);CID4.novo[n].add(h);CID4.novo[n].add(id);if(c.type!=="removed"){const d=cid4Dec({exists:true,data:()=>c.doc.data()});if(d)R.set(id,d)}}cid4Emite()},()=>{if(CID4.modo==="resumo")cid4VaiTudo()}))}catch(e){cid4VaiTudo();return}}
+// trocou de cidade: busca a que falta; escolheu "Tudo": passa a ler todas
+async function cid4Confere(){if(CID4.modo!=="resumo"||CID4.ocup)return;const L=cid4Quer();if(L===null){cid4VaiTudo();return}const f=L.filter(k=>!CID4.tem.has(k));if(!f.length)return;CID4.ocup=true;try{for(const k of f)await cid4Carrega(k);cid4Emite();cid4Refaz()}catch(e){cid4VaiTudo()}finally{CID4.ocup=false}}
+// a cidade nova chegou depois da tela pronta: mostra os preços dela
+function cid4Refaz(){if(toqAtivo){toqAdia("cid4r",cid4Refaz);return}try{if(tabVis("ofertas"))renderOfertasTudo();if(!$("#pvScr").hidden&&(pvAtual==="cidades"||pvAtual==="receitas"))pvRender()}catch(e){console.error(e)}}
+const cid4Cidades=()=>CID4.modo==="resumo"&&CID4.ix?Object.values(CID4.ix.c).filter(x=>x.q>0).map(x=>x.n):[];
+
+// ===== o aparelho do dono monta o resumo por cidade ao abrir o app =====
+async function cid4Dono(){if(CID4.don||demo)return;CID4.don=true;try{if(!cid4Fb()||(await souDonoApp())!==true||!dbR||!uid||!CID4.srv.precos||!CID4.srv.conferidos)return;await cid4PubPrecos()}catch(e){console.error(e)}finally{CID4.don=false}}
+setTimeout(cid4Dono,12000);setTimeout(cid4Dono,60000);setInterval(cid4Dono,1800000);
+const cid4Conf=x=>({id:x.id,merc:x.merc,cid:x.cid,uf:x.uf||"",data:x.data,nome:x.nome,preco:x.preco});
+async function cid4PubPrecos(){const em=Date.now(),lim=addDays(today(),-61),C={},poe=n=>C[cidK(n)]??={n,q:0,d:[],x:[]},velho=cid4Dec(await cid4Fb().doc("folhetos/_cp_idx").get()),tot0=comPrecos.length+comConf.length,ix={v:1,em,docs:tot0,c:{}};
+ if(tot0>=CID4MIN){for(const d of comPrecos){const o={},ks=new Map();for(const[k,v]of Object.entries(d)){if(!k.startsWith("p_")||!v||!Array.isArray(v.compras))continue;const cs=v.compras.map(c=>c&&String(c.d||"")>=lim?pmAplica(d._id,k,c):null).filter(Boolean);if(!cs.length)continue;o[k]={atualizado:v.atualizado||"",compras:cs};for(const c of cs){const n=normCidade(c.c);if(n)ks.set(cidK(n),[n,(ks.get(cidK(n))||[0,0])[1]+1])}}
+   if(ks.size){o._id=await cid4H(d._id);for(const[n,q]of ks.values()){const z=poe(n);z.d.push(o);z.q+=q}}}/* quem comprou em várias cidades entra em cada uma */
+  for(const x of comConf){const n=normCidade(x.cid||"");if(!n||!x.id||String(x.data||"")<lim)continue;const z=poe(n);z.x.push(cid4Conf(x));z.q++}}
+ const escreve=async(k,i,o)=>dbR.doc("folhetos/_cp_"+k+"_"+i).set(o);let mudou=false;
+ for(const[k,z]of Object.entries(C)){const t=JSON.stringify([z.d,z.x]),h=cid4Soma(t),ant=(velho&&velho.c||{})[k],PT=[{p:[],x:[]}];let tam=0;for(const[cp,L]of[["p",z.d],["x",z.x]])for(const d of L){const n=JSON.stringify(d).length;if(tam+n>600000&&tam){PT.push({p:[],x:[]});tam=0}PT[PT.length-1][cp].push(d);tam+=n}
+  ix.c[k]={n:z.n,p:PT.length,q:z.q,h};if(ant&&ant.h===h&&ant.p===PT.length)continue;mudou=true;for(let i=0;i<PT.length;i++)await escreve(k,i,{v:1,h,np:PT.length,...PT[i]});for(let i=PT.length;ant&&i<ant.p;i++)await escreve(k,i,{v:1,h:"",np:0,p:[],x:[]})}
+ for(const[k,a]of Object.entries(velho&&velho.c||{}))if(!ix.c[k]){mudou=true;for(let i=0;i<a.p;i++)await escreve(k,i,{v:1,h:"",np:0,p:[],x:[]})}
+ if(mudou||!velho||em-velho.em>6*36e5||velho.docs!==tot0)await dbR.doc("folhetos/_cp_idx").set(ix)}
+// ---------- fim da CIDADE (leitura) ----------
+
 // ---------- TUTORIAL DESLIZANTE ----------
 const IC={
  boas:'<path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>',
@@ -3744,18 +3820,18 @@ const SRC={pub:"preço publicado",meu:"seu cupom",com:"cupom da comunidade"};
 function sizeOf(n){const T=tamProd(n);return T.v>0?{v:T.v,u:T.u}:null}
 function unitP(e){const u=(e.un||"UN").toUpperCase();if(u==="KG")return{v:+e.preco,u:"kg"};if(u==="L")return{v:+e.preco,u:"L"};
   if(e.cont&&e.contUn){const b=base(e);if(b.u!=="un")return b}const s=sizeOf(e.nome);return s&&s.v>0?{v:+e.preco/s.v,u:s.u}:null}
-function priceIndex(cid){const lim=addDays(today(),-60),idx={},put=(nome,mcid,e)=>{if(!(+e.preco>=.05)||!e.nome)return;const k=mkKey(nome,mcid);if(cid&&key(normCidade(mcid))!==key(cid))return;
+function priceIndex(cid,ufA){if(ufA===undefined)ufA=cid4UfIdx(cid);const lim=addDays(today(),-60),idx={},put=(nome,mcid,e)=>{if(!(+e.preco>=.05)||!e.nome)return;const k=mkKey(nome,mcid);if(cid&&(key(normCidade(mcid))!==key(cid)||!cid4MesmoUf(cid4Uf(mcid,e.uf),ufA)))return;
     const m=idx[k]??={k,nome,cid:normCidade(mcid),itens:{}},pk=toks(e.nome).join(" "),old=m.itens[pk];
     /*A03c*/if(!old||(!old.promo&&e.data>old.data))m.itens[pk]={...e}};/* vale o preço mais novo; promoção publicada e dentro da validade fica */
   for(const o of vivas())if(o.promo||!o.atu||o.atu>=lim)put(o.merc,o.cid,{nome:o.nome,preco:+o.preco,un:o.un||"UN",src:"pub",data:o.atu||lim,promo:!!o.promo,mid:o.mid});
-  for(const b of buys)if(b.data>=lim&&b.cidade)for(const it of b.itens)put(b.mercado||"Mercado",b.cidade,{nome:it.nome,preco:+it.preco,un:it.un,cont:it.cont,contUn:it.contUn,src:"meu",data:b.data});
-  for(const c of comunidade)if(c.d>=lim&&c.c)for(const it of c.i||[])put(c.m,c.c,{nome:it.n,preco:+it.p,un:it.u||"UN",cont:it.ct,contUn:it.cu,src:"com",data:c.d});
+  for(const b of buys)if(b.data>=lim&&b.cidade)for(const it of b.itens)put(b.mercado||"Mercado",b.cidade,{nome:it.nome,preco:+it.preco,un:it.un,cont:it.cont,contUn:it.contUn,src:"meu",data:b.data,uf:b.uf||""});
+  for(const c of comunidade)if(c.d>=lim&&c.c)for(const it of c.i||[])put(c.m,c.c,{nome:it.n,preco:+it.p,un:it.u||"UN",cont:it.ct,contUn:it.cu,src:"com",data:c.d,uf:c.uf||""});
   /*A14-23*/const G={},kG=e=>prodTk(e.nome).w.slice().sort().join(" ")+"|"+tamE(e);for(const m of Object.values(idx))for(const e of Object.values(m.itens))(G[kG(e)]??=[]).push(+e.preco);for(const k in G)G[k].sort((a,b)=>a-b);
   const absurdo=e=>{const v=G[kG(e)],p=+e.preco,md=v[v.length>>1];return v.length>=3&&e.src!=="meu"&&(p<md*.4||p>md*2.5)};/* o preço continua guardado; só não entra na comparação */
   for(const m of Object.values(idx))m.lista=Object.values(m.itens).filter(e=>!absurdo(e));return idx}
 function matchPrice(m,nome,tam){let best=null;const A=tamProd(nome);for(const e of m.lista){const te=tamE(e);if(tam&&te!==tam)continue;const kg=A.v>0&&A.c===1&&te===(A.u==="kg"?"kg":"l"),sc=casa(kg?A.resto:nome,e.nome,te);/* "tomate 2kg" x preço por kg */
   if(sc>=.75&&(!best||sc>best.sc+.01||(Math.abs(sc-best.sc)<=.01&&e.preco<best.preco)))best={...e,sc,...(kg?{f:A.v}:{})}}return best}
-const cidadesPreco=()=>[...new Set([...buys.map(b=>b.cidade),...mercados.map(m=>normCidade(m.cidade)),...comunidade.map(c=>c.c)].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+const cidadesPreco=()=>[...new Set([...buys.map(b=>b.cidade),...mercados.map(m=>normCidade(m.cidade)),...comunidade.map(c=>c.c),...cid4Cidades()].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
 function cidadeCad(){const p=cidSepara(cidadeDoPerfil()),f=p.nome?cidAcha(p.nome,p.uf):null;return f?{c:f.nome,uf:f.uf}:p.nome?{c:normCidade(p.nome),uf:p.uf}:null}
 function ocCarrega(){const v=lsGet("ocCidBusca",null);ocTudo=!!(v&&v.tudo);if(v&&v.c){ocCid=v.c;ocUfSel=v.uf||""}else{ocCid=null;ocUfSel=""}}
 let ocUfSel="";var ocTudo=false;
@@ -3772,8 +3848,8 @@ function ondeComprar(cid){const{L,de}=listaAlvo(),ms=Object.values(priceIndex(ci
     const usaA=I.some(k=>A.p[k]&&(!B.p[k]||A.p[k].v<=B.p[k].v)),usaB=I.some(k=>B.p[k]&&(!A.p[k]||B.p[k].v<A.p[k].v));
     if(usaA&&usaB&&eco>=1&&(!split||eco>split.eco))split={A,B,I,cS,cP,eco}}
   return{L,de,P,best,split}}
-function renderObBar(){const cs=cidadesPreco(),cid=cidadePadrao(),pc=cidadeCad();let uf=ocCid?(ocUfSel||cidUfDe(cid)):(pc&&pc.uf)||cidUfDe(cid)||"MT";if(!CIDBR[uf])uf="MT";
-  const L=cidsUF(uf),com=L.filter(c=>cs.includes(c)),outras=L.filter(c=>!cs.includes(c));
+function renderObBar(){cid4Confere();const cs=cidadesPreco(),cid=cidadePadrao(),pc=cidadeCad();let uf=ocCid?(ocUfSel||cidUfDe(cid)):(pc&&pc.uf)||cidUfDe(cid)||"MT";if(!CIDBR[uf])uf="MT";
+  const L=cidsUF(uf),com=L.filter(c=>cs.includes(c)&&cid4TemUf(c,uf)),outras=L.filter(c=>!com.includes(c));
   if(ocTudo){setOpts($("#ocUf"),`<option value="__tudo" selected>Tudo</option>`+ufOpts(UFL,""));setOpts($("#ocCid"),`<option value="">Todas as cidades</option>`);$("#ocCid").disabled=true;
    $("#obInfo").innerHTML=`<span>Mostrando mercados, ofertas e cupons de todas as cidades. “Onde comprar a sua lista” usa ${pc&&pc.c?esc(pc.c):"a sua cidade"}.</span>${pc&&pc.c?`<button class="lnk" id="obVolta" type="button">Voltar para ${esc(pc.c)}</button>`:""}`;return}
   $("#ocCid").disabled=false;setOpts($("#ocUf"),`<option value="__tudo">Tudo</option>`+ufOpts(UFL,uf),uf);setOpts($("#ocCid"),(cid&&!L.includes(cid)?`<option value="${esc(cid)}">${esc(cid)}</option>`:"")+(com.length?`<optgroup label="Com preços no Price City">${cidOpts(com,cid)}</optgroup><optgroup label="Outras cidades">${cidOpts(outras,cid)}</optgroup>`:cidOpts(L,cid)),cid);
@@ -3824,21 +3900,21 @@ function compartDecide(){const mine=pid,rf=()=>db.doc(PL("config")+"/compartilha
   if(comDoc.on===false){if(!buysOk)return;const lim=addDays(today(),-61),d={on:true,auto:2,desde:new Date().toISOString(),fora:[...buys.filter(b=>String(b.data||"")>=lim),...(pends||[])].map(x=>x.id)};rf().set(d).then(()=>{if(mine!==pid)return;comDoc=d;compart=true;publica()}).catch(()=>{});return}
   comDoc={on:true,auto:2};rf().set(comDoc).catch(()=>{});compart=true;publica()}
 function minhasComprasParaComunidade(){const lim=addDays(today(),-60);
-  const cs=sorted().filter(b=>b.data>=lim&&podeCompart(b)&&!FARM_M.test(String(nomeDe(b)||b.mercado||""))).map(b=>({m:String(nomeDe(b)||b.mercado||"Mercado").slice(0,40),c:normCidade(b.cidade)||cidadeProvavel(b.mercado,1),cn:(x=>x.length===14?x:"")(String(b.cnpj||"").replace(/\D/g,"")),d:b.data,...(b.semCupom?{s:1}:{}),i:itensCom(b.itens||[])})).filter(x=>x.c&&x.i.length).slice(-40);
-  const ps=(pends||[]).filter(p=>p&&p.mercado&&podeCompart(p)&&!FARM_M.test(p.mercado)&&String(p.data||"")>=lim&&Array.isArray(p.itens)).map(p=>({m:String(p.mercado).slice(0,40),c:normCidade(p.cidade||"")||cidadeProvavel(p.mercado,1),cn:"",d:String(p.data).slice(0,10),s:1,i:itensCom(p.itens)})).filter(x=>x.c&&x.i.length).slice(-10);
+  const cs=sorted().filter(b=>b.data>=lim&&podeCompart(b)&&!FARM_M.test(String(nomeDe(b)||b.mercado||""))).map(b=>({m:String(nomeDe(b)||b.mercado||"Mercado").slice(0,40),c:normCidade(b.cidade)||cidadeProvavel(b.mercado,1),...cid4Grava(b),cn:(x=>x.length===14?x:"")(String(b.cnpj||"").replace(/\D/g,"")),d:b.data,...(b.semCupom?{s:1}:{}),i:itensCom(b.itens||[])})).filter(x=>x.c&&x.i.length).slice(-40);
+  const ps=(pends||[]).filter(p=>p&&p.mercado&&podeCompart(p)&&!FARM_M.test(p.mercado)&&String(p.data||"")>=lim&&Array.isArray(p.itens)).map(p=>({m:String(p.mercado).slice(0,40),c:normCidade(p.cidade||"")||cidadeProvavel(p.mercado,1),...cid4Grava(p),cn:"",d:String(p.data).slice(0,10),s:1,i:itensCom(p.itens)})).filter(x=>x.c&&x.i.length).slice(-10);
   return cs.concat(ps)}
 async function publicarComunidade(){if(!on()||!uid)return;const ref=db.doc("precos/"+uid),k="p_"+pid;let cur={};try{const s=await ref.get();if(s.exists)cur={...mut(s.data())}}catch(e){return}
   let ehPJ=false;try{ehPJ=tipoDoPerf(perfAtual())==="pj"}catch(e){}const novo=compart&&!ehPJ?{atualizado:today(),compras:minhasComprasParaComunidade()}:{atualizado:today(),compras:[]},velho=cur[k];
   if(!velho&&!novo.compras.length)return;
-  if(velho&&JSON.stringify(velho.compras||[])===JSON.stringify(novo.compras)&&(velho.atualizado===today()||!novo.compras.length))return;
+  if(velho&&JSON.stringify(velho.compras||[])===JSON.stringify(novo.compras)&&(String(velho.atualizado||"")>addDays(today(),-7)||!novo.compras.length))return;
   // grava só a parte deste perfil: outro perfil (ou outro aparelho) publicando ao mesmo tempo não perde a parte dele
   if(typeof ref.update==="function"&&Object.keys(cur).length){try{await ref.update({[k]:novo});return}catch(e){}}
   try{const s2=await ref.get();if(s2.exists)cur={...mut(s2.data())}}catch(e){return}cur[k]=novo;await ref.set(cur)}
 function saveCompart(){if(demo)return;comAviso=false;renderComAviso();if(on())db.doc(PL("config")+"/compartilhar").set({on:compart,avisado:true}).catch(()=>{});else lsSet(LSC,{on:compart});publicarComunidade().catch(()=>{})}
 let comCache=null;
 function ofertasCom(){if(comCache)return comCache.ofs;const by=new Map();
-  for(const c of comunidade){if(!c||!c.m)continue;const mk=key(c.m)+"|"+key(c.c||"");for(const it of c.i||[]){if(!it||!it.n||!(+it.p>0))continue;const k=mk+"|"+key(it.n),o=by.get(k);
-    if(!o||String(c.d)>String(o.data))by.set(k,{nome:String(it.n).slice(0,70),preco:+it.p,un:it.u||"UN",cont:+it.ct||0,contUn:it.cu||"",merc:String(c.m).slice(0,40),cid:c.c||"",data:c.d,mid:"com:"+mk,com:true,fonte:c.s?"compra":"cupom",promo:false})}}
+  for(const c of comunidade){if(!c||!c.m)continue;const ufc=cid4Uf(c.c||"",c.uf),mk=key(c.m)+"|"+key(cid4Rot(c.c,ufc));for(const it of c.i||[]){if(!it||!it.n||!(+it.p>0))continue;const k=mk+"|"+key(it.n),o=by.get(k);
+    if(!o||String(c.d)>String(o.data))by.set(k,{nome:String(it.n).slice(0,70),preco:+it.p,un:it.u||"UN",cont:+it.ct||0,contUn:it.cu||"",merc:String(c.m).slice(0,40),cid:cid4Rot(c.c,ufc),data:c.d,mid:"com:"+mk,com:true,fonte:c.s?"compra":"cupom",promo:false})}}
   const ofs=[...by.values()],mm=new Map();for(const o of ofs){const x=mm.get(o.mid)||{id:o.mid,nome:o.merc,cidade:o.cid,n:0,atualizado:""};x.n++;if(String(o.data)>x.atualizado)x.atualizado=String(o.data);mm.set(o.mid,x)}
   comCache={ofs,mercs:[...mm.values()].sort((a,b)=>b.atualizado.localeCompare(a.atualizado)||b.n-a.n)};return ofs}
 function mercsCom(){ofertasCom();return comCache.mercs}
@@ -4119,7 +4195,7 @@ $("#pinFid").addEventListener("click",async()=>{if(!perfAlvo)return;$("#pinErr")
 $("#perfGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;setTimeout(()=>{try{const v=fidPode&&perfAlvo&&perfAlvo.id===b.dataset.pf&&fidTem(perfAlvo.id)&&!$("#pinForm").hidden;const f=$("#pinFid");f.hidden=!v;if(v){f.textContent="Entrar com "+FIDNOME;f.click()}}catch(er){}},0)});
 setInterval(()=>{try{if(!$("#cfgScr").hidden)fidAtualiza()}catch(e){}},1500);
 // ---------- PAINEL DO DESENVOLVEDOR ----------
-const APPV="2026.12.24.2127";
+const APPV="2026.12.24.2143";
 $("#devForgot").addEventListener("click",async()=>{$("#devErr").textContent="";if(typeof window.economoConfirmarConta==="function"){const r=await window.economoConfirmarConta();if(r!==true){if(r)$("#devErr").textContent=r;return}}$("#devForm").dataset.novo="1";$("#devPinL").textContent="Crie o PIN novo do desenvolvedor (4 a 6 números)";$("#devPin").value="";$("#devPin").focus()});
 const NOVIDADES=[["11/12","Entrada separada: pessoa física ou estabelecimento, cada um com seus perfis e PIN"],["11/12","Área do estabelecimento: painel, produtos, promoções, folheto com fotos e loja"],["11/12","Tela Hoje, onde comprar mais barato, preços da comunidade, despensa, avisos de preço, trocas e retrato do mês"],["11/12","Vale-alimentação, extrato da conta corrente com cruzamento, cidade da compra"],["11/12","Renda, fatura, reserva de emergência, perfis com PIN, pedido de entrega pelo WhatsApp"]];
 let devOk=false,devUsers=[];
@@ -4592,7 +4668,7 @@ function pendPut(p){if(on()){otmS(PL("pendentes")+"/"+p.id,p);}if(on())db.doc(PL
 function pendDel(id){if(pendSel===id)pendSel=null;if(on()){otmS(PL("pendentes")+"/"+id,null);db.doc(PL("pendentes")+"/"+id).delete().catch(()=>{})}else{pends=pends.filter(x=>x.id!==id);if(!demo)lsSet(LSPD,pends);renderPends()}renderPendSel()}
 function pendTit(p){return`${p.mercado||"Compra"} · ${dbr(p.data).slice(0,5)} · ${p.itens.length} ite${p.itens.length===1?"m":"ns"} · ${brl(p.total||0)}`}
 function renderPends(){if(toqAtivo){toqAdia("renderPends",renderPends);return}const L=[...pends].sort((a,b)=>String(b.criado).localeCompare(String(a.criado)));
-  $("#pendBox").hidden=!L.length;$("#pendList").innerHTML=L.map(p=>`<div class="pendR${p.id===pendSel?" sel":""}"><div><b>${esc(p.mercado||"Compra no mercado")}</b><span class="pmeta" style="display:block">concluída em ${esc(dbr(p.data))} · ${p.itens.length} ite${p.itens.length===1?"m":"ns"} · ${brl(p.total||0)}</span><label class="l" style="margin-top:6px">Cidade do mercado</label><input data-pdcid="${esc(p.id)}" value="${esc(p.cidade||cidadeProvavel(p.mercado)||"")}"></div><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-pdconf="${esc(p.id)}">${p.id===pendSel?"Conferindo esta":"Conferir cupom agora"}</button><button class="btn sm ghost" data-pdsem="${esc(p.id)}">Salvar sem cupom</button><button class="x" data-pddel="${esc(p.id)}" aria-label="Apagar">×</button></div></div>`).join("");
+  $("#pendBox").hidden=!L.length;$("#pendList").innerHTML=L.map(p=>`<div class="pendR${p.id===pendSel?" sel":""}"><div><b>${esc(p.mercado||"Compra no mercado")}</b><span class="pmeta" style="display:block">concluída em ${esc(dbr(p.data))} · ${p.itens.length} ite${p.itens.length===1?"m":"ns"} · ${brl(p.total||0)}</span><label class="l" style="margin-top:6px">Cidade do mercado</label><input data-pdcid="${esc(p.id)}" value="${esc(p.cidade?cid4Rot(p.cidade,cid4Uf(p.cidade,p.uf)):cidadeProvavel(p.mercado)||"")}"></div><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-pdconf="${esc(p.id)}">${p.id===pendSel?"Conferindo esta":"Conferir cupom agora"}</button><button class="btn sm ghost" data-pdsem="${esc(p.id)}">Salvar sem cupom</button><button class="x" data-pddel="${esc(p.id)}" aria-label="Apagar">×</button></div></div>`).join("");
   const n=L.length;$("#hjPend").hidden=!n;if(n)$("#hjPendT").textContent=n===1?`Sua compra ${L[0].mercado?"no "+L[0].mercado+" ":""}está aguardando o cupom.`:`${pl(n,"compra","compras")} estão aguardando o cupom.`;renderPendSel()}
 function renderPendSel(){const p=pendSel&&pends.find(x=>x.id===pendSel);$("#pendSelInfo").hidden=!p;if(p)$("#pendSelT").textContent="Conferindo: "+pendTit(p);
   if(!$("#tab-escanear").hidden){const nr=baseItensReal().length,sg=$("#segScan");sg.hidden=!nr;if(!nr)scanAvulso=false;for(const x of sg.children)x.setAttribute("aria-pressed",(x.dataset.sm==="avulso")===scanAvulso);$("#pendSelInfo").hidden=$("#pendSelInfo").hidden||scanAvulso;const n=baseItens().length;$("#scanHint").textContent=n?`Fotografe o cupom: o app confere os ${pl(n,"item","itens")} ${p?"da compra concluída":"do carrinho"} contra o que foi cobrado.`:scanAvulso?"Cupom avulso: o app lê o cupom e salva como uma compra separada. O carrinho continua como está.":"Fotografe o cupom inteiro, reto e bem iluminado. O app lê o QR Code e os itens, e você confere antes de salvar."}}
@@ -4602,7 +4678,7 @@ $("#cartFim").addEventListener("click",()=>{if(!cart.length){toast("O carrinho e
 $("#fimX").addEventListener("click",()=>{$("#fimBox").hidden=true});
 var fimCidMan=false,fimMUlt="";$("#fimCid").addEventListener("change",()=>{fimCidMan=true});
 $("#fimMerc").addEventListener("change",()=>{const m=$("#fimMerc").value;if(m===fimMUlt||fimCidMan)return;fimMUlt=m;const c=cidadeProvavel(m);if(c)$("#fimCid").value=c});
-$("#fimOk").addEventListener("click",async()=>{if(!cart.length)return;const fc=normCidade($("#fimCid").value||"");if(!fc){$("#fimErr").textContent="Escolha o estado e a cidade do mercado.";return}$("#fimErr").textContent="";const p={id:uidGen("pd"),data:today(),mercado:$("#fimMerc").value.trim().slice(0,40),cidade:fc,uf:(cidAcha(fc,cidUfPadrao())||{}).uf||"",itens:cart.map(i=>({id:i.id,nome:i.nome,qtd:+i.qtd||1,un:i.un||"UN",preco:+i.preco||0,cont:+i.cont||0,contUn:i.contUn||""})),total:+cartTotal().toFixed(2),criado:new Date().toISOString()};
+$("#fimOk").addEventListener("click",async()=>{if(!cart.length)return;const fc=normCidade($("#fimCid").value||"");if(!fc){$("#fimErr").textContent="Escolha o estado e a cidade do mercado.";return}$("#fimErr").textContent="";const p={id:uidGen("pd"),data:today(),mercado:$("#fimMerc").value.trim().slice(0,40),cidade:fc,uf:cid4UfPk($("#fimCid"))||(cidAcha(fc,cidUfPadrao())||{}).uf||"",itens:cart.map(i=>({id:i.id,nome:i.nome,qtd:+i.qtd||1,un:i.un||"UN",preco:+i.preco||0,cont:+i.cont||0,contUn:i.contUn||""})),total:+cartTotal().toFixed(2),criado:new Date().toISOString()};
   $("#fimOk").disabled=true;try{pendPut(p);await cartClear();$("#fimBox").hidden=true;$("#fimMerc").value="";toast("Compra concluída. Quando o cupom chegar, confira em Escanear.")}catch(e){$("#fimErr").textContent="Não consegui concluir. Tente de novo."}finally{$("#fimOk").disabled=false}});
 document.addEventListener("click",async e=>{
   const cf=e.target.closest("[data-pdconf]");if(cf){pendSel=cf.dataset.pdconf;renderPends();if($("#tab-escanear").hidden)go("escanear");renderPendSel();$("#pendSelInfo").scrollIntoView({behavior:"smooth",block:"center"});return}
@@ -4630,7 +4706,7 @@ document.addEventListener("click",async e=>{const c=e.target.closest("[data-ldcp
   const o=e.target.closest("[data-ldok]");if(o){const id=o.dataset.ldok,st={...(devLeads[id]||{})};st.ok=!st.ok;st.em=today();devLeads={...devLeads,[id]:st};renderLeads();try{await db.doc("admin/leads").set(devLeads)}catch(er){$("#devErr").textContent="Não consegui salvar: "+er.message}}});
 // estabelecimento: importar o que os clientes já mandaram
 function comDoMeu(){const m=meu();if(!m)return null;const cn=String(m.cnpj||"").replace(/\D/g,""),k=key(m.nome),cid=key(normCidade(m.cidade||""));
-  const its=ofertasCom().filter(o=>{const mm=comunidade.find(c=>c&&c.m===o.merc);const ocn=mm?String(mm.cn||"").replace(/\D/g,""):"";return(cn&&ocn&&ocn===cn)||((!cid||!o.cid||key(normCidade(o.cid))===cid)&&(key(o.merc)===k||sim(o.merc,m.nome)>=.82))});
+  const its=ofertasCom().filter(o=>{const mm=comunidade.find(c=>c&&c.m===o.merc);const ocn=mm?String(mm.cn||"").replace(/\D/g,""):"";return(cn&&ocn&&ocn===cn)||((!cid||!o.cid||key(normCidade(o.cid))===cid&&cid4MesmoUf(cid4Uf(o.cid,""),cid4Uf(m.cidade||"","")))&&(key(o.merc)===k||sim(o.merc,m.nome)>=.82))});
   return its.length?its:null}
 function renderPjCom(){const el=$("#pjComSug");if(!el)return;const its=demo?null:comDoMeu(),ps=pjProdutos();const novos=its?its.filter(o=>achaExistente(ps,o.nome,o.un)<0):[];
   el.hidden=!(its&&novos.length);if(el.hidden)return;$("#pjComT").textContent=`Clientes já enviaram ${its.length} preço${its.length>1?"s":""} do seu mercado pelos cupons, ${novos.length} de produtos que você ainda não cadastrou.`}
@@ -4825,10 +4901,10 @@ async function carregarCadastros(){try{const s=await db.collection("cadastros").
 function waLink(z){const d=zapDig(z);return d.length>=10?"https://wa.me/55"+d:""}
 function assinarPublico(){if(pubOk||!dbR)return;pubOk=true;assinarDiretorio();
   dbR.collection("mercados").onSnapshot(s=>{rawMerc={};for(const d of s.docs)rawMerc[d.id]=mut(d.data());for(const[u,o]of Object.entries(MERP)){const srv=rawMerc[u];if(Date.now()-o.t>10000||(o.v===null?!srv:(srv&&JSON.stringify(srv)===JSON.stringify(o.v)))){delete MERP[u];continue}if(o.v)rawMerc[u]=o.v;else delete rawMerc[u]}const out=mercDeRaw();if(typeof renderDev==="function")renderDev();setv("mercados",out);if(!s.metadata?.fromCache){mercOk=true;limparOrfaos()}},()=>{});
-  dbR.collection("precos").onSnapshot(s=>{comPrecos=s.docs.map(d=>({...mut(d.data()),_id:d.id})).filter(x=>x&&!x.bloqueado);comJunta()},()=>{});
+  cid4Col("precos").onSnapshot(s=>{comPrecos=s.docs.map(d=>({...mut(d.data()),_id:d.id})).filter(x=>x&&!x.bloqueado);comJunta()},()=>{});
    const nmBusca2=()=>{try{dbR.doc("folhetos/_nomesMerc").get().then(s=>{const m=(s&&s.exists&&(mut(s.data())||{}).m)||{};if(JSON.stringify(m)!==JSON.stringify(NMDEV)){NMDEV=m;nmMudou()}}).catch(()=>{})}catch(e){}};nmBusca2();
    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")nmBusca2()});setInterval(()=>{if(document.visibilityState==="visible")nmBusca2()},180000);
-   dbR.collection("conferidos").onSnapshot(s=>{comConf=s.docs.map(d=>mut(d.data())).filter(x=>x&&x.nome&&+x.preco>0);comJunta()},()=>{});
+   cid4Col("conferidos").onSnapshot(s=>{comConf=s.docs.map(d=>mut(d.data())).filter(x=>x&&x.nome&&+x.preco>0);comJunta()},()=>{});
 }
 /*A14-32*/
 // não conseguiu ler: para aqui e oferece tentar de novo. Nunca trata a pessoa como conta nova.
@@ -4901,7 +4977,7 @@ function rkCidade(){const cc=cidadeDoPerfil();if(cc){const n=cc.split(" - ")[0];
  for(const b of buys||[])add(b.cidade);const eu=comPerfis.find(x=>(x.u===uid||x.u===window.__ecoMeuPreco)&&x.p==="p_"+pid);if(eu)for(const c of eu.c)add(c.c);
  const k=Object.entries(cont).sort((a,b)=>b[1]-a[1])[0];if(!k)return null;
  const nome=[...(buys||[]).map(b=>b.cidade),...(eu?eu.c.map(c=>c.c):[])].map(c=>String(c||"").split(" - ")[0]).find(c=>key(c)===k[0]);return{k:k[0],nome:nome||k[0]}}
-function rkCalc(){const cid=rkCidade();if(!cid)return null;const lim=addDays(today(),-30),naCid=c=>c&&c.d>=lim&&key(String(c.c||"").split(" - ")[0])===cid.k;
+function rkCalc(){const cid=rkCidade();if(!cid)return null;const lim=addDays(today(),-30),naCid=c=>c&&c.d>=lim&&key(String(c.c||"").split(" - ")[0])===cid.k&&cid4MesmoUf(cid4Uf(c.c||"",c.uf),cid4Uf(cidadeDoPerfil(),""));
  const L=comPerfis.map(x=>({eu:(x.u===uid||x.u===window.__ecoMeuPreco)&&x.p==="p_"+pid,pt:rkPts(x.c.filter(naCid)),lv:rkNivel(rkPts(x.c))})).filter(x=>x.pt>0||x.eu);
  let eu=L.find(x=>x.eu),fora=false;
  if(!eu){const mine=(buys||[]).filter(b=>b.data>=lim&&key(String(b.cidade||"").split(" - ")[0])===cid.k).map(b=>({s:b.semCupom?1:0,i:b.itens||[]}));eu={eu:true,pt:rkPts(mine)};L.push(eu);fora=true}
@@ -5016,8 +5092,8 @@ document.addEventListener("click",async e=>{const bt=e.target.closest("[data-mns
  try{for(const x of alvo)await put({...x,mercado:n,mOrig:x.mOrig||x.mercado,mNome:1});toast(alvo.length>1?`Nome trocado em ${alvo.length} compras.`:"Nome trocado.")}catch(er){toast("Não consegui salvar. Tente de novo.")}bt.disabled=false});
 
 document.addEventListener("change",async e=>{const t=e.target;if(!t||t.tagName!=="INPUT")return;
- if(t.dataset.pdcid){const p=pends.find(x=>x.id===t.dataset.pdcid);const c=normCidade(t.value||"");if(!p||!c||c===p.cidade)return;pendPut({...p,cidade:c,uf:(cidAcha(c,cidUfPadrao())||{}).uf||""});setTimeout(pendPub,600);toast("Cidade salva: "+c);return}
- if(t.dataset.cityin){const b=buys.find(x=>x.id===t.dataset.cityin);const c=normCidade(t.value||"");if(!b||!c||c===b.cidade)return;try{await put({...b,cidade:c,uf:(cidAcha(c,cidUfPadrao())||{}).uf||b.uf||""});toast("Cidade salva: "+c)}catch(er){toast("Não salvou. Tente de novo.")}}},true);
+ if(t.dataset.pdcid){const p=pends.find(x=>x.id===t.dataset.pdcid);const c=normCidade(t.value||"");if(!p||!c||c===p.cidade&&(!cid4UfPk(t)||cid4UfPk(t)===p.uf))return;pendPut({...p,cidade:c,uf:cid4UfPk(t)||(cidAcha(c,cidUfPadrao())||{}).uf||""});setTimeout(pendPub,600);toast("Cidade salva: "+c);return}
+ if(t.dataset.cityin){const b=buys.find(x=>x.id===t.dataset.cityin);const c=normCidade(t.value||"");if(!b||!c||c===b.cidade&&(!cid4UfPk(t)||cid4UfPk(t)===b.uf))return;try{await put({...b,cidade:c,uf:cid4UfPk(t)||(cidAcha(c,cidUfPadrao())||{}).uf||b.uf||""});toast("Cidade salva: "+c)}catch(er){toast("Não salvou. Tente de novo.")}}},true);
 // aviso de versão nova: o app compara a versão dele com a publicada
 function verCheca(){try{if(!window.__ecoDB)return;fetch("versao.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(x=>{const v=x&&x.v;const el=$("#atuAv");if(!el)return;const precisa=!!(v&&String(v)>APPV);el.style.display=precisa?"flex":"none";if(precisa){let t=null;try{t=JSON.parse(localStorage.getItem("atuTentou")||"null")}catch(er){}if(t&&t.de===APPV&&Date.now()-t.em<600000){el.querySelector("span").textContent="O celular ainda está com a versão antiga. Feche o Price City de vez e abra de novo pelo link.";const b=$("#atuOk");b.textContent="Copiar o link";b.dataset.copia="1"}}}).catch(()=>{})}catch(e){}}
 setTimeout(verCheca,4000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheca()});setInterval(verCheca,300000);
@@ -5497,10 +5573,10 @@ const rcCidades=()=>cidadesPreco();
 function rcCid(){const cs=rcCidades();if(rcCidSel&&cs.includes(rcCidSel))return rcCidSel;return cidadePadrao()||cs[0]||""}
 // todos os preços da cidade nos últimos 60 dias, por mercado: cupons da comunidade, seus cupons e ofertas publicadas
 let rcPC={k:"",t:0,v:null};
-function rcPrecos(cid){const k=cid+"|"+dadosV;if(rcPC.k===k)return rcPC.v;const v=rcPrecos0(cid);rcPC={k,t:Date.now(),v};return v}
-function rcPrecos0(cid){const lim=addDays(today(),-60),M={},ck=v=>key(String(normCidade(String(v||""))||v||"").split(" - ")[0]),put=(merc,mcid,e)=>{if(!(+e.preco>0)||!e.nome||ck(mcid)!==ck(cid))return;const k=mkKey(merc,mcid);(M[k]??={nome:merc,L:[]}).L.push(e)};
-  for(const c of comunidade)if(c&&c.d>=lim)for(const it of c.i||[])put(c.m,c.c,{nome:it.n,preco:+it.p,un:it.u||"UN",data:c.d,src:"com"});
-  for(const b of buys)if(b.data>=lim&&b.cidade)for(const it of b.itens||[])put(b.mercado||"Mercado",b.cidade,{nome:it.nome,preco:+it.preco,un:it.un||"UN",data:b.data,src:"meu"});
+function rcPrecos(cid){const k=cid+"|"+cid4UfIdx(cid)+"|"+dadosV;if(rcPC.k===k)return rcPC.v;const v=rcPrecos0(cid);rcPC={k,t:Date.now(),v};return v}
+function rcPrecos0(cid){const ufA=cid4UfIdx(cid),lim=addDays(today(),-60),M={},ck=v=>key(String(normCidade(String(v||""))||v||"").split(" - ")[0]),put=(merc,mcid,e)=>{if(!(+e.preco>0)||!e.nome||ck(mcid)!==ck(cid)||!cid4MesmoUf(cid4Uf(mcid,e.uf),ufA))return;const k=mkKey(merc,mcid);(M[k]??={nome:merc,L:[]}).L.push(e)};
+  for(const c of comunidade)if(c&&c.d>=lim)for(const it of c.i||[])put(c.m,c.c,{nome:it.n,preco:+it.p,un:it.u||"UN",data:c.d,src:"com",uf:c.uf||""});
+  for(const b of buys)if(b.data>=lim&&b.cidade)for(const it of b.itens||[])put(b.mercado||"Mercado",b.cidade,{nome:it.nome,preco:+it.preco,un:it.un||"UN",data:b.data,src:"meu",uf:b.uf||""});
   for(const o of vivas())if(o.promo||!o.atu||o.atu>=lim)put(o.merc,o.cid,{nome:o.nome,preco:+o.preco,un:o.un||"UN",data:o.atu||lim,src:"pub",promo:!!o.promo});
   return Object.values(M)}
 // melhor preço de um ingrediente num mercado: o produto mais recente de cada marca, e o mais barato entre eles
@@ -5804,8 +5880,8 @@ async function cidPublicar(){try{if(!db||!(await souDonoApp())||!devCad||!devCad
  await db.doc("folhetos/_cidades").set({cidades:C,em:today()});CIDAG={cidades:C,em:today()};if(pvAtual==="cidades"&&!$("#pvScr").hidden)pvRender()}catch(e){}}
 // o dono publica sozinho ao abrir o app (sem precisar entrar no painel)
 setTimeout(async()=>{try{if(!db||!(await souDonoApp()))return;if(!devCad.size){const s=await db.collection("cadastros").get();devCad=new Map(s.docs.map(d=>[d.id,mut(d.data())]))}if(!devUsers.length){const s=await db.collection("usuarios").get();devUsers=s.docs.map(d=>({id:d.id,...mut(d.data())}))}cidPublicar()}catch(e){}},9000);
-function cidCupons(c,uf){let n=0;for(const x of comunidade||[])if(normCidade(x.c)===c)n++;return n}
-function cidMercs(c){const v=new Set();for(const m of mercados||[])if(ehMercLoja(m)&&normCidade(m.cidade)===c)v.add(key(m.nome));return v.size}
+function cidCupons(c,uf){let n=0;for(const x of comunidade||[])if(normCidade(x.c)===c&&cid4MesmoUf(cid4Uf(x.c,x.uf),uf))n++;return n}
+function cidMercs(c){const v=new Set();for(const m of mercados||[])if(ehMercLoja(m)&&normCidade(m.cidade)===c&&cid4MesmoUf(cid4Uf(m.cidade,""),pvUf))v.add(key(m.nome));return v.size}
 function pvCidades(){if(!cidPedido)cidCarregar();const A=(CIDAG&&CIDAG.cidades)||{},k=pvCid+"|"+pvUf,d=A[k]||{c:pvCid,uf:pvUf,pessoas:0,pio:[]},cup=cidCupons(pvCid,pvUf),mk=cidMercs(pvCid),vagas=Math.max(0,10-d.pio.length);
  const daUF=Object.values(A).filter(x=>x.uf===pvUf&&x.pessoas>0).sort((a,b)=>b.pessoas-a.pessoas),todas=Object.values(A).filter(x=>x.pessoas>0),totP=todas.reduce((a,x)=>a+x.pessoas,0),nUF=cidsUF(pvUf).length;
  if(!CIDAG)return`<p class="pvSub">Veja onde o Price City já chegou.</p><div class="pvCard"><p class="pvNote">Carregando as cidades…</p></div>`;
