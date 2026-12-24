@@ -66,13 +66,22 @@
     }
     return out;
   }
+  var PASSA = ["mercados", "precos", "folhetos", "rcom", "rcomimg", "play", "feed", "feedimg"];
   async function juntarUm(p, prog) {
     if (!/^u_[A-Za-z0-9_-]{8,40}$/.test(String(p.de || ""))) throw new Error("pedido inválido");
     var D = db(), R = raw(), n = 0;
     async function copia(path, dados) { await D.doc("admin/bkm-" + p.novo + "-" + (n++)).set({ path: path, dados: dados, de: p.de, para: p.novo, em: new Date().toISOString() }); }
     for (var c of PUBLICAS) {
       var o = await D.doc(c + "/" + p.de).get();
-      if (o.exists) { await copia(c + "/" + p.de, o.data()); await D.doc(c + "/" + p.de).delete(); }
+      if (o.exists) {
+        await copia(c + "/" + p.de, o.data());
+        // se a conta nova ainda não tem esta parte, ela passa para lá antes de sair da antiga: a loja nunca some para os clientes
+        if (PASSA.indexOf(c) >= 0) {
+          var nv = await comPrazoM(D.doc(c + "/" + p.novo).get());
+          if (!nv.exists) { await comPrazoM(D.doc(c + "/" + p.novo).set(trocaId(o.data(), p.de, p.novo))); nv = await comPrazoM(D.doc(c + "/" + p.novo).get()); if (!nv.exists) throw new Error("não passou"); }
+        }
+        await D.doc(c + "/" + p.de).delete();
+      }
       if (prog) prog("Juntando… " + c);
     }
     var sis = await D.collection("folhetos").get();
@@ -86,7 +95,7 @@
     await R.doc("migra/" + p.novo).set(Object.assign({}, atual, { juntado: new Date().toISOString(), copias: n }));
   }
   function linhaPedido(p, i) {
-    var aviso = p.invalido ? '<b style="color:#b91c1c">Pedido inválido: não aponta para uma conta do app antigo. Não dá para juntar.</b>' : p.jaJuntado ? '<b style="color:#b45309">Esse cadastro antigo já foi juntado com outra conta. Não dá para juntar de novo.</b>'
+    var aviso = p.itens < 0 ? '<b style="color:#b45309">A conta antiga era usada por várias pessoas. Não dá para juntar: os dados das outras iriam junto.</b>' : p.invalido ? '<b style="color:#b91c1c">Pedido inválido: não aponta para uma conta do app antigo. Não dá para juntar.</b>' : p.jaJuntado ? '<b style="color:#b45309">Esse cadastro antigo já foi juntado com outra conta. Não dá para juntar de novo.</b>'
       : p.prova === "confere" ? '<b style="color:#15803d">Confere: o e-mail do login (confirmado) é o mesmo do cadastro antigo.</b>'
       : p.prova === "diferente" ? '<b style="color:#b91c1c">Atenção: o e-mail do login não é o mesmo do cadastro antigo' + (p.verif ? "" : " (ou não está confirmado)") + '. Só junte se você tiver certeza de que é a mesma pessoa.</b>'
       : '<b style="color:#b45309">Não dá para conferir: ' + (p.temCadAntigo ? "o cadastro antigo não tem e-mail" : "o cadastro antigo não está aqui (traga o arquivo do app antigo primeiro)") + '. Só junte se você tiver certeza.</b>';
@@ -94,22 +103,22 @@
       '<div>E-mail novo: <b>' + esc(p.emailNovo || "não informado") + '</b>' + (p.emailNovo ? (p.verif ? " (confirmado)" : " (não confirmado)") : "") + '</div>' +
       '<div>Cadastro antigo: <b>' + esc(p.nomeAntigo || "sem nome") + '</b>' + (p.emailAntigo ? " · " + esc(p.emailAntigo) : "") + '</div>' +
       (p.nomeArquivo || p.emailArquivo ? '<div class="pmeta">No arquivo da pessoa: ' + esc(p.nomeArquivo) + (p.emailArquivo ? " · " + esc(p.emailArquivo) : "") + '</div>' : "") +
-      '<div class="pmeta">' + (p.itens ? p.itens + " itens trazidos" : "") + (p.em ? " · " + esc(String(p.em).slice(0, 10).split("-").reverse().join("/")) : "") + (p.outros.length ? " · outra(s) " + p.outros.length + " conta(s) pediram o mesmo cadastro antigo" : "") + '</div>' +
+      '<div class="pmeta">' + (p.itens > 0 ? p.itens + " itens trazidos" : "") + (p.em ? " · " + esc(String(p.em).slice(0, 10).split("-").reverse().join("/")) : "") + (p.outros.length ? " · outra(s) " + p.outros.length + " conta(s) pediram o mesmo cadastro antigo" : "") + '</div>' +
       '<div style="margin-top:6px">' + aviso + '</div>' +
-      (p.jaJuntado ? "" : '<button class="btn sm" type="button" data-ecojunta="' + i + '" style="margin-top:8px">Juntar esta conta</button>' +
+      (p.jaJuntado || p.itens < 0 ? "" : '<button class="btn sm" type="button" data-ecojunta="' + i + '" style="margin-top:8px">Juntar esta conta</button>' +
         '<div data-ecoconf="' + i + '" hidden style="margin-top:8px"><p class="hint" style="margin:0 0 6px">Juntar apaga as cópias antigas (fica uma cópia de segurança no painel) e passa as lojas, preços e liberações para a conta nova. Confirma?</p>' +
         '<button class="btn sm" type="button" data-ecosim="' + i + '">Sim, juntar</button> <button class="btn sm ghost" type="button" data-econao="' + i + '">Cancelar</button></div>') +
       '<p class="pmeta" data-ecomsg="' + i + '" role="status" style="margin-top:6px"></p></div>';
   }
-  // Sem botão "Juntar": quando o dono abre o painel, as contas que trouxeram os dados do app antigo
+  // (Antes era automático. Desligado: ver listaPedidos.) Como era: quando o dono abre o painel, as contas que trouxeram os dados do app antigo
   // e cujo e-mail confirmado é o mesmo do cadastro antigo passam a loja/preços para a conta nova sozinhas
   // (com cópia de segurança). Qualquer outro caso fica parado, sem mexer em nada.
   // Só liga depois que as regras novas do banco estiverem coladas no Firebase.
-  var JUNTAR_AUTO = true;
+  var JUNTAR_AUTO = false;   // decidido na auditoria: só com botão e confirmação
   async function mostrarPedidos(box) {
     if (!box) return;
     box.innerHTML = "";
-    if (!JUNTAR_AUTO) return;
+    if (!JUNTAR_AUTO) return listaPedidos(box);
     var L; try { L = await pedidosJuntar(); } catch (e) { return; }
     var ok = 0;
     for (var p of L) {
@@ -118,7 +127,28 @@
     }
     if (ok) box.innerHTML = '<p class="pmeta" style="margin-top:10px">' + ok + (ok === 1 ? " conta que veio" : " contas que vieram") + ' do app antigo foi atualizada: a loja e os preços passaram para a conta nova da mesma pessoa.</p>';
   }
-  function ligarPedidos(box) {}
+  function ligarPedidos(box) {
+    if (!box) return;
+    box.addEventListener("click", async function (e) {
+      var b = e.target.closest && e.target.closest("button"); if (!b || !box.contains(b)) return;
+      if (b.hasAttribute("data-ecotenta")) { mostrarPedidos(box); return; }
+      var i = b.getAttribute("data-ecojunta") || b.getAttribute("data-ecosim") || b.getAttribute("data-econao"); if (i === null) return;
+      var conf = box.querySelector('[data-ecoconf="' + i + '"]'), abre = box.querySelector('[data-ecojunta="' + i + '"]'), m = box.querySelector('[data-ecomsg="' + i + '"]'), p = (box.__L || [])[+i];
+      if (b.hasAttribute("data-ecojunta")) { conf.hidden = false; abre.hidden = true; return; }
+      if (b.hasAttribute("data-econao")) { conf.hidden = true; abre.hidden = false; return; }
+      if (!p || b.disabled) return;
+      ocupar(b, true, "Juntando…");
+      try { await juntarUm(p, function (t) { m.textContent = t; }); conf.hidden = true; m.textContent = "Pronto: esta conta foi juntada. Ficou uma cópia de segurança de tudo."; }
+      catch (er) { ocupar(b, false); m.textContent = "Não deu certo agora. O que ainda não tinha passado continua como estava. Toque de novo para tentar."; }
+    });
+  }
+  // só mostra. Nada é juntado sem o toque do dono e a confirmação, conta por conta.
+  async function listaPedidos(box) {
+    box.innerHTML = '<p class="pmeta" style="margin-top:10px">Procurando contas para juntar…</p>';
+    var L; try { L = await comPrazoM(pedidosJuntar()); } catch (e) { box.innerHTML = '<p class="pmeta" style="margin-top:10px">Não consegui ver agora as contas para juntar.</p><button class="btn sm ghost" type="button" data-ecotenta="1">Tentar de novo</button>'; return; }
+    box.__L = L;
+    box.innerHTML = L.length ? '<h3 class="sub3" style="margin-top:14px">Contas para juntar (' + L.length + ')</h3><p class="hint">Estas pessoas trouxeram os dados do app antigo. Confira cada uma antes de juntar.</p>' + L.map(linhaPedido).join("") : "";
+  }
   function cartaoDev() {
     var body = document.getElementById("devBody");
     if (!body || body.hidden || document.getElementById("ecoMigDev")) return;
@@ -299,6 +329,54 @@
       document.body.appendChild(bx);
     });
   }
+  // lojas que estão no arquivo da conta antiga (formato novo: várias; formato antigo: uma só)
+  function lojasDoArquivo(o) {
+    var x = o.pub && o.pub.mercados; if (!x || typeof x !== "object") return [];
+    if (x.lojas) return Object.keys(x.lojas).filter(function (k) { return x.lojas[k] && x.lojas[k].nome; }).map(function (k) { return { k: k, v: x.lojas[k] }; });
+    return x.nome ? [{ k: "p0", v: x }] : [];
+  }
+  function escolherLojas(L) {
+    return new Promise(function (ok) {
+      var bx = el('<div id="ecoMigLoj" role="dialog" aria-modal="true" aria-labelledby="ecoMigLojT" style="position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;font:16px/1.45 Figtree,system-ui,sans-serif">' +
+        '<div style="background:#fff;color:#1d1f1c;width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))">' +
+        '<h2 id="ecoMigLojT" style="font:800 21px/1.2 Nunito,system-ui,sans-serif;margin:0 0 6px">' + (L.length > 1 ? "Alguma destas lojas é sua?" : "Esta loja é sua?") + '</h2>' +
+        '<p style="margin:0 0 14px;color:#555">Marque só a que é sua. Ela vem com os produtos e os preços, em um perfil de estabelecimento. A loja de outra pessoa fica de fora.</p>' +
+        L.map(function (x, i) { var n = (x.v.produtos || []).length; return '<label style="display:flex;align-items:center;gap:12px;min-height:56px;margin:0 0 10px;padding:10px 12px;border-radius:14px;border:1.5px solid #d9dcd6;background:#f7f8f5;font-weight:700"><input type="checkbox" data-loja="' + i + '" style="width:24px;height:24px;flex:none"><span>' + esc(x.v.nome) + '<small style="display:block;font-weight:500;color:#666;font-size:14px">' + esc(x.v.cidade || "") + (x.v.cidade ? " · " : "") + n + (n === 1 ? " produto" : " produtos") + '</small></span></label>'; }).join("") +
+        '<div id="ecoMigLojE" role="alert" style="color:#b42318;min-height:20px;font-size:14px"></div>' +
+        '<button type="button" id="ecoMigLojS" style="width:100%;min-height:48px;border-radius:12px;border:0;background:#22B15A;color:#fff;font:800 16px Figtree,system-ui,sans-serif">Trazer a loja marcada</button>' +
+        '<button type="button" id="ecoMigLojN" style="width:100%;min-height:48px;margin-top:8px;border-radius:12px;border:1.5px solid #ccc;background:#fff;color:#1d1f1c;font:700 16px Figtree,system-ui,sans-serif">Nenhuma é minha</button></div></div>');
+      bx.querySelector("#ecoMigLojS").addEventListener("click", function () {
+        var S = L.filter(function (x, i) { return bx.querySelector('[data-loja="' + i + '"]').checked; });
+        if (!S.length) { bx.querySelector("#ecoMigLojE").textContent = "Marque a sua loja ou toque em “Nenhuma é minha”."; return; }
+        bx.remove(); ok(S);
+      });
+      bx.querySelector("#ecoMigLojN").addEventListener("click", function () { bx.remove(); ok([]); });
+      document.body.appendChild(bx);
+    });
+  }
+  // a loja do "Principal" antigo ganha um perfil de estabelecimento próprio (sempre o mesmo, para não duplicar se trouxer de novo)
+  function perfilDaLoja(o, k) { return k === "p0" ? "pm" + marca(o.de + "|p0") : k; }
+  function docsDaLoja(o, base, novo, x) {
+    var k = x.k, kk = perfilDaLoja(o, k), out = [], p = o.docs["lists/perfis/" + k] || {};
+    var pf = k === "p0" ? { cor: p.cor || "" } : Object.assign({}, trocaId(p, o.de, novo));
+    pf.id = kk; pf.tipo = "pj"; pf.nome = String((k !== "p0" && p.nome) || x.v.nome).slice(0, 24); if (!pf.criado) pf.criado = new Date().toISOString();
+    out.push([base + "/lists/perfis/" + kk, pf]);
+    Object.keys(o.docs).forEach(function (rel) {
+      var d = donoDoCaminho(rel); if (!d || d.pid !== k || (k === "p0" && ["fotos", "folhetos"].indexOf(d.n) < 0)) return;
+      out.push([caminho(base, kk, d.n, d.id), trocaId(o.docs[rel], o.de, novo)]);
+    });
+    return out;
+  }
+  // soma a loja (e o folheto que estava no ar) às que a conta já tem; nada do que já existe é trocado
+  async function gravaLojas(D, F, o, novo, S) {
+    var m = await comPrazoM(D.doc("mercados/" + novo).get()), c = m.exists ? m.data() : null, L = {}, FO = {}, fo = (o.pub.folhetos && o.pub.folhetos.lojas) || {};
+    if (c && c.nome && !c.lojas) await comPrazoM(D.doc("mercados/" + novo).set({ lojas: { p0: c } }));
+    S.forEach(function (x) { var kk = perfilDaLoja(o, x.k); L[kk] = trocaId(x.v, o.de, novo); if (fo[x.k]) FO[kk] = trocaId(fo[x.k], o.de, novo); });
+    await gravaVinda(D, F, "mercados/" + novo, { lojas: L });
+    var v = await comPrazoM(D.doc("mercados/" + novo).get()), t = (v.exists && v.data().lojas) || {};
+    if (Object.keys(FO).length) try { await gravaVinda(D, F, "folhetos/" + novo, { lojas: FO }); } catch (e) {}
+    return S.filter(function (x) { return !!t[perfilDaLoja(o, x.k)]; });
+  }
   async function trazerUmPerfil(o, msg, u) {
     var D = db(), novo = u.uid, base = "data/users/" + novo;
     var lista = perfisDoArquivo(o), ids = {};
@@ -306,6 +384,7 @@
     msg.textContent = "Escolha qual perfil é o seu.";
     var esc0 = await escolherPerfil(lista);
     if (!esc0) { msg.textContent = "Nada foi trazido."; return; }
+    var lojArq = lojasDoArquivo(o), lojSel = lojArq.length ? await escolherLojas(lojArq) : [];
     var dest = "p0"; try { dest = sessionStorage.getItem("minhasCompras.pidSessao") || "p0"; } catch (e) {}
     if (ids[dest] && dest !== "p0") dest = "p0";   // o perfil aberto agora não pode ser um dos que vieram do arquivo
     if (navigator.onLine === false) { msg.textContent = "Sem internet agora. Nada foi mudado. Toque de novo quando ela voltar."; return; }
@@ -329,6 +408,7 @@
       var d2 = donoDoCaminho(rel2); if (!d2 || d2.pid !== esc0.id) continue;
       gravar.push([caminho(base, dest, d2.n, d2.id), trocaId(o.docs[rel2], o.de, novo)]);
     }
+    lojSel.forEach(function (x) { gravar = gravar.concat(docsDaLoja(o, base, novo, x)); });
     var destinos = {}; gravar.forEach(function (g) { destinos[g[0]] = true; });
     apagar = apagar.filter(function (a) { return !destinos[a.p]; });
     var r1 = await emLotes(apagar, async function (a) {
@@ -339,7 +419,9 @@
       await D.doc(a.p).delete();
     }, function (n, t) { msg.textContent = "Arrumando… " + n + " de " + t; });
     var r2 = await emLotes(gravar, function (g) { return gravaVinda(D, F, g[0], g[1]); }, function (n, t) { msg.textContent = "Trazendo o seu perfil… " + n + " de " + t; });
+    var lojOk = []; if (lojSel.length) { msg.textContent = "Trazendo a sua loja…"; try { lojOk = await gravaLojas(D, F, o, novo, lojSel); } catch (e) {} }
     await guardaVindas(F);
+    if (lojOk.length < lojSel.length) { msg.textContent = "O seu perfil veio, mas a loja não. Toque de novo em Trazer meus dados e marque a mesma loja."; return; }
     // 3) a foto e a cor do perfil antigo vão para o seu perfil (o nome e o PIN de agora ficam)
     try {
       var pp = await D.doc(base + "/lists/perfis/" + dest).get(), atual = pp.exists ? (pp.data() || {}) : { id: dest, nome: esc0.nome };
@@ -352,7 +434,7 @@
     // a conta antiga era de várias pessoas: marca para o painel NÃO juntar essa conta antiga com esta
     try { var mg = await raw().doc("migra/" + novo).get(); if (mg.exists) { var md = mg.data() || {}; if (!md.juntado) await raw().doc("migra/" + novo).set(Object.assign({}, md, { itens: -1 })); } } catch (e) {}
     try { sessionStorage.setItem("minhasCompras.pidSessao", dest); } catch (e) {}
-    msg.textContent = "Pronto! O seu perfil chegou com " + esc0.n + (esc0.n === 1 ? " compra" : " compras") + ". Abrindo o app…" + (o.pub && o.pub.mercados ? " A loja deste arquivo não veio junto: se ela for sua, peça ajuda em Enviar sugestão." : "");
+    msg.textContent = "Pronto! O seu perfil chegou com " + esc0.n + (esc0.n === 1 ? " compra" : " compras") + ". Abrindo o app…" + (lojOk.length ? " Veio também a loja " + lojOk.map(function (x) { return x.v.nome; }).join(" e ") + ": para abrir, troque de perfil." : lojArq.length ? " Nenhuma loja foi trazida." : "");
     setTimeout(function () { location.reload(); }, o.pub && o.pub.mercados ? 6000 : 1800);
   }
   function linkPessoa() {
@@ -372,7 +454,12 @@
       }, msg);
     });
   }
-  setInterval(function () { try { cartaoDev(); } catch (e) {} }, 1200);
+  // só o painel do dono precisa deste cartão: em vez de olhar a cada segundo no aparelho de todos, espera o painel abrir
+  function vigiaPainel() {
+    var b = document.getElementById("devBody"); if (!b) return;
+    new MutationObserver(function () { if (!b.hidden) try { cartaoDev(); } catch (e) {} }).observe(b, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", vigiaPainel); else vigiaPainel();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkPessoa); else linkPessoa();
   window.economoTrazerMeus = function () {
     var box = document.getElementById("ecoMigAviso");

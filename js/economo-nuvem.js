@@ -274,7 +274,7 @@
   }
 
   /* ---------- termos de uso: aceitar uma vez (e de novo quando mudarem) ---------- */
-  var TERMOS_V = 3;   /*A14-P2*/ /*A14-61*/ // 2 (24/12/2026): os preços dos cupons ajudam a cidade automaticamente
+  var TERMOS_V = 4;   /*A14-P2*/ /*A14-61*/ // 2 (24/12/2026): os preços dos cupons ajudam a cidade automaticamente
                       // 3 (24/12/2026): quem mantém o app, uso do Google na leitura e no Assistente, 18 anos, dado de saúde, guarda sem prazo, excluir a conta
   window.economoTermos = { v: 0 };   // versão que esta conta aceitou: o app só compartilha preços a partir da 2
   /*A14-32*/
@@ -375,11 +375,11 @@
       "#ecoLogin .g{background:#fff;color:#1d1f1c;display:flex;align-items:center;justify-content:center;gap:10px}" +
       "#ecoLogin .p{background:#15803d;color:#fff}" +
       "#ecoLogin .s{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}" +
-      "#ecoLogin .lk{background:none;min-height:40px;color:#bfe9cf;font-weight:600;text-decoration:underline;margin-top:6px}" +
+      "#ecoLogin .lk{background:none;min-height:44px;color:#bfe9cf;font-weight:600;text-decoration:underline;margin-top:6px}" +
       "#ecoLogin .ou{display:flex;align-items:center;gap:10px;margin:18px 0 4px;opacity:.7;font-size:14px}#ecoLogin .ou:before,#ecoLogin .ou:after{content:'';flex:1;height:1px;background:rgba(255,255,255,.35)}" +
       "#ecoLogin .er{min-height:0;margin-top:10px;color:#ffd3a8;font-weight:600}#ecoLogin .er:empty{margin:0}" +
       "#ecoLogin button:disabled{opacity:.6}" +
-      "#ecoLogin button.olho{position:absolute;right:4px;top:4px;width:48px;min-height:40px;height:40px;margin:0;padding:0;background:transparent;color:#1d1f1c;display:flex;align-items:center;justify-content:center;border-radius:10px}" +
+      "#ecoLogin button.olho{position:absolute;right:4px;top:2px;width:48px;min-height:44px;height:44px;margin:0;padding:0;background:transparent;color:#1d1f1c;display:flex;align-items:center;justify-content:center;border-radius:10px}" +
       "#ecoLogin button.olho svg{width:24px;height:24px}";
     document.head.appendChild(css);
     tela = document.createElement("div");
@@ -451,7 +451,21 @@
       if (document.visibilityState === "visible" && !auth.currentUser && $("ecoG") && $("ecoG").disabled)
         setTimeout(function () { if (!auth.currentUser && $("ecoG").disabled) { ocupado(false); $("ecoEr").textContent = "O login com o Google não terminou. Toque de novo ou entre com e-mail e senha."; } }, 2500);
     });
-    $("ecoG").addEventListener("click", function () {
+    // janela do Google bloqueada: explica e oferece os dois caminhos (levar para a página do Google não funciona nos navegadores atuais)
+    function uso4Janela(cod) {
+      var b = $("uso4Jan"); if (b) b.remove(); b = document.createElement("div"); b.id = "uso4Jan"; b.setAttribute("role", "alert");
+      b.style.cssText = "margin:12px 0 0;padding:14px;border-radius:14px;background:rgba(255,255,255,.12)";
+      var nao = cod === "auth/operation-not-supported-in-this-environment";
+      b.innerHTML = '<b style="display:block;margin-bottom:4px">' + (nao ? "Este navegador não abre a janela do Google" : "O celular bloqueou a janela do Google") + '</b><span style="font-size:15px">' +
+        (nao ? "Abra o Price City no Safari ou no Chrome, ou entre com e-mail e senha." : "Toque em Tentar de novo e, se o celular perguntar, permita a janela. Ou entre com e-mail e senha.") +
+        ' Já entrava pelo Google? Use o mesmo e-mail e toque em Esqueci a senha para criar uma: é a mesma conta.</span>' +
+        '<button type="button" class="g">Tentar de novo com o Google</button><button type="button" class="s">Entrar com e-mail e senha</button>';
+      $("ecoG").insertAdjacentElement("afterend", b); var bt = b.querySelectorAll("button");
+      bt[0].addEventListener("click", function () { b.remove(); $("ecoG").click(); });
+      bt[1].addEventListener("click", function () { b.remove(); if (modo === "criar") trocaModo("entrar"); $("ecoE").focus(); });
+      try { b.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    }
+    $("ecoG").addEventListener("click", function () { var u4 = $("uso4Jan"); if (u4) u4.remove();
       if (IOS_ICONE) {
         $("ecoEr").textContent = "Pelo ícone da tela de início do iPhone, o Google não deixa entrar. Digite o seu e-mail e uma senha abaixo. Primeira vez? Toque em Criar conta. Já entrou antes pelo Google? Digite o mesmo e-mail e toque em Esqueci a senha para criar uma senha: é a mesma conta, com todos os seus dados.";
         try { $("ecoE").focus(); } catch (e) {}
@@ -461,7 +475,7 @@
       var prov = new firebase.auth.GoogleAuthProvider();
       prov.setCustomParameters({ prompt: "select_account" });
       auth.signInWithPopup(prov).catch(function (e) {
-        if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) return auth.signInWithRedirect(prov);
+        if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) { ocupado(false); uso4Janela(e.code); return; }
         throw e;
       }).catch(falha);
     });
@@ -525,7 +539,9 @@
   };
 
   /* ---------- inteligência artificial (Gemini pelo Firebase) ---------- */
-  var MODELOS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.8-flash"], fazModelo = null, modeloBom = 0;
+  // Lista conferida em 24/12/2026 em firebase.google.com/docs/ai-logic/models. Saíram o 2.5-flash e o 3.5-flash (o Google já desvia para outros).
+  // O 3.1-flash-lite e o 2.5-flash-lite têm substituto indicado (3.5-flash-lite): ficam de reserva; se saírem do ar, o app pula para o próximo sozinho.
+  var MODELOS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash-lite"], fazModelo = null, modeloBom = 0;
   try { var mb = localStorage.getItem("eco.iaModelo"); if (mb && MODELOS.indexOf(mb) > 0) { MODELOS.splice(MODELOS.indexOf(mb), 1); MODELOS.unshift(mb); } } catch (e) {}
   // modelos que responderam "não existe" ficam de fora por 7 dias (não gastam uma chamada a cada pedido)
   var FORA_K = "eco.iaFora", fora = {};
