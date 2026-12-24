@@ -60,13 +60,136 @@
     filaUsuario = vez.catch(function () {});
     return vez;
   }
+  /*A14-20*/
+  /* O pacote do Google guarda a gravação só na memória e fica calado enquanto não há internet: se o app for fechado antes, ela some.
+     Aqui o app conta o que ainda não foi confirmado pelo banco e avisa a pessoa. Só conta o que é dela (não as anotações internas do app). */
+  var falta = {}, faltaN = 0, seqF = 0, relF = null, avisou = false, naoFoi = false, avF = 0;
+  var DELA = /^(data\/users|mercados|folhetos|play|feed|feedimg|rcom|rcomimg|sugestoes)\//;
+  function pend() {
+    var ks = Object.keys(falta), velha = ks.length ? Math.min.apply(null, ks.map(function (k) { return falta[k]; })) : 0;
+    return { n: ks.length, falhou: naoFoi, demorou: ks.length > 0 && (navigator.onLine === false || Date.now() - velha > 7000) };
+  }
+  window.economoPend = pend;
+  function faixaPend(txt, bom) {
+    var e = document.getElementById("ecoPend");
+    if (!txt) { if (e) e.remove(); return; }
+    if (!e) {
+      if (!document.body) return;
+      e = document.createElement("div"); e.id = "ecoPend"; e.setAttribute("role", "status");
+      e.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:2147483000;pointer-events:none;color:#fff;font:600 14px/1.35 system-ui,-apple-system,sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center";
+      document.body.appendChild(e);
+    }
+    e.style.background = bom ? "#14603f" : "#8a2f0b"; if (e.textContent !== txt) e.textContent = txt;
+  }
+  function vePend() {
+    var p = pend();
+    if (p.demorou) { avisou = true; faixaPend((navigator.onLine === false ? "Sem internet" : "Internet lenta") + ": ainda não foi salvo. Não feche o app."); }
+    else if (!p.n && avisou) { avisou = false; faixaPend("Pronto, salvo na sua conta.", true); setTimeout(function () { if (!avisou) faixaPend(""); }, 3000); }
+    if (p.n && !relF) relF = setInterval(vePend, 1000);
+    if (!p.n && relF) { clearInterval(relF); relF = null; }
+    try { window.dispatchEvent(new Event("eco:pend")); } catch (e) {}
+  }
+  window.addEventListener("online", vePend); window.addEventListener("offline", vePend);
+  function conta(path, p) {
+    if (!DELA.test(path)) return p;
+    var k = ++seqF; falta[k] = Date.now(); vePend();
+    var fim = function () { delete falta[k]; vePend(); };
+    p.then(function () { naoFoi = false; fim(); }, function (e) {
+      fim(); if (/permission-denied|unauthenticated/.test(String((e && e.code) || ""))) return;   // sem permissão: a própria tela explica
+      naoFoi = true; avisou = false; var q = ++avF; faixaPend("Isso não foi salvo. Espere um pouco e faça de novo."); setTimeout(function () { if (q === avF && !avisou) faixaPend(""); }, 9000); try { window.dispatchEvent(new Event("eco:pend")); } catch (x) {}
+    }); return p;
+  }
+  /* 08seg: ficha pública de preços sem o código da conta.
+     precos/<código da conta> vira precos/<mistura do código com um segredo que só a pessoa lê>. O app continua pedindo
+     "precos/<código>" e a troca acontece aqui. A ficha antiga só é apagada depois que a nova foi gravada (e ela é só uma
+     cópia: as compras continuam na área particular). Se as regras novas ainda não foram coladas, tudo segue como antes. */
+  var PZ = { uid: "", p: null, limpo: false, contas: {} };
+  function hexa(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  function meuCodigoPreco() {
+    var u = auth.currentUser.uid;
+    if (PZ.p && PZ.uid === u) return PZ.p;
+    var r = fs.doc("data/users/" + u + "/lists/privado/precos");
+    PZ.uid = u; PZ.limpo = false;
+    PZ.p = r.get().then(function (s) {
+      var d = s.exists ? s.data() : null;
+      if (d && typeof d.s === "string" && d.s.length >= 32) return d.s;
+      return r.set({ s: hexa(crypto.getRandomValues(new Uint8Array(32))), t: Date.now() }).then(function () { return r.get(); }).then(function (x) { return x.data().s; });
+    }).then(function (seg) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(u + seg)); }).then(function (h) { return hexa(h); });
+    PZ.p.catch(function () { PZ.p = null; });
+    return PZ.p;
+  }
+  function anotaCodigoPreco(id) {   // só a própria pessoa e o dono leem usuarios/<conta>: é como o dono ainda consegue bloquear quem abusa
+    window.__ecoMeuPreco = id; var r = docRef("usuarios/" + auth.currentUser.uid);
+    r.get().then(function (s) { var d = (s.exists && s.data()) || {}; if (d.pz !== id) return r.set({ pz: id }); }).catch(function () {});
+  }
+  function precoRef(conta) {
+    var eu = auth.currentUser.uid === conta, velho = fs.doc("precos/" + conta);
+    function novo() {
+      if (eu) return meuCodigoPreco().then(function (id) { return fs.doc("precos/" + id); });
+      return fs.doc("usuarios/" + conta).get().then(function (s) { var d = s.exists ? dec(s.data()) : null; return d && d.pz ? fs.doc("precos/" + d.pz) : null; }, function () { return null; });
+    }
+    // um aparelho com a versão antiga pode ter gravado na ficha velha: junta o que falta (ou é mais novo) antes de apagar a velha
+    function juntaVelha(n, s) {
+      if (!eu || PZ.limpo) return Promise.resolve(s);
+      return velho.get().then(function (v) {
+        if (!v.exists) return s;
+        var a = dec(s.data()) || {}, b = dec(v.data()) || {}, r = Object.assign({}, a), mudou = false;
+        Object.keys(b).forEach(function (k) { if (!(k in a) || (b[k] && a[k] && String(b[k].atualizado || "") > String(a[k].atualizado || ""))) { r[k] = b[k]; mudou = true; } });
+        return mudou ? n.set(enc(r)).then(function () { return n.get(); }) : s;
+      });
+    }
+    function semRegra(e) { return !!(e && e.code === "permission-denied"); }
+    function pronto(n) { if (eu) anotaCodigoPreco(n.id); if (PZ.limpo && eu) return Promise.resolve(); return velho.delete().then(function () { if (eu) PZ.limpo = true; }, function () {}); }
+    return {
+      id: conta, path: "precos/" + conta,
+      get: function () {
+        return novo().then(function (n) {
+          if (!n) return velho.get().then(wDoc);
+          return n.get().then(function (s) {
+            if (s.exists) return juntaVelha(n, s).then(function (s2) { return pronto(n).then(function () { return wDoc(s2); }); });
+            return velho.get().then(function (v) {
+              if (!v.exists || !eu) return wDoc(v);
+              return n.set(v.data()).then(function () { return pronto(n); }, function (e) { if (!semRegra(e)) throw e; }).then(function () { return wDoc(v); });
+            });
+          });
+        });
+      },
+      set: function (o) {
+        return novo().then(function (n) {
+          if (!n) return velho.set(enc(o));
+          return n.set(enc(o)).then(function () { return pronto(n); }, function (e) { if (eu && semRegra(e)) return velho.set(enc(o)); throw e; });
+        });
+      },
+      update: function (parte) {/*A14-35*/   // junta só a parte deste perfil, sem apagar a publicada por outro aparelho
+        return novo().then(function (n) { if (!n) throw new Error("sem ficha");
+          return comPrazo(fs.runTransaction(function (tx) { return tx.get(n).then(function (s) {
+            var atual = s.exists ? dec(s.data()) : null; if (!atual) throw new Error("sem ficha");
+            tx.set(n, enc(Object.assign({}, atual, parte)));
+          }); }), 15000).then(function () { return pronto(n); }); });
+      },
+      delete: function () { return novo().then(function (n) { return Promise.all([n ? n.delete().catch(function (e) { if (!semRegra(e)) throw e; }) : null, velho.delete()]).then(function () {}); }); },
+      onSnapshot: function (cb, err) { return velho.onSnapshot(function (s) { cb(wDoc(s)); }, err || function () {}); }
+    };
+  }
+  // painel do dono: de quem é a ficha sem nome (só funciona para quem as regras deixam ler "usuarios")
+  function anotaContas(q) { PZ.lido = true; q.docs.forEach(function (d) { var x = dec(d.data()); if (x && x.pz) PZ.contas[x.pz] = d.id; }); return q; }
+  window.economoContaDoPreco = function (id) { return PZ.contas[id] || id; };
   function docRef(path) {
+    var mp = /^precos\/([^\/]+)$/.exec(path);
+    if (mp && !/^[0-9a-f]{64}$/.test(mp[1]) && auth.currentUser) return precoRef(mp[1]);
     var r = fs.doc(path);
     return {
       id: r.id, path: path,
       get: function () { return r.get().then(wDoc); },
-      set: function (o) { return ehMeuUsuario(path) ? gravaJuntando(r, o) : r.set(enc(o)); },
-      delete: function () { return r.delete(); },
+      set: function (o) { return ehMeuUsuario(path) ? gravaJuntando(r, o) : conta(path, r.set(enc(o))); },
+      delete: function () { return conta(path, r.delete()); },
+      update: function (parte) {   // junta só a parte deste perfil, sem apagar a publicada por outro aparelho
+        return Promise.resolve().then(function () {
+          return comPrazo(fs.runTransaction(function (tx) { return tx.get(r).then(function (s) {
+            var atual = s.exists ? dec(s.data()) : null; if (!atual) throw new Error("sem ficha");
+            tx.set(r, enc(Object.assign({}, atual, parte)));
+          }); }), 15000); });
+      },
       onSnapshot: function (cb, err) { return r.onSnapshot(function (s) { cb(wDoc(s)); }, err || function () {}); }
     };
   }
@@ -74,7 +197,10 @@
     var c = fs.collection(path);
     return {
       id: c.id, path: path,
-      get: function () { return c.get().then(wQuery); },
+      get: function () {
+        var antes = path === "precos" && !PZ.lido && ehDonoEmail(auth.currentUser) ? fs.collection("usuarios").get().then(anotaContas).catch(function () {}) : Promise.resolve();
+        return antes.then(function () { return c.get(); }).then(function (q) { return wQuery(path === "usuarios" ? anotaContas(q) : q); });
+      },
       doc: function (id) { return docRef(path + "/" + id); },
       onSnapshot: function (cb, err) { return c.onSnapshot(function (q) { cb(wQuery(q)); }, err || function () {}); }
     };
@@ -112,44 +238,68 @@
   }
 
   /* ---------- termos de uso: aceitar uma vez (e de novo quando mudarem) ---------- */
-  var TERMOS_V = 1;
+  var TERMOS_V = 2;   /*A14-P2*/ // 2 (24/12/2026): os preços dos cupons ajudam a cidade automaticamente
+  window.economoTermos = { v: 0 };   // versão que esta conta aceitou: o app só compartilha preços a partir da 2
+  /*A14-32*/
+  // lê até conseguir; enquanto não consegue, mostra "Não consegui abrir os seus dados agora" (nunca os termos nem o cadastro)
+  function telaFalha(tentar) {
+    var e = document.getElementById("ecoFalha"); if (!tentar) { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement("div"); e.id = "ecoFalha"; e.setAttribute("role", "alertdialog"); e.setAttribute("aria-label", "Não consegui abrir os seus dados agora");
+      e.style.cssText = "position:fixed;inset:0;z-index:100001;display:flex;padding:24px;background:#f6f7f3;color:#1d1f1c;font:16px/1.5 Figtree,system-ui,sans-serif;text-align:center";
+      e.innerHTML = '<div style="margin:auto;max-width:360px"><b style="display:block;font-size:22px;line-height:1.25">Não consegui abrir os seus dados agora</b><p style="margin:10px 0 18px">Nada foi apagado. Confira a internet e toque em Tentar de novo.</p><button type="button" style="width:100%;min-height:50px;border:0;border-radius:12px;background:#0f3d2e;color:#fff;font:700 17px Figtree,system-ui,sans-serif">Tentar de novo</button></div>';
+      document.body.appendChild(e); }
+    var b = e.querySelector("button"); b.disabled = false; b.textContent = "Tentar de novo";
+    b.onclick = function () { b.disabled = true; b.textContent = "Abrindo…"; tentar(); };
+  }
+  function abreComCerteza(ref) {
+    return comPrazo(ref.get(), 12000).then(function (s) { telaFalha(null); return s; }, function () {
+      return new Promise(function (ok) { var feito = false, vai = function () { if (feito) return; feito = true; window.removeEventListener("online", vai); ok(abreComCerteza(ref)); }; telaFalha(vai); window.addEventListener("online", vai); });
+    });
+  }
   function pedirTermos(u) {
     var ref = docRef("usuarios/" + u.uid);
-    var espera = new Promise(function (r) { setTimeout(function () { r(null); }, 6000); });
-    return Promise.race([ref.get(), espera]).then(function (s) {
+    var jaLocal = 0; try { jaLocal = +localStorage.getItem("eco.termos." + u.uid) || 0; } catch (e) {}
+    if (jaLocal >= TERMOS_V) { window.economoTermos.v = jaLocal;   /* 301: já aceitou neste aparelho: abre na hora; confere/grava no banco depois */
+      ref.get().then(function (s) { var c = (s && s.exists && s.data()) || {}; if (!(c.termos && c.termos.v >= TERMOS_V)) ref.set({ termos: { v: TERMOS_V, em: new Date().toISOString() } }).catch(function () {}); }).catch(function () {});
+      return Promise.resolve();
+    }
+    return abreComCerteza(ref).then(function (s) {
       var cur = (s && s.exists && s.data()) || {};
-      if (cur.termos && cur.termos.v >= TERMOS_V) return;
+      if (cur.termos && cur.termos.v >= TERMOS_V) { window.economoTermos.v = cur.termos.v; try { localStorage.setItem("eco.termos." + u.uid, String(cur.termos.v)); } catch (e) {} return; }
       var local = 0; try { local = +localStorage.getItem("eco.termos." + u.uid) || 0; } catch (e) {}
       // grava só o aceite; a gravação de usuarios/<id> junta com o que já existe (não apaga e-mail, dias...)
-      if (local >= TERMOS_V) { if (s) ref.set({ termos: { v: TERMOS_V, em: new Date().toISOString() } }).catch(function () {}); return; }
+      if (local >= TERMOS_V) { window.economoTermos.v = local; if (s) ref.set({ termos: { v: TERMOS_V, em: new Date().toISOString() } }).catch(function () {}); return; }
+      // quem já usava o app e não quiser aceitar agora segue usando, sem compartilhar preços; o app pergunta de novo na próxima abertura
+      var jaUsava = local > 0 || !!(cur.termos && cur.termos.v);
       return new Promise(function (ok) { mostrarTermos(function () {
         // grava o aceite; se a internet demorar, segue mesmo assim (a gravação termina sozinha depois)
         var c2 = { termos: { v: TERMOS_V, em: new Date().toISOString() } };
         try { localStorage.setItem("eco.termos." + u.uid, String(TERMOS_V)); } catch (e) {}
+        window.economoTermos.v = TERMOS_V;
         var grava = ref.set(c2).catch(function () {});
         return Promise.race([grava, new Promise(function (r) { setTimeout(r, 2500); })]).then(ok);
-      }); });
+      }, jaUsava ? ok : null); });
     }, function () { /* sem internet: segue e pergunta na próxima vez */ });
   }
-  function mostrarTermos(aceitar) {
+  function mostrarTermos(aceitar, depois) {
     function monta() {
       var fonte = document.querySelector("#termScr .privTxt");
       if (!document.body || !fonte || !fonte.children.length) { setTimeout(monta, 200); return; }
       montarTela(); tela.hidden = false;
       var bx = tela.querySelector(".bx");
       bx.innerHTML = '<h1 id="ecoTit" style="font-size:28px">Termos de uso e privacidade</h1>' +
-        '<p>Para usar o Price City, leia e aceite como o app cuida dos seus dados.</p>' +
+        (depois ? '<p><b>Os termos mudaram.</b> Os preços dos produtos dos seus cupons passam a ajudar a cidade automaticamente. Vão só data, cidade, mercado, produto e preço. Seu nome não aparece.</p>' : '<p>Para usar o Price City, leia e aceite como o app cuida dos seus dados.</p>') +
         '<div style="background:#fff;color:#1d1f1c;border-radius:14px;padding:14px 16px 4px;max-height:52vh;overflow:auto;font-size:14px;line-height:1.5"><ul style="padding-left:18px;margin:0">' + fonte.innerHTML + '</ul></div>' +
         '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;font-weight:600"><input type="checkbox" id="ecoTOk" style="width:22px;height:22px;min-height:0;margin:1px 0 0;flex:none"> Li e aceito os termos de uso e a política de privacidade.</label>' +
         '<button class="p" id="ecoTGo" type="button" disabled>Aceitar e continuar</button>' +
-        '<button class="lk" id="ecoTSai" type="button">Agora não (sair)</button><div class="er" id="ecoTEr" role="status"></div>';
+        '<button class="lk" id="ecoTSai" type="button">' + (depois ? 'Agora não: continuar sem compartilhar' : 'Agora não (sair)') + '</button><div class="er" id="ecoTEr" role="status"></div>';
       var ck = document.getElementById("ecoTOk"), go = document.getElementById("ecoTGo");
       ck.addEventListener("change", function () { go.disabled = !ck.checked; });
       go.addEventListener("click", function () {
         go.disabled = true;
         aceitar().then(function () { tela.remove(); tela = null; }, function () { go.disabled = false; document.getElementById("ecoTEr").textContent = "Não consegui salvar agora. Confira a internet e toque de novo."; });
       });
-      document.getElementById("ecoTSai").addEventListener("click", function () { auth.signOut().then(function () { location.reload(); }); });
+      document.getElementById("ecoTSai").addEventListener("click", function () { if (depois) { tela.remove(); tela = null; depois(); return; } auth.signOut().then(function () { location.reload(); }); });
     }
     monta();
   }
@@ -176,8 +326,8 @@
     if (tela) { tela.hidden = false; return; }
     var css = document.createElement("style");
     css.textContent =
-      "#ecoLogin{position:fixed;inset:0;z-index:2147483000;background:#0f3d2e;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;font:16px/1.45 Figtree,system-ui,sans-serif}" +
-      "#ecoLogin .bx{width:100%;max-width:380px}" +
+      "#ecoLogin{position:fixed;inset:0;z-index:2147483000;background:#0f3d2e;color:#fff;/*A02-05*/display:flex;padding:24px;overflow:auto;font:16px/1.45 Figtree,system-ui,sans-serif}" +
+      "#ecoLogin .bx{width:100%;max-width:380px;margin:auto}" +
       "#ecoLogin h1{font:900 34px/1.1 Nunito,system-ui,sans-serif;margin:14px 0 6px;letter-spacing:-.5px}" +
       "#ecoLogin p{margin:0 0 18px;opacity:.85}" +
       "#ecoLogin label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}" +
@@ -216,6 +366,7 @@
     function ocupado(on) {
       ["ecoG", "ecoEnt", "ecoCri", "ecoEsq"].forEach(function (i) { $(i).disabled = on; });
       clearTimeout(vigia);
+      $("ecoEnt").textContent = on ? (modo === "criar" ? "Criando a conta…" : "Entrando…") : (modo === "criar" ? "Criar minha conta" : "Entrar");
       if (on) vigia = setTimeout(function () {
         if (auth.currentUser) return;
         ocupado(false); $("ecoEr").textContent = "Está demorando demais. Confira a internet e toque de novo.";
@@ -239,7 +390,7 @@
     }
     $("ecoOlho").addEventListener("click", function () {
       var ver = $("ecoS").type === "password";
-      $("ecoS").type = ver ? "text" : "password";
+      $("ecoS").type = $("ecoS2").type = ver ? "text" : "password";
       this.innerHTML = ver ? OLHO_FECHADO : OLHO_ABERTO;
       this.setAttribute("aria-label", ver ? "Esconder a senha" : "Mostrar a senha");
       this.setAttribute("aria-pressed", ver ? "true" : "false");
@@ -279,6 +430,7 @@
       ev.preventDefault(); var d = dados(); $("ecoEr").textContent = "";
       if (modo === "criar") {
         if (!d.e) { $("ecoEr").textContent = "Digite o e-mail que você quer usar."; $("ecoE").focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(d.e)) { $("ecoEr").textContent = ERR["auth/invalid-email"]; $("ecoE").focus(); return; }
         if (d.s.length < 6) { $("ecoEr").textContent = "Crie uma senha com pelo menos 6 letras ou números."; $("ecoS").focus(); return; }
         if (d.s !== d.s2) { $("ecoEr").textContent = "As duas senhas não estão iguais. Digite de novo."; $("ecoS2").focus(); return; }
         ocupado(true); auth.createUserWithEmailAndPassword(d.e, d.s).catch(falha); return;
@@ -292,7 +444,7 @@
       var d = dados();
       if (!d.e) { $("ecoEr").textContent = "Digite o seu e-mail acima e toque de novo em Esqueci a senha."; $("ecoE").focus(); return; }
       ocupado(true);
-      auth.sendPasswordResetEmail(d.e).then(function () { ocupado(false); $("ecoEr").textContent = "Pronto. Mandamos um e-mail para você criar uma senha nova."; }).catch(falha);
+      auth.sendPasswordResetEmail(d.e).then(function () { ocupado(false); $("ecoEr").textContent = "Pronto. Se " + d.e + " já tem conta, o e-mail para criar uma senha nova chega em alguns minutos. Olhe também o lixo eletrônico (spam)."; }).catch(falha);
     });
   }
 
@@ -301,6 +453,7 @@
     if (u) {
       // outra conta neste aparelho: esquece o perfil aberto pela conta anterior (cada conta escolhe o seu)
       try { if (sessionStorage.getItem("eco.uidSessao") !== u.uid) { sessionStorage.removeItem("minhasCompras.pidSessao"); sessionStorage.setItem("eco.uidSessao", u.uid); } } catch (e) {}
+      try { var ultU = localStorage.getItem("eco.uidAparelho"); if (ultU !== u.uid) { localStorage.setItem("eco.uidAparelho", u.uid); if (ultU) { Object.keys(localStorage).forEach(function (k) { if (/^(minhasCompras\.(pref|lgpd|ocultar)|finIntroVisto|ocCidBusca|apMercAtual)(@|$)/.test(k)) localStorage.removeItem(k); }); location.reload(); return; } } } catch (e) {}
       if (tela) { tela.hidden = true; try { ["ecoG", "ecoEnt", "ecoCri", "ecoEsq"].forEach(function (i) { var b = document.getElementById(i); if (b) b.disabled = false; }); } catch (e) {} }
       guardarEmail(u);
       preencherEmail(u);
@@ -313,7 +466,10 @@
     }
   });
 
-  window.economoSair = function () { auth.signOut().then(function () { location.reload(); }); };
+  var saiMesmo = 0;
+  window.economoSair = function () {
+    if (pend().n && Date.now() - saiMesmo > 8000) { saiMesmo = Date.now(); avisou = true; faixaPend("A sua última mudança ainda não foi salva. Se sair agora, ela se perde. Para sair assim mesmo, toque de novo."); return; }
+    auth.signOut().then(function () { location.reload(); }); };
 
   /* ---------- outras "tomadas" que o app pede ---------- */
   var downloads = {

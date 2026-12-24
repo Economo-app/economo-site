@@ -31,7 +31,9 @@
   async function emLotes(lista, fn, prog) {
     var feito = 0, falhas = 0;
     for (var k = 0; k < lista.length; k += 6) {
-      await Promise.all(lista.slice(k, k + 6).map(function (x) { return fn(x).then(function () { feito++; }, function () { falhas++; }); }));
+      var antes = feito, lote = lista.slice(k, k + 6);
+      await Promise.all(lote.map(function (x) { return fn(x).then(function () { feito++; }, function () { falhas++; }); }));
+      if (feito === antes) { falhas += lista.length - k - lote.length; if (prog) prog(lista.length, lista.length); break; }   // ninguém respondeu: para e avisa
       if (prog) prog(feito + falhas, lista.length);
     }
     return { feito: feito, falhas: falhas };
@@ -138,10 +140,12 @@
         try {
           var D = db(), lista2 = Object.keys(o.docs), pulados = 0;
           msg.textContent = "Trazendo… 0 de " + lista2.length;
+          var FV = await abreVindas(D, "admin/vindas");
           var r = await emLotes(lista2, async function (p) {
-            if (p === "admin/config") { var x = await D.doc(p).get(); if (x.exists) { pulados++; return; } }
-            await D.doc(p).set(o.docs[p]);
+            var x = await comPrazoM(D.doc(p).get()); if (x.exists || veio(FV, p)) { pulados++; anota(FV, p); return; }
+            await comPrazoM(D.doc(p).set(o.docs[p])); anota(FV, p);
           }, function (n, t) { msg.textContent = "Trazendo… " + n + " de " + t; });
+          await guardaVindas(FV);
           msg.textContent = "Pronto: " + (r.feito - pulados) + " itens trazidos" + (r.falhas ? ", " + r.falhas + " não foram (toque de novo para tentar)" : "") + ". Feche e abra o app para ver tudo.";
         } catch (e) { msg.textContent = "Não deu certo agora. Toque de novo para tentar."; }
         ocupar(btn, false);
@@ -152,6 +156,38 @@
   }
 
   /* ---------- 2) cada pessoa ---------- */
+  /*A14-34*/
+  // Do app antigo entra só o que ainda não existe aqui; nada do que a pessoa já tem é trocado; e o que já veio uma vez e ela apagou não volta.
+  function comPrazoM(p) { return Promise.race([p, new Promise(function (_, n) { setTimeout(function () { n(new Error("demorou")); }, 20000); })]); }
+  function marca(t) { var a = 5381, b = 52711; for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); a = (Math.imul(a, 33) ^ c) >>> 0; b = (Math.imul(b, 31) ^ c) >>> 0; } return a.toString(36) + b.toString(36); }
+  async function abreVindas(D, onde) { var s = await comPrazoM(D.doc(onde).get()), v = (s.exists && s.data()) || {}, F = { tem: {}, mudou: false, ref: D.doc(onde) }; (v.itens || []).forEach(function (x) { F.tem[x] = 1; }); return F; }
+  function veio(F, t) { return F.tem[marca(t)] === 1; }
+  function anota(F, t) { var m = marca(t); if (!F.tem[m]) { F.tem[m] = 1; F.mudou = true; } }
+  function guardaVindas(F) { if (!F.mudou) return Promise.resolve(); F.mudou = false; return comPrazoM(F.ref.set({ itens: Object.keys(F.tem).slice(-40000), em: new Date().toISOString() })).catch(function () { F.mudou = true; }); }
+  function vazioV(v) { return v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length) || (typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length); }
+  function comId(x) { return !!(x && typeof x === "object" && x.id); }
+  // a = o que está aqui; v = o que vem do app antigo
+  function juntar(F, p, a, v, n) {
+    n = n || 0; if (vazioV(v)) return a;
+    if (vazioV(a)) return n && veio(F, p) ? a : v;
+    if (Array.isArray(a) && Array.isArray(v)) { var ids = {}; a.forEach(function (x) { if (comId(x)) ids[x.id] = 1; }); return a.concat(v.filter(function (x) { return comId(x) && !ids[x.id] && !veio(F, p + "#" + x.id); })); }
+    if (typeof a === "object" && typeof v === "object" && !Array.isArray(a) && !Array.isArray(v) && n < 5) {
+      var r = Object.assign({}, a); Object.keys(v).forEach(function (k) { if (k in a) r[k] = juntar(F, p + "/" + k, a[k], v[k], n + 1); else if (!veio(F, p + "/" + k)) r[k] = v[k]; }); return r;
+    }
+    return a;
+  }
+  function anotaTudo(F, p, v, n) { n = n || 0; anota(F, p); if (n > 4 || !v || typeof v !== "object") return; if (Array.isArray(v)) v.forEach(function (x) { if (comId(x)) anota(F, p + "#" + x.id); }); else Object.keys(v).forEach(function (k) { anotaTudo(F, p + "/" + k, v[k], n + 1); }); }
+  // fichas de ajuste, cadastro, perfis e as públicas são somadas por dentro; compra, renda, fatura etc. entram inteiras ou não entram
+  function ehFicha(p) { return !/^data\//.test(p) || /\/lists\/(?:[^\/]+_)?(?:config|conta|perfis)\//.test(p); }
+  async function gravaVinda(D, F, p, v) {
+    var x = await comPrazoM(D.doc(p).get()), fi = ehFicha(p);
+    if (x.exists) {
+      if (!fi) { anota(F, p); return; }
+      var cur = x.data(), nv = juntar(F, p, cur, v); if (estavel(nv) !== estavel(cur)) await comPrazoM(D.doc(p).set(nv)); anotaTudo(F, p, v); return;
+    }
+    if (veio(F, p)) return;                       // já veio uma vez e a pessoa apagou
+    await comPrazoM(D.doc(p).set(v)); if (fi) anotaTudo(F, p, v); else anota(F, p);
+  }
   async function trazerMeus(o, msg) {
     var u = eu(), D = db();
     if (!u || !D) { msg.textContent = "Entre na sua conta primeiro."; return; }
@@ -169,19 +205,22 @@
     }
     for (var c of Object.keys(o.pub || {})) {
       if (PUBLICAS.indexOf(c) < 0) continue;
-      var velho = trocaId(o.pub[c], o.de, novo), atual = {};
-      try { var x = await D.doc(c + "/" + novo).get(); if (x.exists) atual = x.data() || {}; } catch (e) {}
+      var velho = trocaId(o.pub[c], o.de, novo);
       // em "usuarios" ficam o aceite dos termos e o e-mail de agora; no resto vale o que a pessoa já tinha
-      tarefas.push([c + "/" + novo, c === "usuarios" ? Object.assign({}, velho, atual) : Object.assign({}, atual, velho)]);
+      tarefas.push([c + "/" + novo, velho]);
     }
+    if (navigator.onLine === false) { msg.textContent = "Sem internet agora. Nada foi mudado. Toque de novo quando ela voltar."; return; }
     msg.textContent = "Trazendo seus dados… 0 de " + tarefas.length;
-    var r = await emLotes(tarefas, function (t) { return D.doc(t[0]).set(t[1]); }, function (n, t) { msg.textContent = "Trazendo seus dados… " + n + " de " + t; });
+    var F = await abreVindas(D, base + "/lists/conta/vindas");
+    var r = await emLotes(tarefas, function (t) { return gravaVinda(D, F, t[0], t[1]); }, function (n, t) { msg.textContent = "Trazendo seus dados… " + n + " de " + t; });
+    await guardaVindas(F);
+    if (r.falhas && !r.feito) { msg.textContent = "Sem resposta da internet agora. Nada foi trazido. Toque de novo para tentar."; return; }
     // aviso para o painel juntar (só com o toque do dono). Gravado sem a "embalagem" do app para as regras do banco
     // conferirem que o e-mail é o do login de quem gravou.
     try {
       var cad = o.docs["lists/conta/cadastro"] || {};
-      await raw().doc("migra/" + novo).set({ de: String(o.de).slice(0, 80), email: u.email || "", verificado: u.emailVerified === true,
-        em: new Date().toISOString(), itens: r.feito, nome: String(cad.nome || "").slice(0, 80), emailArquivo: String(cad.email || "").slice(0, 120) });
+      await comPrazoM(raw().doc("migra/" + novo).set({ de: String(o.de).slice(0, 80), email: u.email || "", verificado: u.emailVerified === true,
+        em: new Date().toISOString(), itens: r.feito, nome: String(cad.nome || "").slice(0, 80), emailArquivo: String(cad.email || "").slice(0, 120) }));
     } catch (e) {}
     if (r.falhas) { msg.textContent = r.falhas + " itens não vieram. Toque de novo para tentar."; return; }
     // Abre direto o perfil de pessoa que a pessoa mais usava no app antigo (o que tem mais compras),
@@ -201,7 +240,7 @@
     setTimeout(function () { location.reload(); }, 1500);
   }
   /* ---------- conta antiga com vários perfis (ex.: a família usava a mesma conta) ---------- */
-  var NOMES = ["compras", "carrinho", "lista", "renda", "faturas", "contas", "extratos", "fotos", "config", "folhetos", "pendentes", "abastecidas", "anotados"];
+  var NOMES = ["compras", "carrinho", "lista", "renda", "faturas", "contas", "extratos", "fotos", "config", "folhetos", "pendentes", "abastecidas", "anotados", "econ", "cartoes", "dieta"];
   function perfisDoArquivo(o) {
     var L = [], cont = {};
     Object.keys(o.docs).forEach(function (rel) {
@@ -241,7 +280,7 @@
       var bx = el('<div id="ecoMigEsc" role="dialog" aria-modal="true" aria-labelledby="ecoMigEscT" style="position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;font:16px/1.45 Figtree,system-ui,sans-serif">' +
         '<div style="background:#fff;color:#1d1f1c;width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))">' +
         '<h2 id="ecoMigEscT" style="font:800 21px/1.2 Nunito,system-ui,sans-serif;margin:0 0 6px">Qual destes perfis é o seu?</h2>' +
-        '<p style="margin:0 0 14px;color:#555">No app antigo, a mesma conta tinha várias pessoas. Escolha só o seu: as compras, a renda, a fatura, a foto e os pontos dele vêm para o seu perfil aqui. Os perfis das outras pessoas ficam de fora.</p>' +
+        '<p style="margin:0 0 14px;color:#555">No app antigo, a mesma conta tinha várias pessoas. Escolha só o seu: as compras, a renda, a fatura, a foto e os pontos dele vêm para o seu perfil aqui. Os perfis das outras pessoas ficam de fora. Se este arquivo já foi trazido antes, as cópias dos outros perfis que vieram dele e que ninguém mudou saem desta conta; o que você criou ou mudou fica.</p>' +
         '<div id="ecoMigEscL"></div>' +
         '<button type="button" id="ecoMigEscN" style="width:100%;min-height:48px;margin-top:6px;border-radius:12px;border:1.5px solid #ccc;background:#fff;font:700 16px Figtree,system-ui,sans-serif">Cancelar</button></div></div>');
       var L = bx.querySelector("#ecoMigEscL");
@@ -269,19 +308,21 @@
     if (!esc0) { msg.textContent = "Nada foi trazido."; return; }
     var dest = "p0"; try { dest = sessionStorage.getItem("minhasCompras.pidSessao") || "p0"; } catch (e) {}
     if (ids[dest] && dest !== "p0") dest = "p0";   // o perfil aberto agora não pode ser um dos que vieram do arquivo
+    if (navigator.onLine === false) { msg.textContent = "Sem internet agora. Nada foi mudado. Toque de novo quando ela voltar."; return; }
     msg.textContent = "Arrumando… não feche o app.";
+    var F = await abreVindas(D, base + "/lists/conta/vindas");
     var apagar = [], gravar = [];
     // 1) tira desta conta as cópias que uma vinda anterior deste mesmo arquivo deixou e que não são do perfil escolhido
     //    (perfis e dados das outras pessoas). Os originais continuam no app antigo e no arquivo.
     for (var rel of Object.keys(o.docs)) {
       var pm = rel.match(/^lists\/perfis\/([^/]+)$/);
-      if (pm) { if (pm[1] !== dest && pm[1] !== "p0") apagar.push({ p: base + "/" + rel }); continue; }
+      if (pm) { if (pm[1] !== dest && pm[1] !== "p0") apagar.push({ p: base + "/" + rel, igual: trocaId(o.docs[rel], o.de, novo) }); continue; }
       var dn = donoDoCaminho(rel); if (!dn) continue;
-      if (dn.pid !== "p0") { if (dn.pid !== dest) apagar.push({ p: base + "/" + rel }); continue; }
+      if (dn.pid !== "p0") { if (dn.pid !== dest) apagar.push({ p: base + "/" + rel, igual: trocaId(o.docs[rel], o.de, novo) }); continue; }
       // dados do "Principal" antigo (de outra pessoa) que caíram no seu perfil principal saem
 
       //    (ajustes de tela, "config", só saem se estiverem iguaizinhos ao arquivo: podem ser os seus de agora)
-      if (esc0.id !== "p0" && dest === "p0") apagar.push(dn.n === "config" ? { p: base + "/" + rel, igual: trocaId(o.docs[rel], o.de, novo) } : { p: base + "/" + rel });
+      if (esc0.id !== "p0" && dest === "p0") apagar.push({ p: base + "/" + rel, igual: trocaId(o.docs[rel], o.de, novo) });
     }
     // 2) os dados do perfil escolhido vão para o perfil aberto agora
     for (var rel2 of Object.keys(o.docs)) {
@@ -292,12 +333,13 @@
     apagar = apagar.filter(function (a) { return !destinos[a.p]; });
     var r1 = await emLotes(apagar, async function (a) {
       if (a.igual !== undefined) {
-        var x = await D.doc(a.p).get(); if (!x.exists) return;
+        var x = await comPrazoM(D.doc(a.p).get()); if (!x.exists) return;
         if (estavel(x.data()) !== estavel(a.igual)) return;    // mudou depois de vir: é da pessoa, fica
       }
       await D.doc(a.p).delete();
     }, function (n, t) { msg.textContent = "Arrumando… " + n + " de " + t; });
-    var r2 = await emLotes(gravar, function (g) { return D.doc(g[0]).set(g[1]); }, function (n, t) { msg.textContent = "Trazendo o seu perfil… " + n + " de " + t; });
+    var r2 = await emLotes(gravar, function (g) { return gravaVinda(D, F, g[0], g[1]); }, function (n, t) { msg.textContent = "Trazendo o seu perfil… " + n + " de " + t; });
+    await guardaVindas(F);
     // 3) a foto e a cor do perfil antigo vão para o seu perfil (o nome e o PIN de agora ficam)
     try {
       var pp = await D.doc(base + "/lists/perfis/" + dest).get(), atual = pp.exists ? (pp.data() || {}) : { id: dest, nome: esc0.nome };
@@ -310,8 +352,8 @@
     // a conta antiga era de várias pessoas: marca para o painel NÃO juntar essa conta antiga com esta
     try { var mg = await raw().doc("migra/" + novo).get(); if (mg.exists) { var md = mg.data() || {}; if (!md.juntado) await raw().doc("migra/" + novo).set(Object.assign({}, md, { itens: -1 })); } } catch (e) {}
     try { sessionStorage.setItem("minhasCompras.pidSessao", dest); } catch (e) {}
-    msg.textContent = "Pronto! O seu perfil chegou com " + esc0.n + (esc0.n === 1 ? " compra" : " compras") + ". Abrindo o app…";
-    setTimeout(function () { location.reload(); }, 1800);
+    msg.textContent = "Pronto! O seu perfil chegou com " + esc0.n + (esc0.n === 1 ? " compra" : " compras") + ". Abrindo o app…" + (o.pub && o.pub.mercados ? " A loja deste arquivo não veio junto: se ela for sua, peça ajuda em Enviar sugestão." : "");
+    setTimeout(function () { location.reload(); }, o.pub && o.pub.mercados ? 6000 : 1800);
   }
   function linkPessoa() {
     var sub = document.getElementById("cadSub");
