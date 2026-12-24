@@ -159,7 +159,14 @@
     var novo = u.uid, base = "data/users/" + novo, tarefas = [];
     // Arquivo de uma conta antiga usada por várias pessoas (vários perfis de pessoa): traz só o perfil escolhido
     if (perfisDoArquivo(o).filter(function (p) { return p.tipo === "pf"; }).length > 1) return trazerUmPerfil(o, msg, u);
-    Object.keys(o.docs).forEach(function (rel) { tarefas.push([base + "/" + rel, trocaId(o.docs[rel], o.de, novo)]); });
+    for (var rel of Object.keys(o.docs)) {
+      var dd = trocaId(o.docs[rel], o.de, novo);
+      // perfil que já tem PIN aqui: o PIN de agora fica (o resto vem do app antigo)
+      if (/^lists\/perfis\/[^/]+$/.test(rel) && dd && typeof dd === "object") {
+        try { var cur = await D.doc(base + "/" + rel).get(), cd = cur.exists ? (cur.data() || {}) : null; if (cd && cd.pin) dd = Object.assign({}, dd, { pin: cd.pin }); } catch (e) {}
+      }
+      tarefas.push([base + "/" + rel, dd]);
+    }
     for (var c of Object.keys(o.pub || {})) {
       if (PUBLICAS.indexOf(c) < 0) continue;
       var velho = trocaId(o.pub[c], o.de, novo), atual = {};

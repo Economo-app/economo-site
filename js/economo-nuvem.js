@@ -419,6 +419,52 @@
     return "Para abrir o painel, confirme o seu e-mail: mandamos um link para " + u.email + ". Abra o link e depois toque de novo em Desenvolvedor.";
   };
 
+  // "Esqueci o PIN": confirma que é o dono da conta (entra de novo com o Google ou com a senha da conta)
+  window.economoConfirmarConta = function () {
+    var u = auth.currentUser;
+    if (!u) return Promise.resolve("Entre na sua conta de novo para redefinir o PIN.");
+    var prov = (u.providerData || []).map(function (x) { return x && x.providerId; });
+    if (prov.indexOf("google.com") >= 0) {
+      var g = new firebase.auth.GoogleAuthProvider();
+      try { g.setCustomParameters({ login_hint: u.email || "" }); } catch (e) {}
+      return u.reauthenticateWithPopup(g).then(function () { return true; }).catch(function (e) {
+        var c = (e && e.code) || "";
+        if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return "";
+        if (c === "auth/user-mismatch") return "Escolha a mesma conta do Google com que você entrou no app.";
+        if (c === "auth/popup-blocked") return "O celular bloqueou a janela do Google. Toque de novo em \"Esqueci o PIN\".";
+        return "Não consegui confirmar a sua conta agora. Confira a internet e tente de novo.";
+      });
+    }
+    return new Promise(function (ok) {
+      var f = document.createElement("div");
+      f.setAttribute("role", "dialog");
+      f.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px";
+      f.innerHTML = '<form style="background:#fff;color:#1b1b1b;border-radius:18px;padding:20px;max-width:380px;width:100%;font:16px/1.4 Nunito,system-ui,sans-serif">' +
+        '<b style="font-size:19px;display:block;margin-bottom:6px">Confirme que é você</b>' +
+        '<p style="margin:0 0 12px;color:#555">Digite a senha da sua conta (' + String(u.email || "").replace(/[<>&"]/g, "") + '). Depois você cria um PIN novo.</p>' +
+        '<input type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;font-size:17px;padding:12px;border:1.5px solid #ccc;border-radius:12px">' +
+        '<div style="color:#b42318;min-height:20px;margin-top:6px;font-size:14px"></div>' +
+        '<div style="display:flex;gap:8px;margin-top:8px"><button type="submit" style="flex:1;padding:12px;border:0;border-radius:12px;background:#22B15A;color:#fff;font-weight:800;font-size:16px">Confirmar</button>' +
+        '<button type="button" style="flex:1;padding:12px;border:1.5px solid #ccc;border-radius:12px;background:#fff;font-weight:800;font-size:16px">Cancelar</button></div></form>';
+      document.body.appendChild(f);
+      var fm = f.querySelector("form"), inp = f.querySelector("input"), er = fm.children[3], bts = f.querySelectorAll("button");
+      function fim(r) { try { f.remove(); } catch (e) {} ok(r); }
+      bts[1].onclick = function () { fim(""); };
+      fm.onsubmit = function (ev) {
+        ev.preventDefault(); if (!inp.value) { er.textContent = "Digite a senha."; return; }
+        bts[0].disabled = true; er.textContent = "Conferindo…";
+        var cred = firebase.auth.EmailAuthProvider.credential(u.email, inp.value);
+        u.reauthenticateWithCredential(cred).then(function () { fim(true); }).catch(function (e) {
+          bts[0].disabled = false; inp.value = "";
+          var c = (e && e.code) || "";
+          er.textContent = (c === "auth/wrong-password" || c === "auth/invalid-credential" || c === "auth/invalid-login-credentials") ? "Senha errada. Se não lembra, saia do app e use \"Esqueci a senha\"." :
+            c === "auth/too-many-requests" ? "Muitas tentativas. Espere alguns minutos." : "Não consegui conferir agora. Confira a internet.";
+        });
+      };
+      setTimeout(function () { inp.focus(); }, 50);
+    });
+  };
+
   window.claude = {
     economoNuvem: true,
     use: function (nome) {
