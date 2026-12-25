@@ -397,9 +397,13 @@
       '<div class="er" id="ecoEr" role="status" aria-live="polite"></div>' +
       '<button class="p" id="ecoEnt" type="submit">Entrar</button>' +
       '<button class="s" id="ecoCri" type="button">Criar conta</button>' +
-      '<button class="lk" id="ecoEsq" type="button">Esqueci a senha</button></form></div>';
+      '<button class="lk" id="ecoEsq" type="button">Esqueci a senha</button></form><p id="ecoAj" style="margin:14px 0 0;font-size:15px"></p></div>';
     document.body.appendChild(tela);
     var $ = function (id) { return document.getElementById(id); };
+    try { // quem não consegue entrar também tem suporte: e-mail sempre; WhatsApp quando o aparelho já conhece o número
+      var ajZ = (localStorage.getItem("priceCity.suporte") || "").replace(/\D/g, "");
+      $("ecoAj").innerHTML = 'Não consegue entrar? <a href="mailto:pricecity01@gmail.com" style="color:inherit;font-weight:700">Escreva para o suporte</a>' + (/^\d{10,11}$/.test(ajZ) ? ' ou <a target="_blank" rel="noopener" href="https://wa.me/55' + ajZ + '" style="color:inherit;font-weight:700">chame no WhatsApp</a>' : "") + ".";
+    } catch (e) {}
     // botões ficam desativados só enquanto o login trabalha; se passar de 20 s sem resposta, voltam com aviso
     var vigia = null;
     function ocupado(on) {
