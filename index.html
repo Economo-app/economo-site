@@ -91,12 +91,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div id="uso4Abre" role="status" style="position:fixed;inset:0;z-index:2147483600;background:#0f3d2e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;font:600 17px/1.45 Nunito,Figtree,system-ui,sans-serif"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#22B15A"/><rect x="27" y="29" width="7.5" height="18" rx="1.6" fill="#FBFBF8"/><rect x="36" y="17" width="8.5" height="30" rx="1.6" fill="#FF8A1F"/><rect x="46" y="24.5" width="6.5" height="22.5" rx="1.6" fill="#FBFBF8"/></svg><b style="font-size:34px;line-height:1.1;letter-spacing:-.5px">Price <span style="color:#FF8A1F">City</span></b><span id="uso4AbreT">Abrindo…</span><button id="uso4AbreB" type="button" onclick="location.reload()" style="display:none;min-height:50px;padding:0 22px;border:0;border-radius:12px;background:#fff;color:#0f3d2e;font:800 16px Nunito,system-ui,sans-serif">Tentar de novo</button></div>
 <script>(function(){var e=document.getElementById("uso4Abre"),t=Date.now(),v=function(i){var x=document.getElementById(i);return x&&!x.hidden};var k=setInterval(function(){var w=document.getElementById("pfWait");if(v("ecoLogin")||v("ecoFalha")||(window.uso4App&&(!w||w.hidden||!w.classList.contains("pfq")))){clearInterval(k);e.remove();return}if(Date.now()-t>25000){document.getElementById("uso4AbreT").textContent="Está demorando mais que o normal. Confira a internet.";document.getElementById("uso4AbreB").style.display="block"}},50)})()</script>
 <script>window.ECONOMO_DONOS=["visualoop01@gmail.com"];</script>
-<script src="js/firebase-app-compat.js?v=2026.12.24.2306"></script>
-<script src="js/firebase-auth-compat.js?v=2026.12.24.2306"></script>
-<script src="js/firebase-firestore-compat.js?v=2026.12.24.2306"></script>
-<script src="js/economo-ia-sdk.js?v=2026.12.24.2306"></script>
-<script src="js/economo-nuvem.js?v=2026.12.24.2306"></script>
-<script src="js/economo-migra.js?v=2026.12.24.2306"></script>
+<script src="js/firebase-app-compat.js?v=2026.12.25.0032"></script>
+<script src="js/firebase-auth-compat.js?v=2026.12.25.0032"></script>
+<script src="js/firebase-firestore-compat.js?v=2026.12.25.0032"></script>
+<script src="js/economo-ia-sdk.js?v=2026.12.25.0032"></script>
+<script src="js/economo-nuvem.js?v=2026.12.25.0032"></script>
+<script src="js/economo-migra.js?v=2026.12.25.0032"></script>
 <style>
 header{padding:calc(18px + env(safe-area-inset-top)) 18px 6px;max-width:720px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-size:32px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
@@ -4861,7 +4861,7 @@ $("#pinFid").addEventListener("click",async()=>{if(!perfAlvo)return;$("#pinErr")
 $("#perfGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;setTimeout(()=>{try{const v=fidPode&&perfAlvo&&perfAlvo.id===b.dataset.pf&&fidTem(perfAlvo.id)&&!$("#pinForm").hidden;const f=$("#pinFid");f.hidden=!v;if(v){f.textContent="Entrar com "+FIDNOME;f.click()}}catch(er){}},0)});
 setInterval(()=>{try{if(!$("#cfgScr").hidden)fidAtualiza()}catch(e){}},1500);
 // ---------- PAINEL DO DESENVOLVEDOR ----------
-const APPV="2026.12.24.2306";
+const APPV="2026.12.25.0032";
 $("#devForgot").addEventListener("click",async()=>{$("#devErr").textContent="";if(typeof window.economoConfirmarConta==="function"){const r=await window.economoConfirmarConta();if(r!==true){if(r)$("#devErr").textContent=r;return}}$("#devForm").dataset.novo="1";$("#devPinL").textContent="Crie o PIN novo do desenvolvedor (4 a 6 números)";$("#devPin").value="";$("#devPin").focus()});
 const NOVIDADES=[["11/12","Entrada separada: pessoa física ou estabelecimento, cada um com seus perfis e PIN"],["11/12","Área do estabelecimento: painel, produtos, promoções, folheto com fotos e loja"],["11/12","Tela Hoje, onde comprar mais barato, preços da comunidade, despensa, avisos de preço, trocas e retrato do mês"],["11/12","Vale-alimentação, extrato da conta corrente com cruzamento, cidade da compra"],["11/12","Renda, fatura, reserva de emergência, perfis com PIN, pedido de entrega pelo WhatsApp"]];
 let devOk=false,devUsers=[];
@@ -5421,7 +5421,7 @@ document.addEventListener("click",async e=>{
 });
 
 // ---------- MERCADOS VISTOS NOS CUPONS: CONVITE E IMPORTAÇÃO ----------
-const APP_URL="https://economo-app.github.io/economo-site/";
+const APP_URL="https://pricecity.com.br/";
 function mercadoCadastrado(nome,cid,cnpj){const k=key(nome),c=key(normCidade(cid||""));return globalMercsAtivos().some(m=>(cnpj&&m.cnpj&&cnDoc(String(m.cnpj))===cnpj)||((!c||!m.cidade||key(normCidade(m.cidade))===c)&&(key(m.nome)===k||sim(m.nome,nome)>=.82)))}
 function leadsCom(){const by=new Map();for(const c of comunidade){if(!c||!c.m)continue;const cn=cnDoc(c.cn),id=cn||key(c.m)+"|"+key(c.c||"");
     const x=by.get(id)||{id,nome:String(c.m).slice(0,40),cidade:c.c||"",cnpj:cn,clientes:new Set(),cupons:0,prod:new Set(),ult:""};x.cupons++;if(c._u)x.clientes.add(c._u);for(const it of c.i||[])if(it&&it.n)x.prod.add(key(it.n));if(String(c.d)>x.ult)x.ult=String(c.d);if(!x.cnpj&&cn)x.cnpj=cn;by.set(id,x)}
@@ -5829,7 +5829,7 @@ document.addEventListener("change",async e=>{const t=e.target;if(!t||t.tagName!=
 // aviso de versão nova: o app compara a versão dele com a publicada
 function verCheca(){try{if(!window.__ecoDB)return;fetch("versao.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(x=>{const v=x&&x.v;const el=$("#atuAv");if(!el)return;const precisa=!!(v&&String(v)>APPV);uso4Ver=precisa?String(v):"";uso4Agenda();el.style.display=precisa?"flex":"none";if(precisa){let t=null;try{t=JSON.parse(localStorage.getItem("atuTentou")||"null")}catch(er){}if(t&&t.de===APPV&&Date.now()-t.em<600000){el.querySelector("span").textContent="O celular ainda está com a versão antiga. Feche o Price City de vez e abra de novo pelo link.";const b=$("#atuOk");b.textContent="Copiar o link";b.dataset.copia="1"}}}).catch(()=>{})}catch(e){}}
 setTimeout(verCheca,4000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheca()});setInterval(verCheca,300000);
-document.addEventListener("click",async e=>{const b=e.target.closest("#atuOk");if(!b)return;if(b.dataset.copia){try{await navigator.clipboard.writeText("https://economo-app.github.io/economo-site/");toast("Link copiado. Feche o app e abra por ele.")}catch(er){toast("Feche o app e abra de novo pelo link do Price City.")}return}try{localStorage.setItem("atuTentou",JSON.stringify({de:APPV,em:Date.now()}))}catch(er){}try{location.reload()}catch(er){}});
+document.addEventListener("click",async e=>{const b=e.target.closest("#atuOk");if(!b)return;if(b.dataset.copia){try{await navigator.clipboard.writeText("https://pricecity.com.br/");toast("Link copiado. Feche o app e abra por ele.")}catch(er){toast("Feche o app e abra de novo pelo link do Price City.")}return}try{localStorage.setItem("atuTentou",JSON.stringify({de:APPV,em:Date.now()}))}catch(er){}try{location.reload()}catch(er){}});
 // ---------- QUEM VÊ AS PRÉVIAS ----------
 // O desenvolvedor sempre vê. As outras contas só veem se estiverem liberadas no painel (folhetos/_previas).
 const PREVDOC="folhetos/_previas";var prevUids={};
@@ -6623,7 +6623,7 @@ function pvCidades(){if(!cidPedido)cidCarregar();const A=(CIDAG&&CIDAG.cidades)|
   ${daUF.length?daUF.slice(0,15).map(x=>`<button class="pvRow pnCid" data-cdcid="${esc(x.c)}"><div class="pvN"><b>${esc(x.c)}</b><span class="pvMeta">${pl(x.pessoas,"pessoa","pessoas")} · ${pl(cidCupons(x.c,x.uf),"cupom","cupons")}</span></div><span class="pvMeta">›</span></button>`).join(""):`<p class="pvNote" style="margin-top:6px">Nenhuma cidade de ${esc(pvUf)} ainda.</p>`}
   ${daUF.length>15?`<div class="pvMeta" style="padding-top:8px">e mais ${daUF.length-15} cidades</div>`:""}</div>`;
  const brasil=`<div class="pvCard"><h3>No Brasil</h3><div class="pvMeta">${pl(totP,"pessoa","pessoas")} em ${pl(todas.length,"cidade","cidades")} de ${pl(new Set(todas.map(x=>x.uf)).size,"estado","estados")}</div></div>`;
- return`<p class="pvSub">Veja onde o Price City já chegou, pelos cadastros. Quanto mais gente na cidade, mais preços para comparar.</p>${topo}${lista}${estado}${brasil}<div class="pvBtns"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(`Estou usando o Price City para comparar preços de mercado em ${pvCid}. Entra também: https://economo-app.github.io/economo-site/`)}" target="_blank" rel="noopener">Convidar alguém de ${esc(pvCid)} pelo WhatsApp</a></div><p class="pvNote">A cidade de cada pessoa vem do cadastro. Os números se atualizam quando alguém novo se cadastra.</p>`}
+ return`<p class="pvSub">Veja onde o Price City já chegou, pelos cadastros. Quanto mais gente na cidade, mais preços para comparar.</p>${topo}${lista}${estado}${brasil}<div class="pvBtns"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(`Estou usando o Price City para comparar preços de mercado em ${pvCid}. Entra também: https://pricecity.com.br/`)}" target="_blank" rel="noopener">Convidar alguém de ${esc(pvCid)} pelo WhatsApp</a></div><p class="pvNote">A cidade de cada pessoa vem do cadastro. Os números se atualizam quando alguém novo se cadastra.</p>`}
 PVT.cidades=["Cidades no Price City",pvCidades];
 $("#pvScr").addEventListener("click",async e=>{if(pvAtual!=="cidades")return;const c=e.target.closest("[data-cdcid]");if(c){pvCid=c.dataset.cdcid;pvRender();$("#pvScr").scrollTop=0;return}
  });
