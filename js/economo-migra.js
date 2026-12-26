@@ -270,7 +270,7 @@
     setTimeout(function () { location.reload(); }, 1500);
   }
   /* ---------- conta antiga com vários perfis (ex.: a família usava a mesma conta) ---------- */
-  var NOMES = ["compras", "carrinho", "lista", "renda", "faturas", "contas", "extratos", "fotos", "config", "folhetos", "pendentes", "abastecidas", "anotados", "econ", "cartoes", "dieta"];
+  var NOMES = ["compras", "carrinho", "lista", "renda", "faturas", "contas", "extratos", "fotos", "config", "folhetos", "pendentes", "abastecidas", "anotados", "econ", "cartoes", "dieta", "energia"];
   function perfisDoArquivo(o) {
     var L = [], cont = {};
     Object.keys(o.docs).forEach(function (rel) {

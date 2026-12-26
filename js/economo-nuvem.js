@@ -274,8 +274,9 @@
   }
 
   /* ---------- termos de uso: aceitar uma vez (e de novo quando mudarem) ---------- */
-  var TERMOS_V = 4;   /*A14-P2*/ /*A14-61*/ // 2 (24/12/2026): os preços dos cupons ajudam a cidade automaticamente
+  var TERMOS_V = 5;   /*A14-P2*/ /*A14-61*/ // 2 (24/12/2026): os preços dos cupons ajudam a cidade automaticamente
                       // 3 (24/12/2026): quem mantém o app, uso do Google na leitura e no Assistente, 18 anos, dado de saúde, guarda sem prazo, excluir a conta
+                      // 5 (26/12/2026): dados fora do Brasil, regras de uso, preços e contas são estimativa, conta de luz, limite diário da IA
   window.economoTermos = { v: 0 };   // versão que esta conta aceitou: o app só compartilha preços a partir da 2
   /*A14-32*/
   // lê até conseguir; enquanto não consegue, mostra "Não consegui abrir os seus dados agora" (nunca os termos nem o cadastro)
@@ -327,7 +328,7 @@
       var bx = tela.querySelector(".bx");
       bx.innerHTML = '<h1 id="ecoTit" style="font-size:28px">Termos de uso e privacidade</h1>' +
         (depois ? '<p><b>Os termos mudaram.</b> ' + (antes < 2 ? 'Os preços dos produtos dos seus cupons passam a ajudar a cidade automaticamente. Vão só data, cidade, mercado, produto e preço. Seu nome não aparece. ' : '') +
-          'Agora eles dizem quem mantém o app e o contato; que a leitura automática e o Assistente enviam o conteúdo ao Google, que no plano grátis pode usá-lo para melhorar os produtos dele; que o app é para quem tem 18 anos ou mais; que dado de saúde só é guardado com a sua autorização; que nada é apagado sozinho; e como excluir a sua conta.</p>' : '<p>Para usar o Price City, leia e aceite como o app cuida dos seus dados.</p>') +
+          (antes >= 4 ? 'Agora eles dizem que os dados podem ficar em computadores do Google fora do Brasil; trazem as regras de uso do app; explicam que preços e simulações são estimativas; o que fica guardado da conta de luz; e o limite diário da leitura automática. Nada do que você cadastrou muda.</p>' : 'Agora eles dizem quem mantém o app e o contato; que a leitura automática e o Assistente enviam o conteúdo ao Google, que no plano grátis pode usá-lo para melhorar os produtos dele; que o app é para quem tem 18 anos ou mais; que dado de saúde só é guardado com a sua autorização; que nada é apagado sozinho; como excluir a sua conta; que os dados podem ficar em computadores do Google fora do Brasil; e as regras de uso do app.</p>') : '<p>Para usar o Price City, leia e aceite como o app cuida dos seus dados.</p>') +
         '<div style="background:#fff;color:#1d1f1c;border-radius:14px;padding:14px 16px 4px;max-height:52vh;overflow:auto;font-size:14px;line-height:1.5"><ul style="padding-left:18px;margin:0">' + fonte.innerHTML + '</ul></div>' +
         '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;font-weight:600"><input type="checkbox" id="ecoTOk" style="width:22px;height:22px;min-height:0;margin:1px 0 0;flex:none"> Li e aceito os termos de uso e a política de privacidade.</label>' +
         '<button class="p" id="ecoTGo" type="button" disabled>Aceitar e continuar</button>' +
@@ -586,11 +587,31 @@
     t = String(t || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
     return JSON.parse(t);
   }
+  /* Limite por pessoa: a cota grátis é uma só para todo mundo; assim ninguém gasta sozinho a de todos.
+     Conta o que o Google respondeu, por conta e por dia, na área privada da pessoa (lists/privado/ia) e no aparelho; vale o maior. */
+  var IA_DIA = 60, iaMem = null;
+  function iaHoje() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function iaDono() { var u = auth.currentUser; return !!(u && u.email && DONOS.indexOf(u.email.toLowerCase()) >= 0); }
+  async function iaUso(u) {
+    var h = iaHoje(); if (iaMem && iaMem.u === u.uid && iaMem.d === h) return iaMem;
+    var n = 0; try { var l = JSON.parse(localStorage.getItem("eco.iaUso." + u.uid) || "null"); if (l && l.d === h) n = +l.n || 0; } catch (e) {}
+    try { var s = await comPrazo(fs.doc("data/users/" + u.uid + "/lists/privado/ia").get(), 4000), x = s && s.exists && s.data(); if (x && x.d === h) n = Math.max(n, +x.n || 0); } catch (e) {}
+    if (!(iaMem && iaMem.u === u.uid && iaMem.d === h)) iaMem = { u: u.uid, d: h, n: n };
+    return iaMem;
+  }
+  function iaSoma(u) {
+    var h = iaHoje(); if (!iaMem || iaMem.u !== u.uid || iaMem.d !== h) iaMem = { u: u.uid, d: h, n: 0 };
+    iaMem.n++; var o = { d: h, n: iaMem.n };
+    try { localStorage.setItem("eco.iaUso." + u.uid, JSON.stringify(o)); } catch (e) {}
+    try { fs.doc("data/users/" + u.uid + "/lists/privado/ia").set(o).catch(function () {}); } catch (e) {}
+  }
   var sample = {
     limits: function () { return Promise.resolve({ images: true }); },
     json: async function (prompt, o) {
       if (!window.EcoIA) throw Object.assign(new Error("ia indisponível"), { code: "not_available" });
       if (typeof navigator !== "undefined" && navigator.onLine === false) throw Object.assign(new Error("sem internet"), { code: "offline", detalhe: "sem internet" });
+      var quemIA = auth.currentUser;
+      if (quemIA && !iaDono() && (await iaUso(quemIA)).n >= IA_DIA) throw Object.assign(new Error("Você já usou as " + IA_DIA + " leituras e perguntas de hoje. Elas voltam amanhã. Enquanto isso, dá para digitar."), { code: "ia_dia" });
       if (!fazModelo) fazModelo = window.EcoIA.criar(CFG, APP_CHECK ? CHAVE_SITE : "");
       var partes = [String(prompt)];
       var imgs = (o && o.images) || [];
@@ -605,6 +626,7 @@
         var idx = ordem[n];
         try {
           var r = await fazModelo(MODELOS[idx], true).generateContent(partes);
+          if (quemIA) iaSoma(quemIA);
           modeloBom = idx; try { localStorage.setItem("eco.iaModelo", MODELOS[idx]); } catch (e) {}
           var t = r.response.text();
           try { return limpaJson(t); } catch (e) { throw Object.assign(new Error("json"), { text: t }); }
