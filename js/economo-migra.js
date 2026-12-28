@@ -147,17 +147,18 @@
     box.innerHTML = '<p class="pmeta" style="margin-top:10px">Procurando contas para juntar…</p>';
     var L; try { L = await comPrazoM(pedidosJuntar()); } catch (e) { box.innerHTML = '<p class="pmeta" style="margin-top:10px">Não consegui ver agora as contas para juntar.</p><button class="btn sm ghost" type="button" data-ecotenta="1">Tentar de novo</button>'; return; }
     box.__L = L;
-    box.innerHTML = L.length ? '<h3 class="sub3" style="margin-top:14px">Contas para juntar (' + L.length + ')</h3><p class="hint">Estas pessoas trouxeram os dados do app antigo. Confira cada uma antes de juntar.</p>' + L.map(linhaPedido).join("") : "";
+    box.innerHTML = L.length ? '<h3 class="sub3" style="margin-top:18px">Limpar cadastros antigos (' + L.length + ')</h3><p class="hint">Opcional. Compras, renda e finanças destas pessoas já vieram com elas. O botão Juntar passa a loja, os preços publicados e as liberações do cadastro antigo para a conta nova e apaga a cópia velha. Para quem não tinha loja nem preço publicado, pode deixar como está.</p>' + L.map(linhaPedido).join("") : "";
   }
   function cartaoDev() {
     var body = document.getElementById("devBody");
     if (!body || body.hidden || document.getElementById("ecoMigDev")) return;
     var bar = body.querySelector(".devBar");
-    var c = el('<div class="paper" id="ecoMigDev" style="margin:12px 0"><h2>Trazer dados do app antigo</h2>' +
+    var c = el('<div class="paper" id="ecoMigDev" data-dt="antigo"><h2>Trazer dados do app antigo</h2>' +
       '<p class="hint">Use uma vez: escolha o arquivo <b>economo-dados-app-antigo.json</b>, feito no app antigo. Ele traz lojas, preços, folhetos, contas e cadastros. Nada do que já está aqui é apagado.</p>' +
       '<button class="btn" type="button" id="ecoMigDevGo" style="width:100%">Escolher o arquivo</button><p class="pmeta" id="ecoMigDevMsg" role="status" style="margin-top:8px"></p>' +
       '<div id="ecoMigLista"></div></div>');
-    if (bar && bar.nextSibling) body.insertBefore(c, bar.nextSibling); else body.appendChild(c);
+    body.appendChild(c);
+    var abaA = document.querySelector('#devTabs [data-dtab="antigo"]'); if (abaA) c.hidden = abaA.getAttribute("aria-selected") !== "true";
     var msg = c.querySelector("#ecoMigDevMsg"), btn = c.querySelector("#ecoMigDevGo"), lista = c.querySelector("#ecoMigLista");
     ligarPedidos(lista);
     btn.addEventListener("click", function () {
