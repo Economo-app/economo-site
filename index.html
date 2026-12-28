@@ -50,7 +50,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .ecoSegP .chip,.ecoSegP .chip[aria-pressed=true]{border:0;background:transparent;color:var(--mut);min-height:38px;padding:0 6px;font-size:clamp(12px,3.4vw,13.5px);letter-spacing:-.1px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none;flex:1 1 auto;min-width:0}
 .ecoSegP .chip[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
 @media (max-width:345px){.ecoSegP .chip,.ecoSegP .chip[aria-pressed=true]{font-size:11px;padding:0 2px;letter-spacing:-.2px}}
-.ecoSegM{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#tab-economias [hidden]{display:none!important}.ecoMnT{font-size:15px;margin:18px 0 8px;color:var(--mut)}#ecoMenu h2+.ecoMnT{margin-top:10px}#ecoVolta{width:100%;margin:0 0 14px}
 .ecoCards .l{text-transform:uppercase;font-size:11px;letter-spacing:.06em;font-weight:800}.ecoCards b{font-size:clamp(13px,4.1vw,17px);overflow-wrap:normal}.ecoCards .ecoRs{font-size:.68em;font-weight:800;opacity:.85}.ecoCards .ecoRv{white-space:nowrap;display:inline-block;max-width:100%;overflow-wrap:anywhere}.ecoCards .paper:nth-child(1) b{color:var(--o,#ff8a1f)}.ecoCards .paper:nth-child(2) b{color:var(--acc)}
 .ecoMkH{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.ecoMkH b{font-size:13px;letter-spacing:.06em;display:inline-flex;gap:6px;align-items:center}
 .ecoMkL{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:10px}.ecoMkL>div{border-radius:14px;padding:8px 10px;background:color-mix(in srgb,var(--acc) 9%,transparent);min-width:0}
@@ -91,12 +91,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div id="uso4Abre" role="status" style="position:fixed;inset:0;z-index:2147483600;background:#0f3d2e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;font:600 17px/1.45 Nunito,Figtree,system-ui,sans-serif"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#22B15A"/><rect x="27" y="29" width="7.5" height="18" rx="1.6" fill="#FBFBF8"/><rect x="36" y="17" width="8.5" height="30" rx="1.6" fill="#FF8A1F"/><rect x="46" y="24.5" width="6.5" height="22.5" rx="1.6" fill="#FBFBF8"/></svg><b style="font-size:34px;line-height:1.1;letter-spacing:-.5px">Price <span style="color:#FF8A1F">City</span></b><span id="uso4AbreT">Abrindo…</span><button id="uso4AbreB" type="button" onclick="location.reload()" style="display:none;min-height:50px;padding:0 22px;border:0;border-radius:12px;background:#fff;color:#0f3d2e;font:800 16px Nunito,system-ui,sans-serif">Tentar de novo</button></div>
 <script>(function(){var e=document.getElementById("uso4Abre"),t=Date.now(),v=function(i){var x=document.getElementById(i);return x&&!x.hidden};var k=setInterval(function(){var w=document.getElementById("pfWait");if(v("ecoLogin")||v("ecoFalha")||(window.uso4App&&(!w||w.hidden||!w.classList.contains("pfq")))){clearInterval(k);e.remove();return}if(Date.now()-t>25000){document.getElementById("uso4AbreT").textContent="Está demorando mais que o normal. Confira a internet.";document.getElementById("uso4AbreB").style.display="block"}},50)})()</script>
 <script>window.ECONOMO_DONOS=["visualoop01@gmail.com"];</script>
-<script src="js/firebase-app-compat.js?v=2026.12.28.0845"></script>
-<script src="js/firebase-auth-compat.js?v=2026.12.28.0845"></script>
-<script src="js/firebase-firestore-compat.js?v=2026.12.28.0845"></script>
-<script src="js/economo-ia-sdk.js?v=2026.12.28.0845"></script>
-<script src="js/economo-nuvem.js?v=2026.12.28.0845"></script>
-<script src="js/economo-migra.js?v=2026.12.28.0845"></script>
+<script src="js/firebase-app-compat.js?v=2026.12.28.1353"></script>
+<script src="js/firebase-auth-compat.js?v=2026.12.28.1353"></script>
+<script src="js/firebase-firestore-compat.js?v=2026.12.28.1353"></script>
+<script src="js/economo-ia-sdk.js?v=2026.12.28.1353"></script>
+<script src="js/economo-nuvem.js?v=2026.12.28.1353"></script>
+<script src="js/economo-migra.js?v=2026.12.28.1353"></script>
 <style>
 header{padding:calc(18px + env(safe-area-inset-top)) 18px 6px;max-width:720px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-size:32px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
@@ -1100,20 +1100,17 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
 </section>
 <section id="tab-economias" class="tab" hidden>
   <div class="paper zig">
-    <div class="ecoHd"><span class="ecoHdI" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0-3.3-3.1-6-7-6s-7 2.7-7 6c0 1.9 1 3.6 2.6 4.7L8 18h3l.5-1.5h1L13 18h3l.4-3.3c.9-.6 1.6-1.4 2-2.2H21v-3h-2.2"/><path d="M9 4.5 8 2.5M15.5 9.5h.01"/></svg></span><div><h2 style="margin:0">Economias</h2><p class="hint" style="margin:0">Metas, investimentos e simulações</p></div></div>
+    <div class="ecoHd"><span class="ecoHdI" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0-3.3-3.1-6-7-6s-7 2.7-7 6c0 1.9 1 3.6 2.6 4.7L8 18h3l.5-1.5h1L13 18h3l.4-3.3c.9-.6 1.6-1.4 2-2.2H21v-3h-2.2"/><path d="M9 4.5 8 2.5M15.5 9.5h.01"/></svg></span><div><h2 style="margin:0">Economias</h2><p class="hint" style="margin:0">Metas, carteira e simuladores</p></div></div>
     <div role="tablist" aria-label="Partes de Economias" id="ecoSeg" class="ecoSegP">
       <button class="chip" role="tab" data-es="metas" aria-pressed="true">Metas</button>
-      <button class="chip" role="tab" data-es="inv" aria-pressed="false">Investidos</button>
+      <button class="chip" role="tab" data-es="inv" aria-pressed="false">Carteira</button>
       <button class="chip" role="tab" data-es="sim" aria-pressed="false">Simular</button>
-      <button class="chip" type="button" id="ecoSegMais" aria-expanded="false" aria-controls="ecoSegM">Mais ▾</button>
-    </div>
-    <div id="ecoSegM" class="ecoSegM" hidden role="tablist" aria-label="Mais partes de Economias">
-      <button class="chip" role="tab" data-es="prev" aria-pressed="false">Previdência</button>
-      <button class="chip" role="tab" data-es="calc" aria-pressed="false">Calculadoras</button>
     </div>
   </div>
   <div class="ecoTot" id="ecoTot"></div>
   <div class="paper ecoTx" id="ecoTx" aria-live="polite"></div>
+  <div class="paper" id="ecoMenu" hidden><h2>O que você quer simular?</h2><h3 class="ecoMnT">Investir e juntar</h3><div class="s2Grid"><button class="s2Card" type="button" data-sim="S.inv"><span class="s2Ic" aria-hidden="true">📈</span>Investimento<small>CDB, LCI, Tesouro…</small></button><button class="s2Card" type="button" data-sim="S.todos"><span class="s2Ic" aria-hidden="true">⚖️</span>Comparar todos<small>Qual rende mais</small></button><button class="s2Card" type="button" data-sim="prev"><span class="s2Ic" aria-hidden="true">👵</span>Previdência<small>Renda ao se aposentar</small></button><button class="s2Card" type="button" data-sim="C.jc"><span class="s2Ic" aria-hidden="true">🌱</span>Juros compostos<small>Quanto vai juntar</small></button><button class="s2Card" type="button" data-sim="C.mil"><span class="s2Ic" aria-hidden="true">🏆</span>Primeiro milhão<small>Tempo ou quanto guardar</small></button><button class="s2Card" type="button" data-sim="C.res"><span class="s2Ic" aria-hidden="true">🛟</span>Reserva de emergência<small>Quanto ter guardado</small></button></div><h3 class="ecoMnT">Dívidas e compras</h3><div class="s2Grid"><button class="s2Card" type="button" data-sim="S.cred"><span class="s2Ic" aria-hidden="true">🚗</span>Empréstimo e financiamento<small>Parcelas e CET</small></button><button class="s2Card" type="button" data-sim="C.av"><span class="s2Ic" aria-hidden="true">💳</span>À vista ou parcelado?<small>Qual vale mais</small></button><button class="s2Card" type="button" data-sim="C.tv"><span class="s2Ic" aria-hidden="true">⏱️</span>Quanto do seu trabalho<small>Preço em horas</small></button></div><h3 class="ecoMnT">Trabalho</h3><div class="s2Grid"><button class="s2Card" type="button" data-sim="C.t13"><span class="s2Ic" aria-hidden="true">🎁</span>13º salário<small>1ª e 2ª parcela</small></button><button class="s2Card" type="button" data-sim="C.tfe"><span class="s2Ic" aria-hidden="true">🏖️</span>Férias<small>Quanto cai na conta</small></button><button class="s2Card" type="button" data-sim="C.tre"><span class="s2Ic" aria-hidden="true">📄</span>Rescisão<small>Saída do emprego</small></button></div><h3 class="ecoMnT">Contas rápidas</h3><div class="s2Grid"><button class="s2Card" type="button" data-sim="C.ipca"><span class="s2Ic" aria-hidden="true">🛒</span>Corrigir pela inflação<small>Quanto vai valer</small></button><button class="s2Card" type="button" data-sim="C.tx"><span class="s2Ic" aria-hidden="true">🔁</span>Converter taxa<small>Mês, ano e dia</small></button><button class="s2Card" type="button" data-sim="C.tdi"><span class="s2Ic" aria-hidden="true">📅</span>Contador de dias<small>Entre datas e prazos</small></button></div></div>
+  <button type="button" class="btn ghost" id="ecoVolta" hidden>‹ Todos os simuladores</button>
   <div id="ecoMetas">
     <div class="paper"><div class="row" style="justify-content:space-between;align-items:center"><h2 class="ecoCapH">Metas de economia</h2><button class="btn sm" id="ecoMetaNova" type="button">+ Nova</button></div>
       <form id="ecoMetaF" hidden novalidate style="margin-top:12px">
@@ -1127,7 +1124,7 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
     </div>
   </div>
   <div id="ecoInv" hidden>
-    <div class="paper"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Onde está o seu dinheiro</h2><button class="btn sm" id="ecoInvNovo" type="button">+ Novo</button></div>
+    <div class="paper"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Minha carteira</h2><button class="btn sm" id="ecoInvNovo" type="button">+ Novo</button></div>
       <form id="ecoInvF" hidden novalidate style="margin-top:12px">
         <div class="grid2"><div><label class="l" for="ecoIT">Tipo<span class="obr" aria-hidden="true">*</span></label><select id="ecoIT"></select></div><div><label class="l" for="ecoIV">Valor hoje (R$)<span class="obr" aria-hidden="true">*</span></label><input id="ecoIV" inputmode="decimal" placeholder="5.000,00"></div></div>
         <div class="grid2" style="margin-top:10px"><div><label class="l" for="ecoIO">Onde (opcional)</label><input id="ecoIO" maxlength="40" placeholder="Ex.: banco, corretora"></div><div><label class="l" for="ecoIX">Como rende<span class="obr" aria-hidden="true">*</span></label><select id="ecoIX"></select></div></div><div id="ecoITxBox" style="margin-top:10px"><label class="l" for="ecoITx" id="ecoITxL">Quanto do CDI (%)</label><input id="ecoITx" inputmode="decimal" placeholder="100"></div><p class="pmeta" style="margin:8px 0 0">Com a taxa, o app atualiza o saldo sozinho todo mês. É uma estimativa, antes do Imposto de Renda. Em previdência e fundos, use o rendimento já sem a taxa de administração.</p>
@@ -1138,10 +1135,6 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
     </div>
   </div>
 <div id="ecoSim" hidden>
-    <div class="paper">
-      <h2>O que você quer simular?</h2>
-      <div class="s2Grid" id="s2PickS" role="group" aria-label="Escolha o simulador"><button class="s2Card" type="button" data-s2="inv" aria-pressed="false"><span class="s2Ic" aria-hidden="true">📈</span>Investimento<small>CDB, LCI, Tesouro…</small></button><button class="s2Card" type="button" data-s2="todos" aria-pressed="false"><span class="s2Ic" aria-hidden="true">⚖️</span>Comparar todos<small>Qual rende mais</small></button><button class="s2Card" type="button" data-s2="cred" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🚗</span>Empréstimo e financiamento<small>Carro, casa, crédito</small></button></div>
-    </div>
     <div id="s2pInv" class="s2P">
       <div class="paper">
         <h2>Simular investimento</h2>
@@ -1155,7 +1148,7 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
         <div class="grid2" style="margin-top:12px"><div><label class="l" for="s2Ini">Valor inicial (R$)</label><input id="s2Ini" inputmode="decimal" value="10.000,00"></div><div><label class="l" for="s2Mes">Guardar por mês (R$)</label><input id="s2Mes" inputmode="decimal" value="0,00"></div></div>
         <div style="margin-top:10px"><div class="s2Un"><div><label class="l" for="s2Pz">Por quanto tempo</label><input id="s2Pz" inputmode="decimal" value="12"></div><div><label class="l" for="s2PzU">Em</label><select id="s2PzU"><option value="d">dias</option><option value="m" selected>meses</option><option value="a">anos</option></select></div></div></div>
         <div class="grid2" style="margin-top:10px" id="s2TxRow"><div id="s2TxBox"><label class="l" for="s2Tx" id="s2TxL">Quanto do CDI (%)</label><input id="s2Tx" inputmode="decimal" value="100"></div><div id="s2AdmBox" hidden><label class="l" for="s2Adm">Taxa de adm. (% ao ano)</label><input id="s2Adm" inputmode="decimal" value="0,50"></div></div>
-        <details class="s2Det"><summary>Taxas usadas na conta (CDI, Selic, IPCA)</summary><div class="ecoG3" style="margin-top:8px"><div><label class="l" for="s2iCdi">CDI (% a.a.)</label><input id="s2iCdi" inputmode="decimal" data-tx="cdi"></div><div><label class="l" for="s2iSelic">Selic (% a.a.)</label><input id="s2iSelic" inputmode="decimal" data-tx="selic"></div><div><label class="l" for="s2iIpca">IPCA (% a.a.)</label><input id="s2iIpca" inputmode="decimal" data-tx="ipca"></div></div><p class="pmeta" style="margin:6px 0 0">Já vêm com as últimas taxas do app (veja a data no topo). Mude se souber um número mais novo.</p></details>
+        <details class="s2Det"><summary>Taxas usadas na conta (CDI, Selic, IPCA)</summary><div class="ecoG3" style="margin-top:8px"><div><label class="l" for="s2iCdi">CDI (% a.a.)</label><input id="s2iCdi" inputmode="decimal" data-tx="cdi"></div><div><label class="l" for="s2iSelic">Selic (% a.a.)</label><input id="s2iSelic" inputmode="decimal" data-tx="selic"></div><div><label class="l" for="s2iIpca">IPCA (% a.a.)</label><input id="s2iIpca" inputmode="decimal" data-tx="ipca"></div></div><p class="pmeta" style="margin:6px 0 0">Já vêm com as últimas taxas do app (a data está em Simular, no quadro Mercado). Mude se souber um número mais novo.</p></details>
         <button class="btn s2Go" id="s2InvGo" type="button" style="width:100%;margin-top:14px">Calcular</button>
       </div>
       <div class="paper s2ResP" id="s2InvRes" hidden aria-live="polite"></div>
@@ -1170,7 +1163,7 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
         <div class="grid2" style="margin-top:10px"><div><label class="l" for="s2tPre">Tesouro Pré (% a.a.)</label><input id="s2tPre" inputmode="decimal" placeholder="Opcional"></div><div><label class="l" for="s2tIpc">Tesouro IPCA + (%)</label><input id="s2tIpc" inputmode="decimal" placeholder="Opcional"></div></div>
         <div class="s2Td"><p>Para incluir o Tesouro Prefixado e o IPCA+, veja as taxas de hoje e digite acima.</p><a class="btn sm ghost" href="https://www.tesourodireto.com.br/produtos/dados-sobre-titulos/rendimento-dos-titulos" target="_blank" rel="noopener">Ver taxas de hoje no Tesouro Direto ↗</a></div>
         <label class="l" for="s2tAdm" style="margin-top:10px">Taxa de administração da previdência (% ao ano)</label><input id="s2tAdm" inputmode="decimal" value="1,00">
-        <details class="s2Det"><summary>Taxas usadas na conta (CDI, Selic, IPCA)</summary><div class="ecoG3" style="margin-top:8px"><div><label class="l" for="s2tCdi">CDI (% a.a.)</label><input id="s2tCdi" inputmode="decimal" data-tx="cdi"></div><div><label class="l" for="s2tSelic">Selic (% a.a.)</label><input id="s2tSelic" inputmode="decimal" data-tx="selic"></div><div><label class="l" for="s2tIpca">IPCA (% a.a.)</label><input id="s2tIpca" inputmode="decimal" data-tx="ipca"></div></div><p class="pmeta" style="margin:6px 0 0">Já vêm com as últimas taxas do app (veja a data no topo). Mude se souber um número mais novo.</p></details>
+        <details class="s2Det"><summary>Taxas usadas na conta (CDI, Selic, IPCA)</summary><div class="ecoG3" style="margin-top:8px"><div><label class="l" for="s2tCdi">CDI (% a.a.)</label><input id="s2tCdi" inputmode="decimal" data-tx="cdi"></div><div><label class="l" for="s2tSelic">Selic (% a.a.)</label><input id="s2tSelic" inputmode="decimal" data-tx="selic"></div><div><label class="l" for="s2tIpca">IPCA (% a.a.)</label><input id="s2tIpca" inputmode="decimal" data-tx="ipca"></div></div><p class="pmeta" style="margin:6px 0 0">Já vêm com as últimas taxas do app (a data está em Simular, no quadro Mercado). Mude se souber um número mais novo.</p></details>
         <button class="btn s2Go" id="s2TodosGo" type="button" style="width:100%;margin-top:14px">Comparar</button>
       </div>
       <div class="paper s2ResP" id="s2TodosRes" hidden aria-live="polite"></div>
@@ -1206,10 +1199,6 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
     <div class="paper" id="pvRes" hidden></div>
   </div>
   <div id="ecoCalc" hidden>
-    <div class="paper">
-      <h2>Calculadoras</h2>
-      <div class="s2Grid" id="s2PickC" role="group" aria-label="Escolha a calculadora"><button class="s2Card" type="button" data-s2="jc" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🌱</span>Juros compostos<small>Quanto vai juntar</small></button><button class="s2Card" type="button" data-s2="mil" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🏆</span>Primeiro milhão<small>Tempo ou quanto guardar</small></button><button class="s2Card" type="button" data-s2="ipca" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🛒</span>Corrigir pela inflação<small>Quanto vai valer</small></button><button class="s2Card" type="button" data-s2="res" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🛟</span>Reserva de emergência<small>Quanto ter guardado</small></button><button class="s2Card" type="button" data-s2="tx" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🔁</span>Converter taxa<small>Mês, ano e dia</small></button><button class="s2Card" type="button" data-s2="t13" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🎁</span>13º salário<small>1ª e 2ª parcela</small></button><button class="s2Card" type="button" data-s2="tfe" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🏖️</span>Férias<small>Quanto cai na conta</small></button><button class="s2Card" type="button" data-s2="tre" aria-pressed="false"><span class="s2Ic" aria-hidden="true">📄</span>Rescisão<small>Saída do emprego</small></button><button class="s2Card" type="button" data-s2="tdi" aria-pressed="false"><span class="s2Ic" aria-hidden="true">📅</span>Contador de dias<small>Entre datas e prazos</small></button><button class="s2Card" type="button" data-s2="av" aria-pressed="false"><span class="s2Ic" aria-hidden="true">💳</span>À vista ou parcelado?<small>Qual vale mais</small></button><button class="s2Card" type="button" data-s2="tv" aria-pressed="false"><span class="s2Ic" aria-hidden="true">⏱️</span>Quanto do seu trabalho<small>Preço em horas</small></button><button class="s2Card" type="button" data-s2="cred" aria-pressed="false"><span class="s2Ic" aria-hidden="true">🚗</span>Empréstimo e financiamento<small>Parcelas e CET</small></button></div>
-    </div>
     <div id="s2pJc" class="s2P" hidden><div class="paper">
       <h2>Juros compostos</h2><p class="hint">Quanto você junta guardando todo mês, com juros sobre juros.</p>
       <div class="grid2"><div><label class="l" for="s2jIni">Valor inicial (R$)</label><input id="s2jIni" inputmode="decimal" value="1.000,00"></div><div><label class="l" for="s2jMes">Por mês (R$)</label><input id="s2jMes" inputmode="decimal" value="300,00"></div></div>
@@ -1293,7 +1282,7 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
   </div>
 
 
-  <p class="pmeta" style="margin:10px 4px 0">Simulação, não é recomendação de investimento. Rentabilidade passada ou estimada não garante resultado futuro. As taxas usadas aparecem no topo da tela.</p>
+  <p class="pmeta" style="margin:10px 4px 0">Simulação, não é recomendação de investimento. Rentabilidade passada ou estimada não garante resultado futuro. As taxas usadas estão em Simular, no quadro Mercado.</p>
 </section>
 
 
@@ -3505,9 +3494,9 @@ const ecoInvs=()=>ECO.itens.filter(x=>x.k==="inv").sort((a,b)=>ecoSaldo(b)-ecoSa
 const ecoGuard=m=>(m.aportes||[]).reduce((s,a)=>s+(+a.v||0),0);
 function ecoMesesAte(ym){if(!ym)return 0;const[y,m]=ym.split("-").map(Number);const h=new Date();return (y-h.getFullYear())*12+(m-(h.getMonth()+1))}
 function renderEco(){if(!ECO_ON)return;ecoTaxas().then(()=>{ecoTxRender();try{sim2Pre()}catch(e){}});ecoTxRender();
-  for(const b of $("#ecoSeg").querySelectorAll("[data-es]"))b.setAttribute("aria-pressed",b.dataset.es===ECO.aba);for(const b of $("#ecoSegM").children)b.setAttribute("aria-pressed",b.dataset.es===ECO.aba);
-  {const mx=ECO.aba==="prev"||ECO.aba==="calc",mb=$("#ecoSegMais");if(mx)$("#ecoSegM").hidden=false;mb.setAttribute("aria-pressed",mx);mb.setAttribute("aria-expanded",!$("#ecoSegM").hidden);mb.textContent=mx?(ECO.aba==="prev"?"Previdência":"Calcular")+" ▾":"Mais ▾"}
-  $("#ecoMetas").hidden=ECO.aba!=="metas";$("#ecoInv").hidden=ECO.aba!=="inv";$("#ecoSim").hidden=ECO.aba!=="sim";$("#ecoPrev").hidden=ECO.aba!=="prev";$("#ecoCalc").hidden=ECO.aba!=="calc";if(ECO.aba==="calc"||ECO.aba==="sim")ecoClcRenda();if(ECO.aba==="calc"||ECO.aba==="sim")try{sim2Pre()}catch(e){}
+  const sim=["sim","prev","calc"].includes(ECO.aba),fer=sim&&!(ECO.aba==="sim"&&!ECO.sim);for(const b of $("#ecoSeg").querySelectorAll("[data-es]"))b.setAttribute("aria-pressed",String(b.dataset.es===(sim?"sim":ECO.aba)));
+  $("#ecoMenu").hidden=!sim||fer;$("#ecoVolta").hidden=!fer;$("#ecoTot").hidden=sim;$("#ecoTx").hidden=fer&&!ecoTxVelha();
+  $("#ecoMetas").hidden=ECO.aba!=="metas";$("#ecoInv").hidden=ECO.aba!=="inv";$("#ecoSim").hidden=ECO.aba!=="sim"||!ECO.sim;$("#ecoPrev").hidden=ECO.aba!=="prev";$("#ecoCalc").hidden=ECO.aba!=="calc";if(ECO.aba==="calc"||ECO.aba==="sim")ecoClcRenda();if(ECO.aba==="calc"||ECO.aba==="sim")try{sim2Pre()}catch(e){}
   const k=uid+"|"+pid;if(!ECO.carregado||ECO.key!==k){/*A05-019*/$("#ecoTot").innerHTML="";$("#ecoMetaL").innerHTML=$("#ecoInvL").innerHTML='<p class="pmeta">Abrindo…</p>';ecoCarregar().then(()=>{ecoListas()})}else ecoListas()}
 function ecoTxRender(){const f2=v=>(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}),t=ECO.tx,po=(Math.pow(1+poupMesDe(t.selic),12)-1)*100,hm=t.ts?" "+new Date(+t.ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"",c=(n,v,u)=>`<div><span>${n}</span><b>${v}</b><small>${u}</small></div>`;
   $("#ecoTx").innerHTML=`<div class="ecoMkH"><b><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><rect x="1" y="9" width="3" height="6" rx="1"/><rect x="6.5" y="5" width="3" height="10" rx="1"/><rect x="12" y="1" width="3" height="14" rx="1"/></svg>MERCADO</b><span class="pmeta">Atualizado em ${esc(String(t.em||""))}${esc(hm)}</span></div>${ecoTxVelha()?`<p class="pmeta" role="status" style="margin:4px 0 6px">Taxas de ${esc(t.em)}: podem ter mudado. Confira antes de decidir.</p>`:""}<div class="ecoMkL">${c("SELIC",f2(t.selic),"% a.a.")}${c("CDI",f2(t.cdi),"% a.a.")}${c(t.ipcaRot==="12m"?"IPCA 12M":"IPCA (EST.)",f2(t.ipca),"%")}${c("DÓLAR",f2(t.dolar),"R$")}${c("POUPANÇA",f2(po),"% a.a.")}</div>`}
@@ -3554,8 +3543,8 @@ function ecoInvCard(x){const c=ecoComo(x),s=ecoSaldo(x),au=ecoAutoOk(x),g=au?s-x
    <div class="row" style="gap:16px;margin-top:4px"><button class="lnk" type="button" data-edinv>Editar</button>${au?'<button class="lnk" type="button" data-hinv>Ver mês a mês</button>':""}<button class="lnk" type="button" data-del>${ECO.apagar===x.id?"Tocar de novo para excluir":"Excluir"}</button></div>${au?`<div class="ecoHinv" hidden>${x.auto.h.slice(-24).reverse().map(m=>`<div class="ln"><span>${dbr(m.d)}</span><b class="m">${brl(m.v)}</b></div>`).join("")}</div>`:""}</div>`}
 // ---------- eventos ----------
 if(ECO_ON){
-  $("#ecoSeg").addEventListener("click",e=>{if(e.target.closest("#ecoSegMais")){const m=$("#ecoSegM");m.hidden=!m.hidden;e.target.closest("#ecoSegMais").setAttribute("aria-expanded",!m.hidden);return}const b=e.target.closest("[data-es]");if(!b)return;ECO.aba=b.dataset.es;ECO.apagar=null;if(b.dataset.es!=="prev"&&b.dataset.es!=="calc")$("#ecoSegM").hidden=true;renderEco()});
-  $("#ecoSegM").addEventListener("click",e=>{const b=e.target.closest("[data-es]");if(!b)return;ECO.aba=b.dataset.es;ECO.apagar=null;renderEco()});
+  $("#ecoSeg").addEventListener("click",e=>{const b=e.target.closest("[data-es]");if(!b)return;ECO.aba=b.dataset.es;ECO.sim="";ECO.apagar=null;renderEco()});
+  $("#ecoMenu").addEventListener("click",e=>{const b=e.target.closest("[data-sim]");if(b)ecoSimAbre(b.dataset.sim)});$("#ecoVolta").addEventListener("click",()=>{const k=ECO.sim;ECO.aba="sim";ECO.sim="";renderEco();const b=$(`#ecoMenu [data-sim="${k}"]`);if(b){b.scrollIntoView({block:"center"});b.focus({preventScroll:true})}});
   $("#ecoMetaNova").addEventListener("click",()=>{const f=$("#ecoMetaF");ECO.edMeta=null;$("#ecoMJBox").hidden=false;$("#ecoMSalvar").textContent="Salvar meta";if(!f.hidden)f.reset();f.hidden=!f.hidden;$("#ecoMErr").textContent="";if(!f.hidden)$("#ecoMN").focus()});
   $("#ecoMCanc").addEventListener("click",()=>{$("#ecoMetaF").hidden=true;ECO.edMeta=null;$("#ecoMetaF").reset();$("#ecoMJBox").hidden=false;$("#ecoMSalvar").textContent="Salvar meta"});
   $("#ecoMetaF").addEventListener("submit",async e=>{e.preventDefault();const nome=$("#ecoMN").value.trim(),alvo=num($("#ecoMV").value),ja=num($("#ecoMJ").value),prazo=$("#ecoMP").value;const er=m=>$("#ecoMErr").textContent=m;
@@ -3703,7 +3692,9 @@ const sim2Aviso=()=>`<p class="pmeta" style="margin-top:10px">Simulação, não 
 // preenche as taxas de hoje nos campos que a pessoa ainda não mexeu
 function sim2Pre(){const t=ECO.tx;for(const e of document.querySelectorAll("#tab-economias [data-tx]")){const k=e.dataset.tx,v=k==="cdi85"?Math.round(t.cdi*.85*10)/10:t[k];if(!isFinite(+v))continue;if(e.dataset.ed!=="1")e.value=sim2F(v);const h=e.parentNode.querySelector(".s2Hj");if(h)h.textContent=" ("+(ecoTxVelha()?"em "+String(t.em||"").slice(0,5):"hoje")+" "+sim2F(v)+"%)"}}
 function sim2Abrir(g,k){const M=g==="S"?{inv:"#s2pInv",todos:"#s2pTodos",cred:"#s2pCred"}:{jc:"#s2pJc",mil:"#s2pMil",ipca:"#s2pIpc",res:"#s2pRes",tx:"#s2pTx",av:"#s2pAv",tv:"#s2pTv",t13:"#s2pT13",tfe:"#s2pTfe",tre:"#s2pTre",tdi:"#s2pTdi"};if(!M[k])return;
-  for(const x in M){const e=$(M[x]);if(e)e.hidden=x!==k}for(const b of $(g==="S"?"#s2PickS":"#s2PickC").querySelectorAll("[data-s2]"))b.setAttribute("aria-pressed",b.dataset.s2===k);sim2Pre()}
+  for(const x in M){const e=$(M[x]);if(e)e.hidden=x!==k}sim2Pre()}
+// abre um simulador do menu de Economias: "S.x" investimento/crédito, "C.x" calculadora, "prev" previdência
+function ecoSimAbre(k){const[g,x]=k.split(".");ECO.sim=k;ECO.apagar=null;ECO.aba=k==="prev"?"prev":g==="S"?"sim":"calc";if(x)sim2Abrir(g,x);renderEco();const v=$("#ecoVolta"),t=$("#segArea");window.scrollTo(0,Math.max(0,v.getBoundingClientRect().top+scrollY-12-(t&&getComputedStyle(t).position==="sticky"?t.offsetHeight:0)))}
 // ---- investimento ----
 function sim2ProdUI(){const P=SIM2_PROD[SIM2.prod];for(const b of $("#s2Prod").querySelectorAll("[data-s2prod]"))b.setAttribute("aria-pressed",b.dataset.s2prod===SIM2.prod);
   if(!P.idx.includes(SIM2.idx)||SIM2.txProd!==SIM2.prod)sim2IdxSet(P.idx.includes(SIM2.idx)?SIM2.idx:P.idx[0],true);SIM2.txProd=SIM2.prod;
@@ -3855,8 +3846,8 @@ function sim2TxRender(){const box=$("#s2xRes"),er=m=>sim2Err(box,m),x=sim2Num("#
 function sim2PrevExtra(box,r){const h=box.querySelector(".hint");if(!h)return;h.insertAdjacentHTML("afterend",sim2Pilha([{n:"Você guardou",v:r.inv,c:SIM2_COR.inv},{n:"Rendimento",v:Math.max(0,r.liq-r.inv),c:SIM2_COR.ren},{n:"Imposto",v:r.ir,c:SIM2_COR.ir}])+sim2Exp([`De cada ${brl(100)} no final, cerca de ${brl(r.bruto>0?r.inv/r.bruto*100:0)} são o que você guardou e o resto veio do rendimento.`,`A renda por mês considera que o dinheiro continua rendendo enquanto você recebe e acaba no fim do prazo.`]))}
 if(ECO_ON){
   const go=(b,f)=>$(b).addEventListener("click",f);
-  $("#s2PickS").addEventListener("click",e=>{const b=e.target.closest("[data-s2]");if(b)sim2Abrir("S",b.dataset.s2)});
-  $("#s2PickC").addEventListener("click",e=>{const b=e.target.closest("[data-s2]");if(!b)return;if(b.dataset.s2==="cred"){ECO.aba="sim";renderEco();sim2Abrir("S","cred");const p=$("#s2pCred");if(p)p.scrollIntoView({block:"start"});return}sim2Abrir("C",b.dataset.s2);const pc=[...document.querySelectorAll("#ecoCalc .s2P")].find(x=>!x.hidden);if(pc)pc.scrollIntoView({block:"start",behavior:"smooth"})});
+
+
   $("#s2Prod").addEventListener("click",e=>{const b=e.target.closest("[data-s2prod]");if(!b)return;sim2TxGuarda();SIM2.prod=b.dataset.s2prod;sim2ProdUI();$("#s2InvRes").hidden=true});
   $("#s2Idx").addEventListener("click",e=>{const b=e.target.closest("[data-s2idx]");if(!b)return;sim2IdxSet(b.dataset.s2idx);sim2ProdUI();$("#s2InvRes").hidden=true});
   $("#s2CT").addEventListener("click",e=>{const b=e.target.closest("[data-s2ct]");if(b)sim2CredTipo(b.dataset.s2ct)});
@@ -5138,7 +5129,7 @@ $("#pinFid").addEventListener("click",async()=>{if(!perfAlvo)return;$("#pinErr")
 $("#perfGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;setTimeout(()=>{try{const v=fidPode&&perfAlvo&&perfAlvo.id===b.dataset.pf&&fidTem(perfAlvo.id)&&!$("#pinForm").hidden;const f=$("#pinFid");f.hidden=!v;if(v){f.textContent="Entrar com "+FIDNOME;f.click()}}catch(er){}},0)});
 setInterval(()=>{try{if(!$("#cfgScr").hidden)fidAtualiza()}catch(e){}},1500);
 // ---------- PAINEL DO DESENVOLVEDOR ----------
-const APPV="2026.12.28.0845";
+const APPV="2026.12.28.1353";
 $("#devForgot").addEventListener("click",async()=>{$("#devErr").textContent="";if(typeof window.economoConfirmarConta==="function"){const r=await window.economoConfirmarConta();if(r!==true){if(r)$("#devErr").textContent=r;return}}$("#devForm").dataset.novo="1";$("#devPinL").textContent="Crie o PIN novo do desenvolvedor (4 a 6 números)";$("#devPin").value="";$("#devPin").focus()});
 const NOVIDADES=[["11/12","Entrada separada: pessoa física ou estabelecimento, cada um com seus perfis e PIN"],["11/12","Área do estabelecimento: painel, produtos, promoções, folheto com fotos e loja"],["11/12","Tela Hoje, onde comprar mais barato, preços da comunidade, despensa, avisos de preço, trocas e retrato do mês"],["11/12","Vale-alimentação, extrato da conta corrente com cruzamento, cidade da compra"],["11/12","Renda, fatura, reserva de emergência, perfis com PIN, pedido de entrega pelo WhatsApp"]];
 let devOk=false,devUsers=[];
