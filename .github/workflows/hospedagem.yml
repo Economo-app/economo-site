@@ -1,0 +1,28 @@
+# Leva o app para a hospedagem do Firebase. Sem nenhuma chave secreta: o Google reconhece este repositorio.
+# Por enquanto so roda quando alguem manda (Actions > Run workflow). NUM = numero do projeto no Google (publico).
+name: Hospedagem Firebase
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: hospedagem
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global --ignore-scripts firebase-tools@16.0.1
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/278440008432/locations/global/workloadIdentityPools/github/providers/economo-site
+          service_account: publica-site@economo-app.iam.gserviceaccount.com
+      - run: firebase deploy --only hosting --project economo-app --non-interactive
