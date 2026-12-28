@@ -16,9 +16,9 @@
 
   var CHAVE_SITE = "6Le4sU4uAAAAAPWezGalA0lg7Sd_l0kFjlxEkLzF"; // reCAPTCHA Enterprise (pública): proteção contra uso indevido
   firebase.initializeApp(CFG);
-  // Proteção extra (App Check) DESLIGADA por enquanto: a chave antiga dava erro 401 na IA e o arquivo dela travava
-  // o login e o banco no celular. O site não carrega esse arquivo. Ligar depois, testado no celular.
-  var APP_CHECK = false;
+  // Proteção extra (App Check): só na IA, nunca no login nem no banco. "dono" = em teste, só para a conta do dono;
+  // "todos" = todo mundo; "" = desligada. Se ela falhar, o pedido é refeito sem ela e ninguém fica sem a IA.
+  var APP_CHECK = "dono", AC_FORA = false, AC_DISSE = "", fazProt = null;
   var auth = firebase.auth();
   var fs = firebase.firestore();
   try { fs.settings({ ignoreUndefinedProperties: true, experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) {}
@@ -605,6 +605,14 @@
     try { localStorage.setItem("eco.iaUso." + u.uid, JSON.stringify(o)); } catch (e) {}
     try { fs.doc("data/users/" + u.uid + "/lists/privado/ia").set(o).catch(function () {}); } catch (e) {}
   }
+  // só o dono vê: diz uma vez por abertura se a proteção funcionou neste aparelho
+  function acDiz(ok, motivo) {
+    if (!ok) AC_FORA = true;
+    var tx = ok ? "Proteção do Google: funcionou neste aparelho." : "Proteção do Google: ainda não funcionou aqui (" + String(motivo || "erro").slice(0, 80) + "). A leitura seguiu sem ela.";
+    try { localStorage.setItem("eco.protecao", new Date().toISOString().slice(0, 16) + " " + (ok ? "ok" : "falhou: " + String(motivo || "").slice(0, 120))); } catch (e) {}
+    if (AC_DISSE === tx || !iaDono()) return; AC_DISSE = tx;
+    setTimeout(function () { faixaPend(tx, ok); setTimeout(function () { if (!avisou) faixaPend(""); }, 12000); }, 300);
+  }
   var sample = {
     limits: function () { return Promise.resolve({ images: true }); },
     json: async function (prompt, o) {
@@ -612,7 +620,9 @@
       if (typeof navigator !== "undefined" && navigator.onLine === false) throw Object.assign(new Error("sem internet"), { code: "offline", detalhe: "sem internet" });
       var quemIA = auth.currentUser;
       if (quemIA && !iaDono() && (await iaUso(quemIA)).n >= IA_DIA) throw Object.assign(new Error("Você já usou as " + IA_DIA + " leituras e perguntas de hoje. Elas voltam amanhã. Enquanto isso, dá para digitar."), { code: "ia_dia" });
-      if (!fazModelo) fazModelo = window.EcoIA.criar(CFG, APP_CHECK ? CHAVE_SITE : "");
+      if (!fazModelo) fazModelo = window.EcoIA.criar(CFG, "");
+      var prot = !AC_FORA && (APP_CHECK === "todos" || (APP_CHECK === "dono" && iaDono()));
+      if (prot && !fazProt) { try { fazProt = window.EcoIA.criar(CFG, CHAVE_SITE); } catch (e) { prot = false; acDiz(false, String((e && e.message) || "não iniciou")); } }
       var partes = [String(prompt)];
       var imgs = (o && o.images) || [];
       for (var i = 0; i < imgs.length; i++) partes.push(await blobParaParte(imgs[i]));
@@ -625,7 +635,16 @@
       for (var n = 0; n < ordem.length; n++) {
         var idx = ordem[n];
         try {
-          var r = await fazModelo(MODELOS[idx], true).generateContent(partes);
+          var r = null;
+          if (prot) {
+            try { r = await fazProt(MODELOS[idx], true).generateContent(partes); var ac = window.__ecoAC; acDiz(!(ac && ac.ok === false), ac && ac.m); }
+            catch (e) {
+              var tA = tipoErroIA(e), acR = window.__ecoAC;
+              if (!(tA.tipo === "permissao" || (acR && acR.ok === false && tA.tipo !== "limite" && tA.tipo !== "modelo"))) throw e;
+              prot = false; acDiz(false, (acR && acR.ok === false && acR.m) || "erro " + (tA.st || "?")); r = null;   // refaz sem a proteção
+            }
+          }
+          if (!r) r = await fazModelo(MODELOS[idx], true).generateContent(partes);
           if (quemIA) iaSoma(quemIA);
           modeloBom = idx; try { localStorage.setItem("eco.iaModelo", MODELOS[idx]); } catch (e) {}
           var t = r.response.text();
