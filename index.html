@@ -50,7 +50,9 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .ecoSegP .chip,.ecoSegP .chip[aria-pressed=true]{border:0;background:transparent;color:var(--mut);min-height:38px;padding:0 6px;font-size:clamp(12px,3.4vw,13.5px);letter-spacing:-.1px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none;flex:1 1 auto;min-width:0}
 .ecoSegP .chip[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
 @media (max-width:345px){.ecoSegP .chip,.ecoSegP .chip[aria-pressed=true]{font-size:11px;padding:0 2px;letter-spacing:-.2px}}
-#tab-economias [hidden]{display:none!important}.ecoMnT{font-size:15px;margin:18px 0 8px;color:var(--mut)}#ecoMenu h2+.ecoMnT{margin-top:10px}#ecoVolta{width:100%;margin:0 0 14px}
+#tab-economias [hidden]{display:none!important}.c-cdb{--c:light-dark(#257de0,#6fb0ff)}.c-lci{--c:light-dark(#f47230,#ff8d4f)}.c-tsel{--c:light-dark(#00b894,#3fdcc0)}.c-tpre{--c:light-dark(#f2a600,#ffc93c)}.c-tipca{--c:light-dark(#ee7fac,#ff8fc0)}.c-fdi{--c:light-dark(#008a17,#a5e05a)}.c-prev{--c:light-dark(#6a4ce2,#bcaeff)}.c-poup{--c:light-dark(#ec4647,#ff8a8a)}.c-inf{--c:light-dark(#626967,#d5e2db)}#s2tSel .chip{display:inline-flex;align-items:center;gap:7px;min-height:44px}#s2tSel .chip i,.cmpL i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}#s2tSel .chip[aria-pressed=true]{background:var(--paper);color:var(--ink);border:2px solid var(--c0,var(--ink));font-weight:800}#s2tSel .chip[aria-pressed=false]{opacity:.75}#s2tSel .chip[aria-pressed=false] i{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+.cmpG svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}.cmpG text{font-size:11px;fill:var(--mut);font-variant-numeric:tabular-nums}.cmpG .gr{stroke:var(--line);stroke-width:1}.cmpG .ln2{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.cmpG .ln2.c-inf{stroke-dasharray:5 4}.cmpG .cr{stroke:var(--mut);stroke-width:1;stroke-dasharray:2 3}.cmpG circle{fill:var(--c);stroke:var(--paper);stroke-width:2}
+.cmpTip{margin:4px 0 10px}.cmpTt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}.cmpL{display:flex;align-items:center;gap:8px;font-size:15px;padding:3px 0}.cmpL span{flex:1;min-width:0}.cmpL b{font-variant-numeric:tabular-nums}.s2Hp{margin-top:14px}.s2Hp .s2Tbl td:first-child{width:28%}.s2Hp .s2Tbl{font-size:15px}.s2Hp .s2Tbl td{padding:9px 2px;white-space:normal}.ecoMnT{font-size:15px;margin:18px 0 8px;color:var(--mut)}#ecoMenu h2+.ecoMnT{margin-top:10px}#ecoVolta{width:100%;margin:0 0 14px}
 .ecoCards .l{text-transform:uppercase;font-size:11px;letter-spacing:.06em;font-weight:800}.ecoCards b{font-size:clamp(13px,4.1vw,17px);overflow-wrap:normal}.ecoCards .ecoRs{font-size:.68em;font-weight:800;opacity:.85}.ecoCards .ecoRv{white-space:nowrap;display:inline-block;max-width:100%;overflow-wrap:anywhere}.ecoCards .paper:nth-child(1) b{color:var(--o,#ff8a1f)}.ecoCards .paper:nth-child(2) b{color:var(--acc)}
 .ecoMkH{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.ecoMkH b{font-size:13px;letter-spacing:.06em;display:inline-flex;gap:6px;align-items:center}
 .ecoMkL{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:10px}.ecoMkL>div{border-radius:14px;padding:8px 10px;background:color-mix(in srgb,var(--acc) 9%,transparent);min-width:0}
@@ -91,12 +93,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div id="uso4Abre" role="status" style="position:fixed;inset:0;z-index:2147483600;background:#0f3d2e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;font:600 17px/1.45 Nunito,Figtree,system-ui,sans-serif"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#22B15A"/><rect x="27" y="29" width="7.5" height="18" rx="1.6" fill="#FBFBF8"/><rect x="36" y="17" width="8.5" height="30" rx="1.6" fill="#FF8A1F"/><rect x="46" y="24.5" width="6.5" height="22.5" rx="1.6" fill="#FBFBF8"/></svg><b style="font-size:34px;line-height:1.1;letter-spacing:-.5px">Price <span style="color:#FF8A1F">City</span></b><span id="uso4AbreT">Abrindo…</span><button id="uso4AbreB" type="button" onclick="location.reload()" style="display:none;min-height:50px;padding:0 22px;border:0;border-radius:12px;background:#fff;color:#0f3d2e;font:800 16px Nunito,system-ui,sans-serif">Tentar de novo</button></div>
 <script>(function(){var e=document.getElementById("uso4Abre"),t=Date.now(),v=function(i){var x=document.getElementById(i);return x&&!x.hidden};var k=setInterval(function(){var w=document.getElementById("pfWait");if(v("ecoLogin")||v("ecoFalha")||(window.uso4App&&(!w||w.hidden||!w.classList.contains("pfq")))){clearInterval(k);e.remove();return}if(Date.now()-t>25000){document.getElementById("uso4AbreT").textContent="Está demorando mais que o normal. Confira a internet.";document.getElementById("uso4AbreB").style.display="block"}},50)})()</script>
 <script>window.ECONOMO_DONOS=["visualoop01@gmail.com"];</script>
-<script src="js/firebase-app-compat.js?v=2026.12.28.1441"></script>
-<script src="js/firebase-auth-compat.js?v=2026.12.28.1441"></script>
-<script src="js/firebase-firestore-compat.js?v=2026.12.28.1441"></script>
-<script src="js/economo-ia-sdk.js?v=2026.12.28.1441"></script>
-<script src="js/economo-nuvem.js?v=2026.12.28.1441"></script>
-<script src="js/economo-migra.js?v=2026.12.28.1441"></script>
+<script src="js/firebase-app-compat.js?v=2026.12.28.1905"></script>
+<script src="js/firebase-auth-compat.js?v=2026.12.28.1905"></script>
+<script src="js/firebase-firestore-compat.js?v=2026.12.28.1905"></script>
+<script src="js/economo-ia-sdk.js?v=2026.12.28.1905"></script>
+<script src="js/economo-nuvem.js?v=2026.12.28.1905"></script>
+<script src="js/economo-migra.js?v=2026.12.28.1905"></script>
 <style>
 header{padding:calc(18px + env(safe-area-inset-top)) 18px 6px;max-width:720px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-size:32px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
@@ -1177,6 +1179,8 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
       <div class="paper">
         <h2>Comparar todos</h2>
         <p class="hint">Veja lado a lado quanto o mesmo dinheiro rende em cada investimento, já sem imposto e taxas.</p>
+        <div class="row" style="justify-content:space-between;align-items:center;gap:8px"><span class="l" id="s2tSelL" style="margin:0">O que você quer comparar?</span><button class="lnk" type="button" id="s2tTudo">Marcar todos</button></div>
+        <div class="s2Chips" id="s2tSel" role="group" aria-labelledby="s2tSelL" style="margin:4px 0 14px"><button class="chip" type="button" data-cmp="cdb" aria-pressed="false"><i class="c-cdb" aria-hidden="true"></i>CDB ou RDC</button><button class="chip" type="button" data-cmp="lci" aria-pressed="false"><i class="c-lci" aria-hidden="true"></i>LCI ou LCA</button><button class="chip" type="button" data-cmp="tsel" aria-pressed="false"><i class="c-tsel" aria-hidden="true"></i>Tesouro Selic</button><button class="chip" type="button" data-cmp="tpre" aria-pressed="false"><i class="c-tpre" aria-hidden="true"></i>Tesouro Prefixado</button><button class="chip" type="button" data-cmp="tipca" aria-pressed="false"><i class="c-tipca" aria-hidden="true"></i>Tesouro IPCA+</button><button class="chip" type="button" data-cmp="fdi" aria-pressed="false"><i class="c-fdi" aria-hidden="true"></i>Fundo DI</button><button class="chip" type="button" data-cmp="prev" aria-pressed="false"><i class="c-prev" aria-hidden="true"></i>Previdência</button><button class="chip" type="button" data-cmp="poup" aria-pressed="false"><i class="c-poup" aria-hidden="true"></i>Poupança</button><button class="chip" type="button" data-cmp="inf" aria-pressed="false"><i class="c-inf" aria-hidden="true"></i>Inflação (IPCA)</button></div>
         <div class="grid2"><div><label class="l" for="s2tIni">Valor inicial (R$)</label><input id="s2tIni" inputmode="decimal" value="1.000,00"></div><div><label class="l" for="s2tMes">Guardar por mês (R$)</label><input id="s2tMes" inputmode="decimal" value="200,00"></div></div>
         <div style="margin-top:10px"><div class="s2Un"><div><label class="l" for="s2tPz">Por quanto tempo</label><input id="s2tPz" inputmode="decimal" value="2"></div><div><label class="l" for="s2tPzU">Em</label><select id="s2tPzU"><option value="d">dias</option><option value="m">meses</option><option value="a" selected>anos</option></select></div></div></div>
         <div class="grid2" style="margin-top:10px"><div><label class="l" for="s2tCdb">CDB/RDC (% do CDI)</label><input id="s2tCdb" inputmode="decimal" value="100"></div><div><label class="l" for="s2tLci">LCI/LCA (% do CDI)</label><input id="s2tLci" inputmode="decimal" value="90"></div></div>
@@ -3675,7 +3679,7 @@ function ecoClcRenda(){try{const r=(rendas||[]).filter(x=>+x.liquido>0).sort((a,
 function ecoClcTaxa(pv,pmt,n,ent){let lo=0,hi=1;const f=i=>{let s=0;for(let k=0;k<n;k++)s+=pmt/Math.pow(1+i,k+ent);return s-pv};if(f(0)<=0)return 0;for(let j=0;j<80;j++){const m=(lo+hi)/2;if(f(m)>0)lo=m;else hi=m}return(lo+hi)/2}
 function ecoClcAv(){const av=num($("#clcAv").value),n=+$("#clcParc").value,vp=num($("#clcVp").value),ent=+$("#clcEnt").value,cdi=num($("#clcCdi").value)||100,box=$("#clcAvRes");box.hidden=false;
   if(!(av>0&&vp>0)){box.innerHTML='<p class="err">Digite o preço à vista e o valor de cada parcela.</p>';return}
-  const tot=vp*n,am=ECO.tx.cdi*cdi/100*(1-.225),m=Math.pow(1+am/100,1/12)-1;let vpres=0;for(let k=0;k<n;k++)vpres+=vp/Math.pow(1+m,k+ent);
+  const tot=vp*n,vpres=sim2AvPv(vp,n,ent,sim2AnoPos(ECO.tx.cdi,cdi));
   const juros=ecoClcTaxa(av,vp,n,ent),dif=Math.abs(av-vpres),parcela=vpres<av;
   box.innerHTML=`<b>${parcela?"Vale mais parcelar":"Vale mais pagar à vista"}</b><div class="pmeta" style="margin-top:4px">${parcela?`Deixando o dinheiro rendendo e pagando as parcelas, você economiza cerca de <b>${brl(dif)}</b>.`:`Pagando à vista você economiza cerca de <b>${brl(dif)}</b> em relação a parcelar.`}</div><div class="pmeta">Parcelado você paga ${brl(tot)} no total (${brl(tot-av)} a mais que à vista)${juros>0?`, o que equivale a juros de ${ecoPct(juros*100)} ao mês`:", sem juros"}.</div><div class="pmeta">Conta feita com o seu dinheiro rendendo ${String(cdi).replace(".",",")}% do CDI, já sem o Imposto de Renda.</div>`}
 function ecoClcTv(){const pr=num($("#clcPreco").value),r=num($("#clcRenda").value),h=num($("#clcHoras").value)||44,box=$("#clcTvRes");box.hidden=false;
@@ -3715,16 +3719,16 @@ function sim2Taxa(o){const P=SIM2_PROD[o.prod]||{};let a;
   if(o.idx==="poup")return Math.pow(1+poupMesDe(o.selic),12)-1;
   if(o.idx==="selic")a=selicEf(o.selic)/100;else if(o.idx==="pre")a=o.taxa/100;else if(o.idx==="ipca")a=(1+o.ipca/100)*(1+o.taxa/100)-1;else a=sim2AnoPos(o.cdi,o.taxa);
   if(P.adm&&o.adm>0)a=(1+a)/(1+o.adm/100)-1;return a}
-function sim2Lotes(ini,mes,dias){const L=[];if(ini>0)L.push({p:ini,d:dias});if(mes>0)for(let k=1;Math.round(k*365/12)<=dias;k++)L.push({p:mes,d:dias-Math.round(k*365/12)});return L}
-function sim2TaxaEq(L,alvo){if(!L.some(l=>l.d>0))return 0;const f=R=>L.reduce((s,l)=>s+l.p*Math.pow(1+R,l.d/365),0)-alvo;let lo=-.99,hi=5;if(f(lo)>0||f(hi)<0)return NaN;for(let j=0;j<120;j++){const m=(lo+hi)/2;if(f(m)>0)hi=m;else lo=m}return(lo+hi)/2}
-function sim2Inv(o){const P=SIM2_PROD[o.prod];if(!P)return null;const a=sim2Taxa(o),L=sim2Lotes(o.ini,o.mes,o.dias),poup=o.idx==="poup",pm=poup?poupMesDe(o.selic):0;
+function sim2Lotes(ini,mes,dias,anos){const L=[],M=anos*12,ex=anos>0&&Math.abs(M-Math.round(M))<1e-9;if(ini>0)L.push({p:ini,d:dias,y:ex?anos:dias/365});if(mes>0){if(ex)for(let k=1;k<=Math.round(M);k++)L.push({p:mes,d:Math.max(0,dias-Math.round(k*365/12)),y:(Math.round(M)-k)/12});else for(let k=1;Math.round(k*365/12)<=dias;k++){const d=dias-Math.round(k*365/12);L.push({p:mes,d,y:d/365})}}return L}
+function sim2TaxaEq(L,alvo){if(!L.some(l=>l.y>0))return 0;const f=R=>L.reduce((s,l)=>s+l.p*Math.pow(1+R,l.y),0)-alvo;let lo=-.99,hi=5;if(f(lo)>0||f(hi)<0)return NaN;for(let j=0;j<120;j++){const m=(lo+hi)/2;if(f(m)>0)hi=m;else lo=m}return(lo+hi)/2}
+function sim2Inv(o){const P=SIM2_PROD[o.prod];if(!P)return null;const a=sim2Taxa(o),L=sim2Lotes(o.ini,o.mes,o.dias,o.anos),poup=o.idx==="poup",pm=poup?poupMesDe(o.selic):0;
   let inv=0,bruto=0,iof=0,ir=0,gan=0,invCorr=0;
-  for(const l of L){const f=poup?Math.pow(1+pm,sim2Mes(l.d)):Math.pow(1+a,l.d/365),v=l.p*f,g=v-l.p;inv+=l.p;bruto+=v;gan+=g;invCorr+=l.p*Math.pow(1+(o.ipca||0)/100,l.d/365);
-    if(poup)continue;if(P.cc&&l.d>=30){const t=sim2ComeCotas(l.p,a,o.dias-l.d,o.dias);ir+=t.ir;bruto+=t.v+t.ir-v;gan+=t.v+t.ir-v;continue}if(P.ir==="prev"){ir+=g*sim2PrevPct(l.d);continue}
+  for(const l of L){const f=poup?Math.pow(1+pm,Math.max(Math.floor(l.y*12+1e-9),sim2Mes(l.d))):Math.pow(1+a,l.y),v=l.p*f,g=v-l.p;inv+=l.p;bruto+=v;gan+=g;invCorr+=l.p*Math.pow(1+(o.ipca||0)/100,l.y);
+    if(poup)continue;if(P.cc&&l.d>=30){const t=sim2ComeCotas(l.p,Math.pow(1+a,l.y*365/l.d)-1,o.dias-l.d,o.dias);ir+=t.ir;bruto+=t.v+t.ir-v;gan+=t.v+t.ir-v;continue}if(P.ir==="prev"){ir+=g*sim2PrevPct(l.d);continue}
     const io=g*sim2IofPct(l.d);iof+=io;if(P.ir==="rf")ir+=(g-io)*sim2IrPct(l.d);if(P.ir==="li")ir+=(g-io)*sim2IrLci(o,l)}
-  let cust=0;if(P.cust!==undefined){const fd=Math.pow(1+a,1/365),dep={};for(const l of L){const s=o.dias-l.d;dep[s]=(dep[s]||0)+l.p}let B=0;
+  let cust=0;if(P.cust!==undefined){const fd=Math.pow(1+a,(o.anos>0?o.anos:o.dias/365)/o.dias),dep={};for(const l of L){const s=o.dias-l.d;dep[s]=(dep[s]||0)+l.p}let B=0;
     for(let t=1;t<=o.dias;t++){B=(B+(dep[t-1]||0))*fd;cust+=Math.max(0,B-P.cust)*.002/365}}
-  const liq=bruto-iof-ir-cust;return{a,L,inv,bruto,gan,iof,ir,cust,liq,rend:liq-inv,rentAA:sim2TaxaEq(L,liq),invCorr,irAl:gan-iof>0?ir/(gan-iof):0}}
+  const liq=bruto-iof-ir-cust;return{a,L,inv,bruto,gan,iof,ir,cust,liq,rend:liq-inv,rentAA:o.leve?0:sim2TaxaEq(L,liq),invCorr,irAl:gan-iof>0?ir/(gan-iof):0}}
 // crédito: o={P (valor que a pessoa recebe), tar, n, i (ao mês, fração), sis:"price"|"sac", iof:bool, seg (R$/mês)}
 function sim2Agenda(F,n,i,sis){const R=[];let s=F;const pmt=sis==="price"?(i>0?F*i/(1-Math.pow(1+i,-n)):F/n):0;
   for(let k=1;k<=n;k++){const j=s*i,am=sis==="price"?pmt-j:F/n;s-=am;if(k===n||Math.abs(s)<1e-7)s=Math.max(0,k===n?0:s);R.push({k,parc:am+j,j,am,s})}return R}
@@ -3739,6 +3743,14 @@ function sim2Jc(ini,mes,i,n){const S=[];let s=ini,inv=ini;for(let k=1;k<=n;k++){
 function sim2MesesMeta(ini,mes,i,meta,lim){let s=ini;if(s>=meta)return 0;for(let k=1;k<=lim;k++){s=s*(1+i)+mes;if(s>=meta-1e-6)return k}return -1}
 function sim2AporteMeta(ini,i,n,meta){const f=Math.pow(1+i,n),falta=meta-ini*f;if(falta<=0)return 0;return i>0?falta*i/(f-1):falta/n}
 function sim2Conv(x,de){const v=x/100;let am,aa,ad;if(de==="am"){am=v;aa=Math.pow(1+v,12)-1}else if(de==="ad"){ad=v;aa=Math.pow(1+v,252)-1;am=Math.pow(1+aa,1/12)-1}else{aa=v;am=Math.pow(1+v,1/12)-1}if(ad===undefined)ad=Math.pow(1+aa,1/252)-1;return{am,aa,ad}}
+// taxa que um CDB precisa pagar para entregar o mesmo valor líquido, no mesmo prazo e com os mesmos depósitos (idx "pos" = % do CDI, "pre" = % ao ano)
+function sim2Eq(o,liq,idx){const f=t=>sim2Inv({...o,prod:"cdb",idx,taxa:t,adm:0,leve:true}).liq-liq;let lo=0,hi=idx==="pos"?500:100;if(f(hi)<0||f(lo)>0)return NaN;for(let j=0;j<60;j++){const m=(lo+hi)/2;if(f(m)>0)hi=m;else lo=m}return(lo+hi)/2}
+// quantos % do CDI dá uma taxa por ano (razão das taxas por dia útil, como a B3)
+const sim2PctCdi=(aa,cdi)=>(Math.pow(1+aa,1/252)-1)/(Math.pow(1+cdi/100,1/252)-1)*100;
+// quanto guardar hoje para pagar as parcelas: cada uma sai com o imposto do prazo dela
+function sim2AvPv(vp,n,ent,aa){let v=0;for(let k=0;k<n;k++){const t=k+ent,g=Math.pow(1+aa,t/12)-1;v+=vp/(1+g*(1-sim2IrPct(Math.round(t*365/12))))}return v}
+// meses até a reserva ficar completa, já com o imposto de cada depósito
+function sim2MesesLiq(ini,mes,aa,meta,lim){if(ini>=meta)return 0;const m=Math.pow(1+aa,1/12),liq=(p,t)=>p*(1+(Math.pow(m,t)-1)*(1-sim2IrPct(Math.round(t*365/12))));for(let k=1;k<=lim;k++){let s=liq(ini,k);for(let j=1;j<=k;j++)s+=liq(mes,k-j);if(s>=meta-1e-6)return k}return -1}
 // sim2-calc-fim
 const SIM2={prod:"cdb",idx:"pos",txv:{},ct:"veic",mm:"tempo"};
 const SIM2_DESC={cdb:"Emitido por bancos. Tem Imposto de Renda e garantia do FGC até R$ 250 mil.",rdc:"Das cooperativas de crédito, como o Sicredi. Funciona como o CDB: tem Imposto de Renda e garantia do FGCoop até R$ 250 mil.",lci:"Com garantia do FGC. Imposto de Renda: 5% nas emitidas a partir de 01/01/2027; as de antes seguem sem imposto. Costuma exigir pelo menos 6 meses.",lca:"Com garantia do FGC. Imposto de Renda: 5% nas emitidas a partir de 01/01/2027; as de antes seguem sem imposto. Costuma exigir pelo menos 6 meses.",tsel:"Título do governo que acompanha a Selic. Bom para reserva de emergência. Taxa da B3 de 0,20% ao ano só no que passar de R$ 10 mil.",tpre:"Título do governo com taxa fixa. Se vender antes do vencimento, o valor pode ser maior ou menor. Taxa da B3 de 0,20% ao ano.",tipca:"Título do governo que paga a inflação mais uma taxa fixa. Protege da inflação. Taxa da B3 de 0,20% ao ano.",poup:"Sem Imposto de Renda e com garantia do FGC. Rende 0,5% ao mês (mais a TR) com a Selic acima de 8,5%, e só no dia do aniversário.",fdi:"Fundo que aplica em títulos ligados ao CDI. Tem Imposto de Renda e taxa de administração. Não tem garantia do FGC."};
@@ -3751,12 +3763,23 @@ const sim2F=(v,d=2)=>(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:d,max
 const sim2Pc=(v,d=2)=>isFinite(v)?sim2F(v,d)+"%":"—";
 function sim2Err(box,m){box.hidden=false;box.innerHTML='<p class="err" role="alert">'+esc(m)+'</p>';return false}
 function sim2Prazo(vid,uid){const n=sim2Num(vid),u=sim2V(uid)||"m";if(!(n>0))return null;const dias=u==="d"?Math.round(n):u==="a"?Math.round(n*365):Math.round(n*365/12);
-  const nt=sim2F(n,Number.isInteger(n)?0:1),txt=u==="d"?nt+(n===1?" dia":" dias"):u==="a"?nt+(n===1?" ano":" anos"):nt+(n===1?" mês":" meses");return{dias,txt,n,u}}
+  const nt=sim2F(n,Number.isInteger(n)?0:1),txt=u==="d"?nt+(n===1?" dia":" dias"):u==="a"?nt+(n===1?" ano":" anos"):nt+(n===1?" mês":" meses");return{dias,txt,n,u,anos:u==="d"?Math.round(n)/365:u==="a"?n:n/12}}
 function sim2Refs(p){const g=(k,lo,hi)=>{const v=sim2V("#s2"+p+k)?sim2Num("#s2"+p+k):ECO.tx[k.toLowerCase()];return v>lo&&v<hi?v:NaN};return{cdi:g("Cdi",0,60),selic:g("Selic",0,60),ipca:g("Ipca",-10,60)}}
-function sim2Barras(L){const mx=Math.max(1e-9,...L.map(x=>Math.abs(x.v)));return '<div class="s2Bars">'+L.map(x=>`<div class="s2Row"><div class="s2Rl"><span>${esc(x.n)}</span><b>${brl(x.v)}</b></div><div class="s2Trk"><i style="width:${Math.max(1,Math.min(100,Math.abs(x.v)/mx*100)).toFixed(1)}%;background:${x.c||SIM2_COR.ren}"></i></div></div>`).join("")+'</div>'}
+function sim2Barras(L){const mx=Math.max(1e-9,...L.map(x=>Math.abs(x.v)));return '<div class="s2Bars">'+L.map(x=>`<div class="s2Row"><div class="s2Rl"><span>${esc(x.n)}</span><b>${brl(x.v)}</b></div><div class="s2Trk"><i style="width:${Math.max(1,Math.min(100,Math.abs(x.v)/mx*100)).toFixed(1)}%;background:${x.k?"var(--c)":x.c||SIM2_COR.ren}"${x.k?` class="c-${x.k}"`:""}></i></div></div>`).join("")+'</div>'}
 function sim2Pilha(L){L=L.filter(x=>x.v>0.005);const t=L.reduce((s,x)=>s+x.v,0)||1;return `<div class="s2Stack" role="img" aria-label="${esc(L.map(x=>x.n+" "+brl(x.v)).join(", "))}">`+L.map(x=>`<i style="width:${(x.v/t*100).toFixed(2)}%;background:${x.c}"></i>`).join("")+`</div><div class="s2Leg">`+L.map(x=>`<span style="--c:${x.c}">${esc(x.n)} ${Math.round(x.v/t*100)}%</span>`).join("")+`</div>`}
 const sim2Card=(t,v,cls)=>`<div${cls?` class="${cls}"`:""}><span>${t}</span><b>${v}</b></div>`;
 const sim2Exp=L=>`<div class="s2Exp"><b>O que isso quer dizer</b>${L.filter(Boolean).map(x=>`<p>${x}</p>`).join("")}</div>`;
+// passos para refazer a conta numa HP 12C
+const hpI=v=>(v*100).toLocaleString("pt-BR",{minimumFractionDigits:6,maximumFractionDigits:6});
+const sim2Hp=(L,nota)=>`<details class="s2Det s2Hp"><summary>Conferir na HP 12C</summary><table class="s2Tbl"><tbody>${L.map(([k,v])=>`<tr><td>${k}</td><td><b>${v}</b></td></tr>`).join("")}</tbody></table>${nota.filter(Boolean).map(x=>`<p class="pmeta">${x}</p>`).join("")}</details>`;
+function sim2HpInv(o,r,pz,R){const P=SIM2_PROD[o.prod];if(P.cc)return "";const M=Math.round(pz.anos*12),em=pz.u!=="d"&&Math.abs(pz.anos*12-M)<1e-9;if(!em&&(o.mes>0||o.idx==="poup"))return "";
+  const n=em?M:pz.dias,i=o.idx==="poup"?poupMesDe(o.selic):Math.pow(1+r.a,1/(em?12:365))-1,pos=o.idx==="pos"&&Math.abs(o.taxa-100)>.001,sa=o.cdi*o.taxa/100,si=Math.pow(1+sa/100,1/(em?12:365))-1,sv=o.ini*Math.pow(1+si,n)+(o.mes>0?o.mes*(Math.pow(1+si,n)-1)/si:0);
+  return sim2Hp([["f FIN","limpa a memória"],["g END","depósito no fim do mês"],["PV",brl(o.ini)+" CHS"],["PMT",o.mes>0?brl(o.mes)+" CHS":"0"],["n",String(n)],["i",hpI(i)],["FV",brl(r.bruto)]],
+    [`O FV é o valor bruto. Tire ${r.ir>0.005?"o Imposto de Renda ("+brl(r.ir)+")":"zero de Imposto de Renda"}${r.iof>0.005?", o IOF ("+brl(r.iof)+")":""}${r.cust>0.005?", a taxa da B3 ("+brl(r.cust)+")":""} e chega em ${brl(r.liq)}.`,
+     `O <b>i</b> é a taxa por ${em?"mês":"dia"}: ${sim2Pc(r.a*100,4)} ao ano trazidos para ${em?"o mês, com juros compostos. Dividir por 12 dá outro valor":"o dia"}.`,
+     pos?`Se você fizer ${sim2F(o.taxa,o.taxa%1?2:0)}% × ${sim2Pc(o.cdi)} = ${sim2Pc(sa)} ao ano, vai achar ${brl(sv)}, uma diferença de ${brl(Math.abs(r.bruto-sv))}. O banco não faz assim: ele aplica o percentual na taxa do CDI de cada dia útil, e no ano isso dá ${sim2Pc(r.a*100)}.`:"",
+     o.idx==="ipca"?`IPCA + taxa não se soma. A conta é (1 + ${sim2Pc(o.ipca)}) × (1 + ${sim2Pc(o.taxa)}) − 1 = ${sim2Pc(r.a*100)} ao ano.`:"",
+     o.idx==="selic"?`O título rende a Selic efetiva, que fica 0,10 ponto abaixo da meta de ${sim2Pc(o.selic)}.`:""])}
 const sim2Aviso=()=>`<p class="pmeta" style="margin-top:10px">Simulação, não é recomendação de investimento. Taxas de referência de ${esc(ECO.tx.em||"hoje")}; o resultado real pode ser diferente.</p>`;
 // preenche as taxas de hoje nos campos que a pessoa ainda não mexeu
 function sim2Pre(){const t=ECO.tx;for(const e of document.querySelectorAll("#tab-economias [data-tx]")){const k=e.dataset.tx,v=k==="cdi85"?Math.round(t.cdi*.85*10)/10:t[k];if(!isFinite(+v))continue;if(e.dataset.ed!=="1")e.value=sim2F(v);const h=e.parentNode.querySelector(".s2Hj");if(h)h.textContent=" ("+(ecoTxVelha()?"em "+String(t.em||"").slice(0,5):"hoje")+" "+sim2F(v)+"%)"}}
@@ -3793,11 +3816,10 @@ function sim2InvRender(){const box=$("#s2InvRes"),P=SIM2_PROD[SIM2.prod],er=m=>s
     if(SIM2.idx==="pre"&&!(tx>0&&tx<=60))return er("A taxa prefixada costuma ficar entre 8% e 18% ao ano. Confira o número.");
     if(SIM2.idx==="ipca"&&!(tx>-5&&tx<=30))return er("A taxa acima do IPCA costuma ficar entre 4% e 9% ao ano. Confira o número.")}
   if(!isFinite(adm)||adm<0||adm>5)return er("A taxa de administração costuma ficar entre 0% e 2% ao ano. Confira o número.");
-  const o={prod:SIM2.prod,idx:SIM2.idx,ini,mes,dias:pz.dias,taxa:tx,adm,...R},r=sim2Inv(o),rp=sim2Inv({...o,prod:"poup",idx:"poup"});
+  const o={prod:SIM2.prod,idx:SIM2.idx,ini,mes,dias:pz.dias,anos:pz.anos,taxa:tx,adm,...R},r=sim2Inv(o),rp=sim2Inv({...o,prod:"poup",idx:"poup"});
   if(!r||!isFinite(r.liq))return er("Não deu para calcular com esses números. Confira e tente de novo.");
   const li=P.ir==="li",isento=!P.ir||(li&&!(r.ir>0)),al=sim2IrPct(pz.dias),idxTxt=SIM2.idx==="pos"?sim2F(tx,tx%1?2:0)+"% do CDI":SIM2.idx==="pre"?sim2Pc(tx)+" ao ano":SIM2.idx==="ipca"?"IPCA + "+sim2Pc(tx):SIM2.idx==="selic"?"Selic efetiva "+sim2Pc(selicEf(R.selic)):"regra da poupança";
-  let eq="";if((isento||li)&&SIM2.prod!=="poup"){const k=(1-r.irAl)/(1-al);eq=SIM2.idx==="pos"?sim2F(tx*k,1)+"% do CDI":SIM2.idx==="pre"?sim2Pc(tx*k)+" ao ano":sim2Pc(r.a*k*100)+" ao ano"}
-  if(SIM2.prod==="poup")eq=sim2F(r.a/(1-al)/sim2AnoPos(R.cdi,100)*100,0)+"% do CDI";
+  let eq="";if(isento||li){const ip=SIM2.idx==="pos"||SIM2.prod==="poup",q=sim2Eq(o,r.liq,ip?"pos":"pre");eq=isFinite(q)?ip?sim2F(q,1)+"% do CDI":sim2Pc(q)+" ao ano":""}
   const real=(1+r.rentAA)/(1+R.ipca/100)-1,ganhoReal=r.liq-r.invCorr,dif=r.liq-rp.liq,tax=r.iof+r.cust;
   const meses=pz.dias*12/365;
   box.hidden=false;box.innerHTML=`<h2>Em ${esc(pz.txt)}, você terá ${brl(r.liq)}</h2><p class="hint">${esc(P.n)} · ${esc(idxTxt)}${P.adm&&adm>0?" · taxa de "+sim2Pc(adm)+" ao ano":""}. Já sem imposto e taxas.</p>
@@ -3813,7 +3835,33 @@ function sim2InvRender(){const box=$("#s2InvRes"),P=SIM2_PROD[SIM2.prod],er=m=>s
      P.car&&meses<(SIM2.idx==="ipca"?P.carI:P.car)-0.01?`Atenção: a ${esc(P.n)}${SIM2.idx==="ipca"?" ligada ao IPCA":""} costuma exigir pelo menos ${SIM2.idx==="ipca"?P.carI:P.car} meses. Com prazo menor, talvez não dê para resgatar.`:"",
      SIM2.prod==="tpre"||SIM2.prod==="tipca"||((SIM2.idx==="pre"||SIM2.idx==="ipca")&&!["tsel","poup"].includes(SIM2.prod))?"A conta vale para quem fica até o fim. Se precisar resgatar antes, o valor pode ser diferente.":"",
      SIM2.prod==="fdi"?"No fundo, 15% do rendimento sai em maio e novembro (come-cotas). A conta já considera isso.":""])}
+   ${sim2HpInv(o,r,pz,R)}
    ${sim2Aviso()}`;box.scrollIntoView({block:"nearest"})}
+// ---- comparar todos: escolha dos investimentos e gráfico de linhas ----
+// ordem e cor fixas por investimento (a cor nunca muda quando a pessoa tira ou põe outro)
+const CMP={sel:new Set(["cdb","lci","tsel","poup","inf"]),un:"pct",d:null},CMPN={cdb:"CDB ou RDC",lci:"LCI ou LCA",tsel:"Tesouro Selic",tpre:"Tesouro Prefixado",tipca:"Tesouro IPCA+",fdi:"Fundo DI",prev:"Previdência",poup:"Poupança",inf:"Inflação (IPCA)"},CMPO=Object.keys(CMPN);
+const cmpPrecisa={tpre:"#s2tPre",tipca:"#s2tIpc"};
+function cmpChips(){for(const b of $("#s2tSel").querySelectorAll("[data-cmp]"))b.setAttribute("aria-pressed",String(CMP.sel.has(b.dataset.cmp)));$("#s2tTudo").textContent=CMPO.every(k=>CMP.sel.has(k)||cmpPrecisa[k]&&!sim2V(cmpPrecisa[k]))?"Só os principais":"Marcar todos"}
+// valor líquido em cada mês (ou dia), como se a pessoa resgatasse ali
+function cmpSerie(L,b,pz){const dia=pz.u==="d",N=dia?pz.dias:Math.max(1,Math.round(pz.anos*12)),np=Math.min(N,48),P=[];for(let j=0;j<=np;j++){const t=Math.round(N*j/np);if(!P.length||P[P.length-1]!==t)P.push(t)}
+  const X=P.map(t=>dia?{d:t,a:t/365}:{d:Math.round(t*365/12),a:t/12}),S={},I=[];
+  for(const x of L)S[x.k]=X.map((q,j)=>{const ult=j===X.length-1;if(q.d===0)return b.ini;const r=ult?x.r:sim2Inv({...b,adm:0,...x.o,dias:q.d,anos:q.a,leve:true});I[j]=r.inv;if(x.k==="cdb")(S.inf=S.inf||[b.ini])[j]=r.invCorr;return r.liq});
+  I[0]=b.ini;return{P,S,I,dia}}
+function cmpY(v,un,st){const M=v===0?0:Math.abs(v)>=1e6?1e6:Math.abs(v)>=1e4&&st>=100?1e3:1,d=st/(M||1);let c=0;while(c<3&&M&&Math.abs(d*10**c-Math.round(d*10**c))>1e-6)c++;return sim2F(v/(M||1),c)+(un==="pct"?"%":M===1e6?" mi":M===1e3?" mil":"")}
+const cmpT=(t,dia)=>dia?t+(t===1?" dia":" dias"):t===0?"Hoje":t%12===0?t/12+(t===12?" ano":" anos"):t<12?t+(t===1?" mês":" meses"):Math.floor(t/12)+(t<24?" ano":" anos")+" e "+t%12+(t%12===1?" mês":" meses");
+const cmpV=(k,j)=>{const D=CMP.d,v=D.S[k][j],i=D.I[j];return CMP.un==="pct"?(i>0?(v/i-1)*100:0):v};
+const cmpF=v=>CMP.un==="pct"?sim2F(v)+"%":brl(v);
+function cmpDraw(){const box=$("#s2tG");if(!box||!CMP.d)return;const D=CMP.d,K=CMPO.filter(k=>CMP.sel.has(k)&&D.S[k]);if(!K.length){box.innerHTML='<p class="pmeta">Marque pelo menos um investimento.</p>';return}
+  const W=340,H=230,l=46,r=8,t=10,bo=26,n=D.P.length,all=K.flatMap(k=>D.S[k].map((_,j)=>cmpV(k,j))),lo0=Math.min(...all),hi0=Math.max(...all),br=(hi0-lo0)||Math.max(1,Math.abs(hi0)*.1);let st=Math.pow(10,Math.floor(Math.log10(br/4)));for(const m of[1,2,2.5,5,10])if(br/(st*m)<=5){st*=m;break}
+  const lo=Math.floor(lo0/st+1e-9)*st,hi=Math.ceil(hi0/st-1e-9)*st||st,x=j=>l+(W-l-r)*D.P[j]/D.P[n-1],y=v=>t+(H-t-bo)*(1-(v-lo)/((hi-lo)||1));let g="";
+  for(let v=lo;v<=hi+st*.01;v+=st){const q=Math.round(v/st)*st;g+=`<line x1="${l}" x2="${W-r}" y1="${y(q).toFixed(1)}" y2="${y(q).toFixed(1)}" class="gr"/><text x="${l-6}" y="${(y(q)+3.5).toFixed(1)}" text-anchor="end">${cmpY(+q.toFixed(6),CMP.un,st)}</text>`}
+  const T=D.P[n-1],un=D.dia?1:T>=24?12:1,tot=T/un,pa=(D.dia?[1,2,5,10,15,30,60,90,180,365,730,1825,3650]:un===12?[1,2,3,5,10,20]:[1,2,3,6]).find(p=>tot/p<=5)||Math.ceil(tot/5);for(let q=0;q<=tot+1e-9;q+=pa){const xx=l+(W-l-r)*q*un/T;g+=`<text x="${xx.toFixed(1)}" y="${H-8}" text-anchor="${q===0?"start":xx>W-24?"end":"middle"}">${q===0?"Hoje":q+(D.dia?" d":un===12?(q===1?" ano":" anos"):" m")}</text>`}
+  const ls=K.map(k=>`<path class="ln2 c-${k}" d="${D.S[k].map((_,j)=>(j?"L":"M")+x(j).toFixed(1)+" "+y(cmpV(k,j)).toFixed(1)).join("")}"/>`).join("");
+  box.innerHTML=`<div class="cmpTip" id="s2tTip" aria-live="polite"></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico do retorno de ${esc(K.map(k=>CMPN[k]).join(", "))}" id="s2tSvg">${g}${ls}<line class="cr" id="s2tCr" y1="${t}" y2="${H-bo}"/><g id="s2tPt"></g></svg>`;
+  const svg=$("#s2tSvg"),mostra=j=>{const X=x(j);$("#s2tCr").setAttribute("x1",X);$("#s2tCr").setAttribute("x2",X);$("#s2tPt").innerHTML=K.map(k=>`<circle class="c-${k}" cx="${X.toFixed(1)}" cy="${y(cmpV(k,j)).toFixed(1)}" r="4"/>`).join("");
+    $("#s2tTip").innerHTML=`<div class="cmpTt"><b>${esc(cmpT(D.P[j],D.dia))}</b><span class="pmeta">investido ${brl(D.I[j])}</span></div>`+K.slice().sort((a,b)=>cmpV(b,j)-cmpV(a,j)).map(k=>`<div class="cmpL"><i class="c-${k}"></i><span>${esc(CMPN[k])}</span><b>${cmpF(cmpV(k,j))}</b></div>`).join("")};
+  const em=e=>{const R=svg.getBoundingClientRect(),px=(e.clientX-R.left)/R.width*W,q=(px-l)/(W-l-r)*D.P[n-1];let j=0;for(let i=1;i<n;i++)if(Math.abs(D.P[i]-q)<Math.abs(D.P[j]-q))j=i;mostra(j)};
+  svg.addEventListener("pointerdown",em);svg.addEventListener("pointermove",em);mostra(n-1)}
 // ---- comparar todos ----
 function sim2TodosRender(){const box=$("#s2TodosRes"),er=m=>sim2Err(box,m),ini=sim2Opc("#s2tIni"),mes=sim2Opc("#s2tMes"),pz=sim2Prazo("#s2tPz","#s2tPzU"),R=sim2Refs("t");
   const cdb=sim2Num("#s2tCdb"),lci=sim2Num("#s2tLci"),pre=sim2Opc("#s2tPre"),ipc=sim2Opc("#s2tIpc"),adm=sim2Opc("#s2tAdm");
@@ -3824,8 +3872,9 @@ function sim2TodosRender(){const box=$("#s2TodosRes"),er=m=>sim2Err(box,m),ini=s
   if(!isFinite(R.cdi)||!isFinite(R.selic)||!isFinite(R.ipca))return er("Confira as taxas de referência (CDI, Selic e IPCA).");
   if(!(cdb>0&&cdb<=300&&lci>0&&lci<=300))return er("O % do CDI costuma ficar entre 80% e 130%. Confira os números.");
   if(!isFinite(pre)||pre<0||pre>60)return er("Confira a taxa do Tesouro Prefixado (% ao ano) ou deixe em branco.");if(!isFinite(ipc)||ipc<-5||ipc>30)return er("Confira a taxa do Tesouro IPCA+ (% ao ano) ou deixe em branco.");
+  if(CMP.sel.has("tpre")&&!(pre>0)){er("Digite a taxa do Tesouro Prefixado para ele entrar na comparação.");$("#s2tPre").focus();return}if(CMP.sel.has("tipca")&&!sim2V("#s2tIpc")){er("Digite a taxa do Tesouro IPCA+ para ele entrar na comparação.");$("#s2tIpc").focus();return}if(![...CMP.sel].some(k=>k!=="inf"))return er("Marque pelo menos um investimento para comparar.");
   if(!isFinite(adm)||adm<0||adm>5)return er("Confira a taxa da previdência (entre 0% e 3% ao ano).");
-  const b={ini,mes,dias:pz.dias,...R},L=[
+  const b={ini,mes,dias:pz.dias,anos:pz.anos,...R},A=[
     {k:"cdb",n:`CDB ou RDC (${sim2F(cdb,cdb%1?2:0)}% do CDI)`,o:{prod:"cdb",idx:"pos",taxa:cdb},nota:"Com Imposto de Renda. Garantia do FGC (no RDC, do FGCoop)."},
     {k:"lci",n:`LCI ou LCA (${sim2F(lci,lci%1?2:0)}% do CDI)`,o:{prod:"lci",idx:"pos",taxa:lci},nota:"Imposto de Renda de 5% no que for emitido a partir de 2027. Costuma exigir pelo menos 6 meses."},
     {k:"tsel",n:"Tesouro Selic",o:{prod:"tsel",idx:"selic"},nota:"Com Imposto de Renda e taxa da B3 acima de R$ 10 mil."},
@@ -3834,13 +3883,14 @@ function sim2TodosRender(){const box=$("#s2TodosRes"),er=m=>sim2Err(box,m),ini=s
     {k:"fdi",n:"Fundo DI (100% do CDI, taxa 0,5%)",o:{prod:"fdi",idx:"pos",taxa:100,adm:.5},nota:"Com come-cotas (imposto em maio e novembro) e taxa de administração."},
     {k:"prev",n:`Previdência VGBL (taxa ${sim2Pc(adm,1)})`,o:{prod:"prev",idx:"pos",taxa:100,adm},nota:"Sem come-cotas. Pela tabela regressiva, o imposto cai de 35% até 10% no dinheiro que fica mais de 10 anos."},
     {k:"poup",n:"Poupança",o:{prod:"poup",idx:"poup"},nota:"Sem Imposto de Renda. Rende no aniversário."}].map(x=>({...x,r:sim2Inv({...b,adm:0,...x.o})})).sort((a,c)=>c.r.liq-a.r.liq);
-  if(L.some(x=>!isFinite(x.r.liq)))return er("Não deu para calcular com esses números. Confira e tente de novo.");
-  const best=L[0],poup=L.find(x=>x.k==="poup"),inv=best.r.inv;
-  box.hidden=false;box.innerHTML=`<h2>Em ${esc(pz.txt)}, você investe ${brl(inv)}</h2><p class="hint">Quanto você teria no final, já sem imposto e taxas, do maior para o menor:</p>
-   ${sim2Barras(L.map((x,i)=>({n:x.n,v:x.r.liq,c:i===0?SIM2_COR.ren:x.k==="poup"?SIM2_COR.inv:"color-mix(in srgb,var(--acc) 45%,var(--line))"})))}
+  const L=A.filter(x=>CMP.sel.has(x.k));if(A.some(x=>!isFinite(x.r.liq)))return er("Não deu para calcular com esses números. Confira e tente de novo.");
+  const best=L[0],poup=A.find(x=>x.k==="poup"),inv=best.r.inv;CMP.d=cmpSerie(A,b,pz);
+  box.hidden=false;box.innerHTML=`<h2>Em ${esc(pz.txt)}, você investe ${brl(inv)}</h2><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:10px"><p class="ecoDest" style="margin:0">Retorno no período</p><div class="seg" id="s2tUn" role="group" aria-label="Mostrar em" style="margin:0"><button type="button" data-un="pct" aria-pressed="${CMP.un==="pct"}" style="padding:0 16px">%</button><button type="button" data-un="rs" aria-pressed="${CMP.un==="rs"}" style="padding:0 16px">R$</button></div></div><div class="cmpG" id="s2tG"></div><p class="pmeta" style="margin:6px 0 0">Toque ou arraste no gráfico para ver cada momento. As linhas mostram o que você teria se resgatasse ali, já sem imposto e taxas.</p>
+   <p class="ecoDest">Do maior para o menor</p><p class="hint">Quanto você teria no final:</p>
+   ${sim2Barras(L.map((x,i)=>({n:x.n,v:x.r.liq,k:x.k})))}
    ${L.map((x,i)=>`<div class="ecoSimL${i===0?" top":""}"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(x.n)}</b><b>${brl(x.r.liq)}</b></div><div class="pmeta">Rendeu ${brl(x.r.rend)}${x.r.ir>0.005?" · imposto "+brl(x.r.ir):" · sem imposto"}${x.r.iof+x.r.cust>0.005?" · IOF e taxas "+brl(x.r.iof+x.r.cust):""} · ${sim2Pc(x.r.rentAA*100)} ao ano</div><div class="pmeta">${esc(x.nota)}</div></div>`).join("")}
-   ${sim2Exp([`O que mais rende nesse prazo é <b>${esc(best.n)}</b>: ${brl(best.r.liq)} no final.`,best.k!=="poup"?`Isso é ${brl(best.r.liq-poup.r.liq)} a mais que a poupança.`:"",`O prazo muda tudo: o Imposto de Renda cai com o tempo (22,5% até 6 meses, 15% depois de 2 anos), e a previdência pode chegar a 10% depois de 10 anos.`,pz.dias>3650?`Neste prazo, a previdência paga em média ${sim2Pc((L.find(x=>x.k==="prev").r.irAl||0)*100,1)} de imposto sobre o que rendeu, contra ${sim2Pc((L.find(x=>x.k==="cdb").r.irAl||0)*100,1)} no CDB, e não tem o come-cotas dos fundos.`:pz.dias<=1460?"Em prazo curto a previdência perde: o imposto dela começa em 35%. A vantagem aparece no longo prazo.":"",`Para a reserva de emergência, prefira o que você consegue resgatar no mesmo dia, como Tesouro Selic ou CDB de liquidez diária.`])}
-   ${sim2Aviso()}`;box.scrollIntoView({block:"nearest"})}
+   ${sim2Exp([`${L.length>1?"Entre os que você marcou, o":"O"} que mais rende nesse prazo é <b>${esc(best.n)}</b>: ${brl(best.r.liq)} no final.`,best.k!=="poup"?`Isso é ${brl(best.r.liq-poup.r.liq)} a mais que a poupança.`:"",`O prazo muda tudo: o Imposto de Renda cai com o tempo (22,5% até 6 meses, 15% depois de 2 anos), e a previdência pode chegar a 10% depois de 10 anos.`,pz.dias>3650&&CMP.sel.has("prev")?`Neste prazo, a previdência paga em média ${sim2Pc((A.find(x=>x.k==="prev").r.irAl||0)*100,1)} de imposto sobre o que rendeu, contra ${sim2Pc((A.find(x=>x.k==="cdb").r.irAl||0)*100,1)} no CDB, e não tem o come-cotas dos fundos.`:pz.dias<=1460&&CMP.sel.has("prev")?"Em prazo curto a previdência perde: o imposto dela começa em 35%. A vantagem aparece no longo prazo.":"",`Para a reserva de emergência, prefira o que você consegue resgatar no mesmo dia, como Tesouro Selic ou CDB de liquidez diária.`])}
+   ${sim2Aviso()}`;cmpDraw();box.scrollIntoView({block:"nearest"})}
 // ---- crédito e financiamento ----
 const SIM2_CT={veic:{n:"Financiamento de veículo",bem:"Valor do veículo (R$)",tx:"1,99",u:"am",nn:"48",sis:"price",iof:"1",vb:"60.000,00",ve:"15.000,00"},
   imov:{n:"Financiamento imobiliário",bem:"Valor do imóvel (R$)",tx:"11,00",u:"aa",nn:"360",sis:"sac",iof:"0",vb:"300.000,00",ve:"60.000,00"},
@@ -3874,6 +3924,7 @@ function sim2CredRender(){const box=$("#s2CredRes"),er=m=>sim2Err(box,m),c=SIM2_
      peso>0?`${sis==="price"?"A parcela":"A primeira parcela"} pesa <b>${sim2F(peso,0)}%</b> da sua renda.${peso>30?" Acima de 30% costuma apertar o orçamento, e os bancos podem recusar.":""}`:"",
      a==="imov"&&ent<bem*.2?"Os bancos costumam pedir pelo menos 20% de entrada no imóvel.":"",
      "Pagar parcelas antes da hora tira os juros delas: é direito seu pedir o desconto."])}
+   ${sis==="price"&&i>0?sim2Hp([["f FIN","limpa a memória"],["g END","parcela no fim do mês"],["PV",brl(r.F)],["n",String(n)],["i",hpI(i)],["PMT",brl(r.p1-seg)]],[r.F>P+.005?`O PV é o valor financiado: ${brl(P)}${iof?" mais o IOF de "+brl(r.iofV):""}${tar>0?" mais as tarifas de "+brl(tar):""}. Se usar só ${brl(P)}, a parcela dá ${brl(P*i/(1-Math.pow(1+i,-n)))}.`:"",u==="aa"?`A taxa digitada (${sim2Pc(t)} ao ano) é a efetiva. Se o banco informou a nominal, divida por 12 e digite como taxa ao mês.`:"",seg>0?`Some o seguro de ${brl(seg)} por mês.`:""]):""}
    <p class="ecoDest">Como fica cada parcela (R$)</p>${sim2Tab(r.rows,seg)}${seg>0?'<p class="pmeta">A parcela da tabela já inclui o seguro do mês.</p>':""}
    <p class="pmeta" style="margin-top:10px">Simulação, não é proposta de crédito. Cada banco tem as suas taxas, tarifas e seguros. Peça sempre o CET antes de assinar.</p>`;box.scrollIntoView({block:"nearest"})}
 // ---- calculadoras ----
@@ -3885,7 +3936,7 @@ function sim2JcRender(){const box=$("#s2jRes"),er=m=>sim2Err(box,m),ini=sim2Opc(
   const anos=Math.ceil(n/12),passo=Math.max(1,Math.ceil(anos/8)),pts=[];for(let y=passo;y<anos;y+=passo)pts.push(r.S[y*12-1]);pts.push(r.S[n-1]);
   box.hidden=false;box.innerHTML=`<h2>Você terá ${brl(r.fim)}</h2><div class="s2Big">${sim2Card("Valor final",brl(r.fim),"top")}${sim2Card("Você guardou",brl(r.inv))}${sim2Card("Juros ganhos",`<span class="pos">${brl(r.juros)}</span>`)}</div>
    ${sim2Pilha([{n:"Guardado",v:r.inv,c:SIM2_COR.inv},{n:"Juros",v:r.juros,c:SIM2_COR.ren}])}<p class="ecoDest">Como cresce</p>${sim2Barras(pts.map(p=>({n:p.k%12===0?(p.k/12)+(p.k===12?" ano":" anos"):p.k+" meses",v:p.s})))}
-   ${sim2Exp([`Juros compostos são "juros sobre juros": o que rende passa a render também.`,`${sim2Pc(i*100)} ao mês é o mesmo que ${sim2Pc((Math.pow(1+i,12)-1)*100)} ao ano.`,`Os juros são ${sim2F(r.inv>0?r.juros/r.inv*100:0,0)}% do que você guardou. Quanto mais tempo, mais os juros pesam.`,"Conta sem Imposto de Renda e sem inflação."])}`}
+   ${sim2Exp([`Juros compostos são "juros sobre juros": o que rende passa a render também.`,`${sim2Pc(i*100)} ao mês é o mesmo que ${sim2Pc((Math.pow(1+i,12)-1)*100)} ao ano.`,`Os juros são ${sim2F(r.inv>0?r.juros/r.inv*100:0,0)}% do que você guardou. Quanto mais tempo, mais os juros pesam.`,"Conta sem Imposto de Renda e sem inflação."])}${i>0?sim2Hp([["f FIN","limpa a memória"],["g END","depósito no fim do mês"],["PV",brl(ini)+" CHS"],["PMT",brl(mes)+" CHS"],["n",String(n)],["i",hpI(i)],["FV",brl(r.fim)]],[]):""}`}
 function sim2MilRender(){const box=$("#s2mRes"),er=m=>sim2Err(box,m),meta=sim2Num("#s2mMeta"),ini=sim2Opc("#s2mIni"),t=sim2Num("#s2mTx"),real=$("#s2mReal").checked,ip=+ECO.tx.ipca||0;
   if(!(meta>0)||meta>1e11)return er("Digite a meta (por exemplo, 1.000.000,00).");if(!isFinite(ini)||ini<0)return er("Confira o valor que você já tem.");
   if(!isFinite(t)||t<0||t>50)return er("Confira o rendimento por ano (costuma ficar entre 6% e 14%).");
@@ -3900,18 +3951,18 @@ function sim2MilRender(){const box=$("#s2mRes"),er=m=>sim2Err(box,m),meta=sim2Nu
      ${sim2Exp([`Para juntar ${brl(meta)} em ${sim2F(anos,anos%1?1:0)} ${anos===1?"ano":"anos"}, guarde ${brl(Math.max(0,p))} todo mês.`,nota])}`}}
 function sim2IpcRender(){const box=$("#s2iRes"),er=m=>sim2Err(box,m),v=sim2Num("#s2iVal"),ip=sim2Num("#s2iTx"),pz=sim2Prazo("#s2iPz","#s2iPzU"),dir=sim2V("#s2iDir");
   if(!(v>0)||v>1e11)return er("Digite o valor.");if(!pz)return er("Digite o tempo.");if(pz.dias>365*100)return er("Use até 100 anos.");if(!isFinite(ip)||ip<=-10||ip>100)return er("Confira a inflação por ano.");
-  const f=Math.pow(1+ip/100,pz.dias/365),c=v*f,perda=(1-1/f)*100;box.hidden=false;
+  const f=Math.pow(1+ip/100,pz.anos),c=v*f,perda=(1-1/f)*100;box.hidden=false;
   box.innerHTML=dir==="pas"?`<h2>Hoje isso vale cerca de ${brl(c)}</h2><div class="s2Big">${sim2Card(`${brl(v)} de ${esc(pz.txt)} atrás`,brl(c),"top")}${sim2Card("Correção",sim2Pc((f-1)*100))}${sim2Card("Inflação usada",sim2Pc(ip)+" ao ano")}</div>${sim2Exp([`Para comprar hoje o mesmo que ${brl(v)} compravam há ${esc(pz.txt)}, você precisa de ${brl(c)}.`,"É uma estimativa com a inflação média que você digitou. O IPCA de cada mês muda."])}`
    :`<h2>Vai custar cerca de ${brl(c)}</h2><div class="s2Big">${sim2Card(`O que custa ${brl(v)} hoje, em ${esc(pz.txt)}`,brl(c),"top")}${sim2Card("Aumento",sim2Pc((f-1)*100))}${sim2Card("Poder de compra perdido",sim2Pc(perda))}</div>${sim2Barras([{n:"Hoje",v:v,c:SIM2_COR.inv},{n:"Daqui a "+pz.txt,v:c,c:SIM2_COR.inf}])}${sim2Exp([`Com inflação de ${sim2Pc(ip)} ao ano, o que custa ${brl(v)} hoje vai custar ${brl(c)} daqui a ${esc(pz.txt)}.`,`Dinheiro parado perde ${sim2Pc(perda,1)} do poder de compra nesse tempo: ${brl(v)} vão comprar o que ${brl(v/f)} compram hoje.`,"Para não perder, o dinheiro precisa render mais que a inflação."])}`}
 function sim2ResRender(){const box=$("#s2rRes"),er=m=>sim2Err(box,m),g=sim2Num("#s2rGasto"),mm=+sim2V("#s2rPerf")||6,tem=sim2Opc("#s2rTem"),mes=sim2Opc("#s2rMes"),pct=sim2Num("#s2rCdi");
   if(!(g>0)||g>1e8)return er("Digite quanto você gasta por mês com o essencial.");if(!isFinite(tem)||tem<0||!isFinite(mes)||mes<0)return er("Confira os valores.");if(!(pct>0&&pct<=300))return er("Confira o % do CDI.");
-  const meta=g*mm,falta=Math.max(0,meta-tem),i=Math.pow(1+sim2AnoPos(ECO.tx.cdi||0,pct)*(1-.2),1/12)-1,k=falta>0&&mes>0?sim2MesesMeta(tem,mes,i,meta,1200):falta>0?-1:0,p=Math.min(100,tem/meta*100);
+  const meta=g*mm,falta=Math.max(0,meta-tem),k=falta>0&&mes>0?sim2MesesLiq(tem,mes,sim2AnoPos(ECO.tx.cdi||0,pct),meta,600):falta>0?-1:0,p=Math.min(100,tem/meta*100);
   const tt=k>0?`${Math.floor(k/12)?Math.floor(k/12)+(Math.floor(k/12)===1?" ano":" anos")+(k%12?" e ":""):""}${k%12?k%12+(k%12===1?" mês":" meses"):""}`:"";
   box.hidden=false;box.innerHTML=`<h2>Sua reserva ideal: ${brl(meta)}</h2><div class="s2Big">${sim2Card(`${mm} meses do seu gasto`,brl(meta),"top")}${sim2Card("Você já tem",brl(tem))}${sim2Card("Falta",brl(falta))}${sim2Card("Tempo para completar",falta<=0?"Completa! 🎉":k>0?tt:"—")}</div><div class="ecoBar" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100" aria-label="Reserva completa"><i style="width:${p.toFixed(1)}%"></i></div><p class="pmeta">${sim2F(p,0)}% da reserva</p>
    ${sim2Exp([`A reserva de emergência cobre ${mm} meses de gastos essenciais (casa, comida, contas, transporte) se a renda parar.`,falta>0&&mes<=0?"Diga quanto consegue guardar por mês para ver em quanto tempo completa.":"",k>0?`Guardando ${brl(mes)} por mês, rendendo ${sim2F(pct,0)}% do CDI, você completa em ${tt}.`:"","Onde guardar: algo que você resgata no mesmo dia e com baixo risco, como Tesouro Selic, CDB ou RDC de liquidez diária. Evite deixar na conta corrente."])}`}
 function sim2TxRender(){const box=$("#s2xRes"),er=m=>sim2Err(box,m),x=sim2Num("#s2xVal"),de=sim2V("#s2xDe")||"am";if(!isFinite(x)||x<=-100||x>1000)return er("Digite a taxa (por exemplo, 1,5).");
-  const r=sim2Conv(x,de),cdi=+ECO.tx.cdi||0;box.hidden=false;box.innerHTML=`<div class="s2Big">${sim2Card("Ao mês",sim2Pc(r.am*100,4),de==="am"?"":"top")}${sim2Card("Ao ano",sim2Pc(r.aa*100),de==="aa"?"":"top")}${sim2Card("Ao dia útil",sim2Pc(r.ad*100,4))}${cdi>0?sim2Card("Do CDI de hoje",sim2F(r.aa*100/cdi*100,0)+"%"):""}</div>
-   ${sim2Exp([`${sim2Pc(r.am*100)} ao mês é o mesmo que ${sim2Pc(r.aa*100)} ao ano, com juros compostos. Não dá para só multiplicar por 12.`,cdi>0?`Comparando com o CDI de hoje (${sim2Pc(cdi)} ao ano), essa taxa é cerca de ${sim2F(r.aa*100/cdi*100,0)}% do CDI.`:""])}`}
+  const r=sim2Conv(x,de),cdi=+ECO.tx.cdi||0;box.hidden=false;box.innerHTML=`<div class="s2Big">${sim2Card("Ao mês",sim2Pc(r.am*100,4),de==="am"?"":"top")}${sim2Card("Ao ano",sim2Pc(r.aa*100),de==="aa"?"":"top")}${sim2Card("Ao dia útil",sim2Pc(r.ad*100,4))}${cdi>0?sim2Card("Do CDI de hoje",sim2F(sim2PctCdi(r.aa,cdi),0)+"%"):""}</div>
+   ${sim2Exp([`${sim2Pc(r.am*100)} ao mês é o mesmo que ${sim2Pc(r.aa*100)} ao ano, com juros compostos. Não dá para só multiplicar por 12.`,cdi>0?`Comparando com o CDI de hoje (${sim2Pc(cdi)} ao ano), essa taxa é cerca de ${sim2F(sim2PctCdi(r.aa,cdi),0)}% do CDI.`:""])}`}
 function sim2PrevExtra(box,r){const h=box.querySelector(".hint");if(!h)return;h.insertAdjacentHTML("afterend",sim2Pilha([{n:"Você guardou",v:r.inv,c:SIM2_COR.inv},{n:"Rendimento",v:Math.max(0,r.liq-r.inv),c:SIM2_COR.ren},{n:"Imposto",v:r.ir,c:SIM2_COR.ir}])+sim2Exp([`De cada ${brl(100)} no final, cerca de ${brl(r.bruto>0?r.inv/r.bruto*100:0)} são o que você guardou e o resto veio do rendimento.`,`A renda por mês considera que o dinheiro continua rendendo enquanto você recebe e acaba no fim do prazo.`]))}
 if(ECO_ON){
   const go=(b,f)=>$(b).addEventListener("click",f);
@@ -3921,7 +3972,12 @@ if(ECO_ON){
   $("#s2Idx").addEventListener("click",e=>{const b=e.target.closest("[data-s2idx]");if(!b)return;sim2IdxSet(b.dataset.s2idx);sim2ProdUI();$("#s2InvRes").hidden=true});
   $("#s2CT").addEventListener("click",e=>{const b=e.target.closest("[data-s2ct]");if(b)sim2CredTipo(b.dataset.s2ct)});
   $("#s2MM").addEventListener("click",e=>{const b=e.target.closest("[data-s2mm]");if(!b)return;SIM2.mm=b.dataset.s2mm;for(const x of $("#s2MM").children)x.setAttribute("aria-pressed",x.dataset.s2mm===SIM2.mm);$("#s2mMesBox").hidden=SIM2.mm!=="tempo";$("#s2mAnosBox").hidden=SIM2.mm==="tempo";$("#s2mRes").hidden=true});
-  go("#s2InvGo",sim2InvRender);go("#s2TodosGo",sim2TodosRender);go("#s2CredGo",sim2CredRender);go("#s2jGo",sim2JcRender);go("#s2mGo",sim2MilRender);go("#s2iGo",sim2IpcRender);go("#s2rGo",sim2ResRender);go("#s2xGo",sim2TxRender);
+  go("#s2InvGo",sim2InvRender);go("#s2TodosGo",sim2TodosRender);cmpChips();
+  const cmpRe=()=>{cmpChips();if(!$("#s2TodosRes").hidden){const y=scrollY;sim2TodosRender();scrollTo(0,y)}};
+  $("#s2tSel").addEventListener("click",e=>{const b=e.target.closest("[data-cmp]");if(!b)return;const k=b.dataset.cmp;if(CMP.sel.has(k))CMP.sel.delete(k);else CMP.sel.add(k);if(CMP.sel.has(k)&&cmpPrecisa[k]&&!sim2V(cmpPrecisa[k])){cmpChips();toast("Digite a taxa do "+CMPN[k]+" logo abaixo");$(cmpPrecisa[k]).focus();return}cmpRe()});
+  $("#s2tTudo").addEventListener("click",()=>{if($("#s2tTudo").textContent==="Marcar todos"){for(const k of CMPO)if(!cmpPrecisa[k]||sim2V(cmpPrecisa[k]))CMP.sel.add(k)}else CMP.sel=new Set(["cdb","lci","tsel","poup","inf"]);cmpRe()});
+  for(const k in cmpPrecisa)$(cmpPrecisa[k]).addEventListener("change",()=>{if(sim2V(cmpPrecisa[k]))CMP.sel.add(k);else CMP.sel.delete(k);cmpChips()});
+  $("#s2TodosRes").addEventListener("click",e=>{const b=e.target.closest("[data-un]");if(!b)return;CMP.un=b.dataset.un;for(const x of $("#s2tUn").children)x.setAttribute("aria-pressed",String(x===b));cmpDraw()});go("#s2CredGo",sim2CredRender);go("#s2jGo",sim2JcRender);go("#s2mGo",sim2MilRender);go("#s2iGo",sim2IpcRender);go("#s2rGo",sim2ResRender);go("#s2xGo",sim2TxRender);
   $("#tab-economias").addEventListener("input",e=>{const t=e.target;if(t&&t.id&&t.id.startsWith("s2"))t.dataset.ed="1"});
   $("#tab-economias").addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target.matches||!e.target.matches(".s2P input"))return;const b=e.target.closest(".s2P").querySelector(".s2Go");if(b){e.preventDefault();b.click()}});
   try{sim2ProdUI();sim2CredTipo("veic");sim2Abrir("S","inv");sim2Abrir("C","jc")}catch(e){}
@@ -5198,7 +5254,7 @@ $("#pinFid").addEventListener("click",async()=>{if(!perfAlvo)return;$("#pinErr")
 $("#perfGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;setTimeout(()=>{try{const v=fidPode&&perfAlvo&&perfAlvo.id===b.dataset.pf&&fidTem(perfAlvo.id)&&!$("#pinForm").hidden;const f=$("#pinFid");f.hidden=!v;if(v){f.textContent="Entrar com "+FIDNOME;f.click()}}catch(er){}},0)});
 setInterval(()=>{try{if(!$("#cfgScr").hidden)fidAtualiza()}catch(e){}},1500);
 // ---------- PAINEL DO DESENVOLVEDOR ----------
-const APPV="2026.12.28.1441";
+const APPV="2026.12.28.1905";
 $("#devForgot").addEventListener("click",async()=>{$("#devErr").textContent="";if(typeof window.economoConfirmarConta==="function"){const r=await window.economoConfirmarConta();if(r!==true){if(r)$("#devErr").textContent=r;return}}$("#devForm").dataset.novo="1";$("#devPinL").textContent="Crie o PIN novo do desenvolvedor (4 a 6 números)";$("#devPin").value="";$("#devPin").focus()});
 const NOVIDADES=[["11/12","Entrada separada: pessoa física ou estabelecimento, cada um com seus perfis e PIN"],["11/12","Área do estabelecimento: painel, produtos, promoções, folheto com fotos e loja"],["11/12","Tela Hoje, onde comprar mais barato, preços da comunidade, despensa, avisos de preço, trocas e retrato do mês"],["11/12","Vale-alimentação, extrato da conta corrente com cruzamento, cidade da compra"],["11/12","Renda, fatura, reserva de emergência, perfis com PIN, pedido de entrega pelo WhatsApp"]];
 let devOk=false,devUsers=[];
