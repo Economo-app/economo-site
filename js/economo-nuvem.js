@@ -18,7 +18,7 @@
   firebase.initializeApp(CFG);
   // Proteção extra (App Check): só na IA, nunca no login nem no banco. "dono" = em teste, só para a conta do dono;
   // "todos" = todo mundo; "" = desligada. Se ela falhar, o pedido é refeito sem ela e ninguém fica sem a IA.
-  var APP_CHECK = "dono", AC_FORA = false, AC_DISSE = "", fazProt = null;
+  var APP_CHECK = "todos", AC_FORA = false, AC_DISSE = "", fazProt = null;
   var auth = firebase.auth();
   var fs = firebase.firestore();
   try { fs.settings({ ignoreUndefinedProperties: true, experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) {}
