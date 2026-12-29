@@ -531,7 +531,8 @@
   window.economoSair = function () {
     if (pend().n && Date.now() - saiMesmo > 8000) { saiMesmo = Date.now(); avisou = true; faixaPend("A sua última mudança ainda não foi salva. Se sair agora, ela se perde. Para sair assim mesmo, toque de novo."); return; }
     filaLimpa(); try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf("eco.rasc.") === 0) localStorage.removeItem(k); }); } catch (e) {}
-    auth.signOut().then(function () { location.reload(); }); };
+    var tchau = Promise.resolve(); try { if (window.pushSai) tchau = Promise.race([window.pushSai(), new Promise(function (r) { setTimeout(r, 2500); })]); } catch (e) {}
+    tchau.catch(function () {}).then(function () { return auth.signOut(); }).then(function () { location.reload(); }); };
 
   /* ---------- outras "tomadas" que o app pede ---------- */
   var downloads = {

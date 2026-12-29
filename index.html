@@ -4598,7 +4598,7 @@ function uso4Lista(){const L=[],vi=new Set(),add=(tipo,id,t,sub,ir,lido)=>{if(vi
 function uso4Le(ids){const S=new Set(ids),L=uso4Itens.filter(a=>S.has(a.id)&&!a.lido);if(!L.length)return;const lim=addDays(today(),-150),ld={};for(const[k,v]of Object.entries(uso4St().lidos||{}))if(v>=lim)ld[k]=v;let pr=false,ap=false;
   for(const a of L){a.lido=true;if(a.tipo==="preco"){vistos[a.id]=today();pr=true}else{ld[a.id]=today();if(a.tipo==="app"){avMarca(a.id);ap=true}}}
   uso4Grava({lidos:Object.fromEntries(Object.entries(ld).sort((a,b)=>a[1]<b[1]?1:-1).slice(0,300))});if(pr){saveAlertas();renderAlertas()}if(ap)avisosMostra();if(tabVis("hoje"))renderHoje();uso4Pinta()}
-function uso4Conta(){uso4Itens=uso4Pronto()?uso4Lista():[];uso4Pinta();
+function uso4Conta(){uso4Itens=uso4Pronto()?uso4Lista():[];uso4Pinta();if(on()){if(PUSH.buscou!==uid)pushChave();else if(PUSH.k)pushAgDepois()}
   const quem=uid+"|"+pid+"|"+demo;if(!uso4Pronto()||perfGate)return;if(uso4JaDe!==quem){uso4JaDe=quem;uso4JaT=Date.now();uso4Ja=new Set()}
   for(const a of uso4Itens){if(uso4Ja.has(a.id))continue;uso4Ja.add(a.id);if(!a.lido&&Date.now()-uso4JaT>15000)uso4Sis(a)}}
 function uso4Agenda(){clearTimeout(uso4Agenda.t);uso4Agenda.t=setTimeout(()=>{if(toqAtivo){uso4Agenda();return}try{uso4Conta()}catch(e){}},500)}
@@ -4624,7 +4624,79 @@ async function uso4SisLiga(){const m=$("#uso4SisM"),diz=t=>{uso4Cfg();m.textCont
   if(p!=="granted"){diz("O aparelho não liberou. Os avisos continuam no sino, aqui no app.");return}
   if(!uso4Mostra("Avisos ligados.")){diz("Este navegador não mostra aviso do sistema. Os avisos continuam no sino, aqui no app.");return}
   try{localStorage.setItem(USO4K(),"1")}catch(e){}diz("Pronto. Vale só enquanto o Price City estiver aberto.")}
-function uso4Cfg(){const t=$("#uso4Tipos");if(!t)return;t.innerHTML=USO4T.map(([k,n,d])=>`<div class="uso4Tp"><span><b>${n}</b><small>${d}</small></span><button type="button" class="tg" role="switch" data-u4t="${k}" aria-checked="${uso4Quer(k)}" aria-label="${n}"></button></div>`).join("")+("Notification"in window?`<div class="uso4Tp"><span><b>Aviso do sistema</b><small>Só enquanto o Price City estiver aberto</small></span><button type="button" class="btn sm ghost" id="uso4SisB">${uso4SisOn()?"Desligar":"Ligar"}</button></div>`:"")}
+// ---------- AVISOS NO CELULAR (com o app fechado) ----------
+// O app só deixa a agenda pronta (data e texto, sem nome de conta e sem valor); quem entrega às 8h e às 18h é o servidor.
+// Só aparece no app oficial e só depois que o servidor estiver ligado (ficha folhetos/_push).
+var PUSH={k:"",ocup:false,buscou:"",ag:{},msg:""};
+const PUSHK=()=>"pc.push."+uid;
+const pushEu=()=>{try{const x=JSON.parse(localStorage.getItem(PUSHK())||"null");return x&&x.id?x:null}catch(e){return null}};
+const pushTem=()=>{try{return"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window}catch(e){return false}};
+const pushIos=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;
+const pushInst=()=>{try{return navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){return false}};
+const pushOn=()=>{const x=pushEu();return!!(x&&x.ps&&x.ps[pid]&&pushTem()&&Notification.permission==="granted")};
+const pushDoc=n=>"data/users/"+uid+"/lists/avisos/"+n;
+const pushPrazo=(p,ms)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(new Error("demorou")),ms||15000))]);
+const pushBin=s=>{const b=atob((s+"=".repeat((4-s.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function pushChave(){if(!on()||!(window.claude&&window.claude.economoNuvem)||PUSH.buscou===uid)return;PUSH.buscou=uid;
+  try{const s=await pushPrazo(db.doc("folhetos/_push").get()),x=s&&s.exists&&mut(s.data());PUSH.k=x&&typeof x.k==="string"&&/^[\w-]{80,100}$/.test(x.k)?x.k:""}catch(e){PUSH.buscou="";return}
+  if(!PUSH.k)return;uso4Cfg();if(pushOn())pushFicha(false).catch(()=>{});pushAgDepois()}
+// inscrição deste aparelho; com "novo" pede uma nova, sem ele só confere se a de antes continua valendo
+async function pushFicha(novo){const dono=uid,x=pushEu()||{id:uidGen("d").replace(/[^A-Za-z0-9]/g,"").slice(0,30),ps:{},em:Date.now()};
+  const r=await pushPrazo(navigator.serviceWorker.register("sw.js"),20000);await pushPrazo(navigator.serviceWorker.ready,20000);
+  let s=await pushPrazo(r.pushManager.getSubscription());const K=pushBin(PUSH.k);
+  if(s){const a=s.options&&s.options.applicationServerKey;if(a){const b=new Uint8Array(a);if(b.length!==K.length||b.some((v,i)=>v!==K[i])){await s.unsubscribe();s=null}}}
+  if(!s)s=await pushPrazo(r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:K}),25000);
+  if(uid!==dono)throw new Error("trocou");const j=s.toJSON();if(novo)x.ps={...x.ps,[pid]:1};
+  const d={e:j.endpoint,p:j.keys.p256dh,a:j.keys.auth,ps:x.ps,cid:minhaCidK(),app:uso4Quer("app")?1:0,em:x.em},h=JSON.stringify(d);
+  if(novo||x.h!==h){await pushPrazo(db.doc(pushDoc("dv_"+x.id)).set(d));x.h=h}
+  if(uid===dono)localStorage.setItem(PUSHK(),JSON.stringify(x));return r}
+async function pushLiga(){const diz=t=>{PUSH.msg=t;const m=$("#uso4SisM");if(m)m.textContent=t};if(PUSH.ocup)return;PUSH.ocup=true;
+  const quem=uid+"|"+pid;try{
+    if(pushOn()){diz("Desligando…");uso4Cfg();await pushTira(pid);diz("Avisos desligados neste aparelho. O sino do app continua.");return}
+    diz("Ligando…");uso4Cfg();let p="denied";try{p=Notification.permission==="granted"?"granted":await Notification.requestPermission()}catch(e){}
+    if(p!=="granted"){diz(pushIos()?"O iPhone não liberou. Abra Ajustes › Notificações › Price City, ligue e volte aqui.":"O celular não liberou. Toque no cadeado ao lado do endereço do site, libere as notificações e tente de novo.");return}
+    const r=await pushFicha(true);if(uid+"|"+pid!==quem)return;try{await r.showNotification("Price City",{body:"Avisos ligados neste aparelho.",tag:"ligou",icon:"icones/icone-192.png?v=3",lang:"pt-BR"})}catch(e){}
+    PUSH.ag={};pushAgDepois(200);diz("Pronto! Os avisos chegam às 8h e às 18h (hora de Cuiabá), mesmo com o app fechado.")
+  }catch(e){diz("Não consegui ligar agora. Confira a internet e toque de novo.")}finally{PUSH.ocup=false;uso4Cfg()}}
+async function pushTira(p){const x=pushEu();if(!x)return;delete x.ps[p];x.h="";
+  if(Object.keys(x.ps).length){localStorage.setItem(PUSHK(),JSON.stringify(x));await pushFicha(false);return}
+  localStorage.removeItem(PUSHK());try{const r=await navigator.serviceWorker.getRegistration();const s=r&&await r.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}
+  await pushPrazo(db.doc(pushDoc("dv_"+x.id)).delete())}
+// ao sair da conta: este aparelho para de receber os avisos dela
+window.pushSai=async function(){try{const x=pushEu();if(!x)return;localStorage.removeItem(PUSHK());for(const k of Object.keys(localStorage))if(k.startsWith("pc.pushAg."+uid+"|"))localStorage.removeItem(k);
+  await Promise.all([db.doc(pushDoc("dv_"+x.id)).delete().catch(()=>{}),(async()=>{const r=await navigator.serviceWorker.getRegistration(),s=r&&await r.pushManager.getSubscription();if(s)await s.unsubscribe()})().catch(()=>{})])}catch(e){}};
+// agenda dos próximos 40 dias
+function pushMonta(agora){const h=today(),ate=addDays(h,40),hr=agora==null?new Date().getHours():agora,D={},lidos=uso4St().lidos||{},L=[];
+  const vence=(q,d,um,varios)=>{if(!d||d<h||d>ate)return;for(const[n,dia]of[[1,addDays(d,-1)],[0,d]])if(dia>=h){const k=q+"|"+d+"|"+n;(D[k]=D[k]||{k,d:dia,p:0,n:0,um,varios,qd:n?"amanhã":"hoje"}).n++}};
+  if(okFin()){
+    if(uso4Quer("conta")){for(const c of contas){if(!(+c.dia>=1))continue;for(let m=h.slice(0,7),i=0;i<3;i++,m=addMon(m,1)){if(c.ini&&m<c.ini||c.fim&&m>=c.fim)continue;vence("ct",vlEmDia(m,+c.dia),"conta vence","contas vencem")}}
+      for(const x of lancs)if(!x.rep&&x.t==="s"&&x.feito===false&&x.dt)vence("ct",x.dt,"conta vence","contas vencem")}
+    if(uso4Quer("fatura"))for(const f of ultFaturas())for(let m=h.slice(0,7),i=0;i<3;i++,m=addMon(m,1)){const d=vlEmDia(m,+f.vencimento.slice(8));if(d>=f.vencimento)vence("ft",d,"fatura de cartão vence","faturas de cartão vencem")}
+    if(uso4Quer("meta")){const M=metas.map(m=>[m.prazo,(+m.valor||0)-(+m.guardado||0)]);try{if(ECO.carregado&&ECO.key===uid+"|"+pid)for(const m of ecoMetas())M.push([m.prazo,(+m.alvo||0)-ecoGuard(m)])}catch(e){}
+      for(const m of new Set(M.filter(x=>x[0]&&x[1]>0).map(x=>String(x[0]).slice(0,7)))){const d=m+"-01";if(d>=h&&d<=ate)L.push({k:"mt|"+m,d,p:0,b:"Uma meta sua tem prazo neste mês. Toque para ver quanto falta."})}}}
+  if(uso4Quer("vale")){const v=valeAviso();if(v&&!lidos[v.id]){const tarde=hr>=18;L.push({k:v.id,d:tarde?addDays(h,1):h,p:tarde||hr<8?0:1,b:/\|0$/.test(v.id)?"O saldo do seu vale acabou. Toque para ver.":"O saldo do seu vale está baixo. Toque para ver."})}}
+  for(const x of Object.values(D))L.push({k:x.k,d:x.d,p:0,b:`${x.n} ${x.n===1?x.um:x.varios} ${x.qd}. Toque para ver.`});
+  return L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.p-b.p||(a.k<b.k?-1:1)).slice(0,80)}
+function pushAgDepois(ms){clearTimeout(pushAgDepois.t);pushAgDepois.t=setTimeout(()=>{pushAgenda().catch(()=>{})},ms||3000)}
+async function pushAgenda(){if(!PUSH.k||!on()||!uso4Pronto()||!finPronto||!buysOk||perfGate||document.body.classList.contains("pj"))return;const quem=uid+"|"+pid,lk="pc.pushAg."+quem;
+  // outro aparelho da mesma conta pode estar com os avisos ligados: confere uma vez se este perfil já tem agenda
+  if(!(quem in PUSH.ag)){if(pushOn())PUSH.ag[quem]=true;else{PUSH.ag[quem]=false;try{const s=await pushPrazo(db.doc(pushDoc("ag_"+pid)).get());PUSH.ag[quem]=!!(s&&s.exists)}catch(e){delete PUSH.ag[quem];return}}}
+  if(!PUSH.ag[quem]||uid+"|"+pid!==quem)return;
+  const l=pushMonta(),h=JSON.stringify(l);let u=null;try{u=JSON.parse(localStorage.getItem(lk)||"null")}catch(e){}
+  if(u&&u.h===h&&Date.now()-u.em<6*864e5)return;
+  // lista vazia pode ser só falta de internet na abertura: confere no banco antes de apagar a agenda boa
+  if(!contas.length||!faturas.length){try{for(const[c,m]of[["contas",contas],["faturas",faturas]])if(!m.length){const s=await pushPrazo(db.collection(PL(c)).get());if(s.docs.length||s.metadata&&s.metadata.fromCache)return}}catch(e){return}}
+  if(uid+"|"+pid!==quem)return;await pushPrazo(db.doc(pushDoc("ag_"+pid)).set({l,em:Date.now()}));try{localStorage.setItem(lk,JSON.stringify({h,em:Date.now()}))}catch(e){}}
+function pushLinha(){if(!PUSH.k||demo)return"";const cx=(d,b)=>`<div class="uso4Tp" id="pushCx"><span><b>Avisos no celular</b><small>${d}</small></span>${b||""}</div>`;
+  if(pushIos()&&!pushInst())return cx("No iPhone, primeiro coloque o app na tela inicial: abra o pricecity.com.br no Safari, toque em Compartilhar (o quadrado com a seta) e em “Adicionar à Tela de Início”. Depois abra por lá e volte aqui.");
+  if(!pushTem())return cx("Este navegador não recebe avisos. Abra o pricecity.com.br no Chrome ou no Safari.");
+  return cx("Chegam às 8h e às 18h, mesmo com o app fechado. Não mostram nomes nem valores.",`<button type="button" class="btn sm${pushOn()?" ghost":""}" id="pushB"${PUSH.ocup?" disabled":""}>${PUSH.ocup?"Aguarde…":pushOn()?"Desligar":"Ligar"}</button>`)}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#pushB"))pushLiga()});
+// tocou no aviso: abre o sino, depois do PIN
+(function(){let t0=0;const abre=()=>{t0=Date.now();const v=()=>{if(Date.now()-t0>180000)return;if(on()&&uso4Pronto()&&!perfGate&&!["#ecoLogin","#pinScr","#perfScr","#roleScr","#cadScr","#tutScr"].some(k=>{const x=$(k);return x&&!x.hidden}))uso4Abre();else setTimeout(v,400)};v()};
+  if(location.hash==="#aviso"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}abre()}
+  try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.pcAviso)abre()})}catch(e){}})();
+function uso4Cfg(){const t=$("#uso4Tipos");if(!t)return;t.innerHTML=pushLinha()+USO4T.map(([k,n,d])=>`<div class="uso4Tp"><span><b>${n}</b><small>${d}</small></span><button type="button" class="tg" role="switch" data-u4t="${k}" aria-checked="${uso4Quer(k)}" aria-label="${n}"></button></div>`).join("")+("Notification"in window&&!PUSH.k?`<div class="uso4Tp"><span><b>Aviso do sistema</b><small>Só enquanto o Price City estiver aberto</small></span><button type="button" class="btn sm ghost" id="uso4SisB">${uso4SisOn()?"Desligar":"Ligar"}</button></div>`:"")}
 // dia do vencimento de cada conta fixa (campo "dia"; conta sem dia continua igual)
 function uso4Dias(){const el=$("#uso4Dias");if(!el)return;const L=contas.filter(c=>!(c.fim&&c.fim<=curMes()));if(!L.length){el.innerHTML="";return}
   const ab=el.querySelector("details"),o=!!(ab&&ab.open),fo=document.activeElement;if(fo&&fo.tagName==="SELECT"&&el.contains(fo))return;
@@ -4644,7 +4716,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
   if(t.closest("#uso4Todos")){uso4Le(uso4Itens.map(x=>x.id));toast("Todos os avisos foram marcados como lidos.");return}
   if(t.closest("#uso4Esc")){uso4Fecha();abrirCfg();$("#uso4CfgAv").hidden=false;$("#uso4CfgB").setAttribute("aria-expanded","true");$("#uso4CfgB").scrollIntoView({block:"start"});return}
   if(t.closest("#uso4CfgB")){const s=$("#uso4CfgAv");s.hidden=!s.hidden;$("#uso4CfgB").setAttribute("aria-expanded",!s.hidden);return}
-  const k=t.closest("[data-u4t]");if(k){uso4Grava({tipos:{...(uso4St().tipos||{}),[k.dataset.u4t]:!uso4Quer(k.dataset.u4t)}});uso4Cfg();uso4Conta();if(tabVis("hoje"))renderHoje();return}
+  const k=t.closest("[data-u4t]");if(k){uso4Grava({tipos:{...(uso4St().tipos||{}),[k.dataset.u4t]:!uso4Quer(k.dataset.u4t)}});uso4Cfg();if(k.dataset.u4t==="app"&&pushOn())pushFicha(false).catch(()=>{});uso4Conta();if(tabVis("hoje"))renderHoje();return}
   if(t.closest("#uso4SisB"))uso4SisLiga()});
 
 // ---------- TELA (uso4): peças novas, tamanho dos botões e janelas ----------
@@ -5796,12 +5868,12 @@ async function apagarColecao(path){try{const s=await db.collection(path).get();f
 async function apagarDadosPerfil(conta,id){const base="data/users/"+conta;
   for(const n of LISTAS){if(id==="p0"){await apagarColecao(n==="compras"?base:base+"/lists/"+n)}else await apagarColecao(base+"/lists/"+id+"_"+n)}}
 async function apagarPerfil(id){const p=perfis.find(x=>x.id===id);if(!p||id==="p0")return;
-  if(db&&uid){await apagarDadosPerfil(uid,id);try{const fr=db.doc("folhetos/"+uid),fs=await fr.get();if(fs.exists&&mut(fs.data()).lojas&&mut(fs.data()).lojas[id]){const lj2={...mut(fs.data()).lojas};delete lj2[id];await(Object.keys(lj2).length?fr.set({lojas:lj2}):fr.delete())}}catch(e){}const x=rawMerc[uid];if(x&&x.lojas&&x.lojas[id]&&!(await loj4TiraLoja(id))){const lj={...x.lojas};delete lj[id];await(Object.keys(lj).length?db.doc("mercados/"+uid).set({lojas:lj}):db.doc("mercados/"+uid).delete()).catch(()=>{})}}
+  if(db&&uid){await apagarDadosPerfil(uid,id);await db.doc("data/users/"+uid+"/lists/avisos/ag_"+id).delete().catch(()=>{});try{const fr=db.doc("folhetos/"+uid),fs=await fr.get();if(fs.exists&&mut(fs.data()).lojas&&mut(fs.data()).lojas[id]){const lj2={...mut(fs.data()).lojas};delete lj2[id];await(Object.keys(lj2).length?fr.set({lojas:lj2}):fr.delete())}}catch(e){}const x=rawMerc[uid];if(x&&x.lojas&&x.lojas[id]&&!(await loj4TiraLoja(id))){const lj={...x.lojas};delete lj[id];await(Object.keys(lj).length?db.doc("mercados/"+uid).set({lojas:lj}):db.doc("mercados/"+uid).delete()).catch(()=>{})}}
   else{try{for(const k of Object.keys(localStorage))if(k.endsWith("@"+id))localStorage.removeItem(k)}catch(e){}}
   await perfDelRec(id);perfis=perfis.filter(x=>x.id!==id);if(pid===id){pid="p0";try{sessionStorage.removeItem(SPID)}catch(e){}subscribe();renderPerfChip()}}
 async function apagarContaInteira(){if(!db||!uid)return;let ids=["p0"];try{const s=await db.collection("data/users/"+uid+"/lists/perfis").get();ids=[...new Set(["p0",...s.docs.map(d=>d.id)])]}catch(e){}
   for(const id of ids)await apagarDadosPerfil(uid,id);await apagarColecao("data/users/"+uid+"/lists/perfis");
-  for(const r of["mercados/","precos/","usuarios/","sugestoes/","folhetos/","cadastros/","diretorio/","feed/","feedimg/","rcom/","rcomimg/","play/"])await db.doc(r+uid).delete().catch(()=>{});await apagarColecao("data/users/"+uid+"/lists/conta");await apagarColecao("data/users/"+uid+"/lists/privado");
+  for(const r of["mercados/","precos/","usuarios/","sugestoes/","folhetos/","cadastros/","diretorio/","feed/","feedimg/","rcom/","rcomimg/","play/"])await db.doc(r+uid).delete().catch(()=>{});await apagarColecao("data/users/"+uid+"/lists/avisos");await apagarColecao("data/users/"+uid+"/lists/conta");await apagarColecao("data/users/"+uid+"/lists/privado");
   try{for(const k of Object.keys(localStorage))if(/^minha(s)?(Compras|Inflacao)/.test(k))localStorage.removeItem(k)}catch(e){}try{sessionStorage.removeItem(SPID)}catch(e){}}
 /*A14-52*/
 // ---------- EXCLUIR A PRÓPRIA CONTA ----------
@@ -5817,7 +5889,7 @@ async function excluirDados(diz){const eu=uid,base="data/users/"+eu,falha=[],pre
   for(const[i,c]of cols.entries()){diz(`Excluindo… ${Math.round((i+1)/cols.length*100)}%`);let D;try{D=await ler(c)}catch(e){falha.push(c);continue}
     for(let k=0;k<D.length;k+=20)await Promise.all(D.slice(k,k+20).map(d=>tira(c+"/"+d.id)))}
   // a lista de perfis só sai no fim e só se o resto saiu: é por ela que uma nova tentativa acha os dados de cada perfil
-  if(!falha.length)for(const l of["conta","privado","perfis"]){try{for(const d of await ler(base+"/lists/"+l))await tira(base+"/lists/"+l+"/"+d.id)}catch(e){falha.push(l)}}
+  if(!falha.length)for(const l of["avisos","conta","privado","perfis"]){try{for(const d of await ler(base+"/lists/"+l))await tira(base+"/lists/"+l+"/"+d.id)}catch(e){falha.push(l)}}
   return{falha,presos,n}}
 async function abrirExcluir(){const nao=m=>dlgPC({tit:"Excluir minha conta",html:`<p>${m}</p>`,bts:[["Entendi",""]]});
   if(demo)return nao("No modo de exemplo não há conta para excluir.");
@@ -7917,7 +7989,7 @@ document.addEventListener("change",e=>{if(e.target&&e.target.id==="avPara"){cons
 document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!devOk)return;let b;
  if(t.closest("#avPub")){const tx=$("#avTx").value.trim(),para=$("#avPara").value,cid=para==="cid"?$("#avCid").value.trim():"",ate=$("#avAte").value,er=m=>{$("#avErr").textContent=m};
   if(tx.length<4){er("Escreva a mensagem.");return}if(para==="cid"&&!cid){er("Escolha a cidade.");return}const bt=t.closest("#avPub");bt.disabled=true;
-  try{const x=await db.doc("folhetos/_avisos").get(),L=((x&&x.exists&&(mut(x.data())||{}).lista)||[]);L.push({id:"av"+Date.now().toString(36),t:tx,cid,ate:ate||"",em:new Date().toISOString(),ativo:true});await avSalva(L);toast("Aviso publicado.")}catch(er2){er("Não consegui publicar. Tente de novo.")}bt.disabled=false;return}
+  try{const x=await db.doc("folhetos/_avisos").get(),L=((x&&x.exists&&(mut(x.data())||{}).lista)||[]);L.push({id:"av"+Date.now().toString(36),t:tx,cid,ck:cid?key(normCidade(cid)||cid):"",ate:ate||"",em:new Date().toISOString(),ativo:true});await avSalva(L);toast("Aviso publicado.")}catch(er2){er("Não consegui publicar. Tente de novo.")}bt.disabled=false;return}
  if(b=t.closest("[data-avoff]")){try{const x=await db.doc("folhetos/_avisos").get(),L=((x&&x.exists&&(mut(x.data())||{}).lista)||[]).map(a=>a.id===b.dataset.avoff?{...a,ativo:false}:a);await avSalva(L);toast("Aviso tirado do ar.")}catch(er){toast("Não consegui salvar.")}}},true);
 
 // ---------- ABASTECE AÍ: preços rápidos no painel, histórico de preço dos postos, abastecidas pela fatura e pelo cupom ----------

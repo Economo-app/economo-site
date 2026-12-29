@@ -25,7 +25,7 @@ jobs:
       - run: npm install --global --ignore-scripts firebase-tools@16.0.1
       - run: |
           mkdir -p "$RUNNER_TEMP/pub"
-          cp -r index.html versao.json manifest.webmanifest js icones firebase.json .firebaserc "$RUNNER_TEMP/pub/"
+          cp -r index.html versao.json manifest.webmanifest sw.js js icones firebase.json .firebaserc "$RUNNER_TEMP/pub/"
           find "$RUNNER_TEMP/pub" -type f | sort
       - uses: google-github-actions/auth@v2
         with:
