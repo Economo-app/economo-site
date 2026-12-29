@@ -405,6 +405,22 @@
       var ajZ = (localStorage.getItem("priceCity.suporte") || "").replace(/\D/g, "");
       $("ecoAj").innerHTML = 'Não consegue entrar? <a href="mailto:pricecity01@gmail.com" style="color:inherit;font-weight:700">Escreva para o suporte</a>' + (/^\d{10,11}$/.test(ajZ) ? ' ou <a target="_blank" rel="noopener" href="https://wa.me/55' + ajZ + '" style="color:inherit;font-weight:700">chame no WhatsApp</a>' : "") + ".";
     } catch (e) {}
+    // aberto de dentro do Instagram, Facebook ou TikTok: o Google não deixa entrar por ali. Explica e ajuda a abrir no navegador.
+    var dentro = /Instagram|FBAN|FBAV|FB_IAB|musical_ly|Bytedance|TikTok|LinkedInApp|; wv\)/i.test(navigator.userAgent), andr = /Android/i.test(navigator.userAgent);
+    if (dentro) {
+      var dx = document.createElement("div"); dx.id = "ecoDentro"; dx.setAttribute("role", "note");
+      dx.style.cssText = "background:#fff;color:#1d1f1c;border-radius:14px;padding:14px;margin:0 0 14px;font-size:15px;line-height:1.45";
+      dx.innerHTML = '<b style="display:block;font-size:16px;margin-bottom:4px">Abra no ' + (andr ? "Chrome" : "Safari") + ' para entrar com o Google</b>' +
+        'Você está no navegador de outro aplicativo, e o Google não deixa entrar por aqui. Toque nos <b>três pontinhos</b> no alto da tela e em <b>Abrir no navegador</b>.' +
+        (andr ? '<a id="ecoAbre" href="intent://' + location.host + '/#Intent;scheme=https;end" style="display:block;text-align:center;background:#15803d;color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:13px;margin-top:10px">Abrir no navegador</a>' : "") +
+        '<button type="button" id="ecoCopia" style="margin-top:10px;background:#e9efe9;color:#1d1f1c">Copiar o endereço</button>';
+      $("ecoG").insertAdjacentElement("beforebegin", dx);
+      $("ecoCopia").addEventListener("click", function () {
+        var b = this, end = location.origin + "/", ok = function () { b.textContent = "Copiado. Agora cole no " + (andr ? "Chrome" : "Safari"); }, nao = function () { b.textContent = "Digite no " + (andr ? "Chrome" : "Safari") + ": " + location.host; };
+        try { navigator.clipboard.writeText(end).then(ok, nao); } catch (e) { nao(); }
+      });
+      $("ecoG").addEventListener("click", function (e) { e.stopImmediatePropagation(); dx.scrollIntoView({ block: "center" }); $("ecoEr").textContent = "Para entrar com o Google, abra no navegador, como explicado acima. Com e-mail e senha dá para entrar por aqui."; });
+    }
     // botões ficam desativados só enquanto o login trabalha; se passar de 20 s sem resposta, voltam com aviso
     var vigia = null;
     function ocupado(on) {

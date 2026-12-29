@@ -93,12 +93,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div id="uso4Abre" role="status" style="position:fixed;inset:0;z-index:2147483600;background:#0f3d2e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;font:600 17px/1.45 Nunito,Figtree,system-ui,sans-serif"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#22B15A"/><rect x="27" y="29" width="7.5" height="18" rx="1.6" fill="#FBFBF8"/><rect x="36" y="17" width="8.5" height="30" rx="1.6" fill="#FF8A1F"/><rect x="46" y="24.5" width="6.5" height="22.5" rx="1.6" fill="#FBFBF8"/></svg><b style="font-size:34px;line-height:1.1;letter-spacing:-.5px">Price <span style="color:#FF8A1F">City</span></b><span id="uso4AbreT">Abrindo…</span><button id="uso4AbreB" type="button" onclick="location.reload()" style="display:none;min-height:50px;padding:0 22px;border:0;border-radius:12px;background:#fff;color:#0f3d2e;font:800 16px Nunito,system-ui,sans-serif">Tentar de novo</button></div>
 <script>(function(){var e=document.getElementById("uso4Abre"),t=Date.now(),v=function(i){var x=document.getElementById(i);return x&&!x.hidden};var k=setInterval(function(){var w=document.getElementById("pfWait");if(v("ecoLogin")||v("ecoFalha")||(window.uso4App&&(!w||w.hidden||!w.classList.contains("pfq")))){clearInterval(k);e.remove();return}if(Date.now()-t>25000){document.getElementById("uso4AbreT").textContent="Está demorando mais que o normal. Confira a internet.";document.getElementById("uso4AbreB").style.display="block"}},50)})()</script>
 <script>window.ECONOMO_DONOS=["visualoop01@gmail.com"];</script>
-<script src="js/firebase-app-compat.js?v=2026.12.29.0229"></script>
-<script src="js/firebase-auth-compat.js?v=2026.12.29.0229"></script>
-<script src="js/firebase-firestore-compat.js?v=2026.12.29.0229"></script>
-<script src="js/economo-ia-sdk.js?v=2026.12.29.0229"></script>
-<script src="js/economo-nuvem.js?v=2026.12.29.0229"></script>
-<script src="js/economo-migra.js?v=2026.12.29.0229"></script>
+<script src="js/firebase-app-compat.js?v=2026.12.29.0250"></script>
+<script src="js/firebase-auth-compat.js?v=2026.12.29.0250"></script>
+<script src="js/firebase-firestore-compat.js?v=2026.12.29.0250"></script>
+<script src="js/economo-ia-sdk.js?v=2026.12.29.0250"></script>
+<script src="js/economo-nuvem.js?v=2026.12.29.0250"></script>
+<script src="js/economo-migra.js?v=2026.12.29.0250"></script>
 <style>
 header{padding:calc(18px + env(safe-area-inset-top)) 18px 6px;max-width:720px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-size:32px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
@@ -1491,7 +1491,8 @@ header>div:first-child{flex:1;min-width:0}header .sub{overflow-wrap:anywhere}
 .cadLogo{width:58px;height:58px;border-radius:18px;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:900;font-size:30px;box-shadow:0 4px 0 var(--gd);flex:none}
 .cadTit{font-size:26px;line-height:1.15;margin:0 0 4px}
 .cadAviso{background:var(--paper);border:2px solid var(--g);border-radius:16px;padding:12px 14px;margin:14px 0 0;font-size:15px;line-height:1.45}
-#dlgPC{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+#pushCv .dlgBx{background:var(--paper);color:var(--ink);border-radius:20px;padding:20px;max-width:430px;width:100%;max-height:92vh;overflow:auto}#pushCv h2{margin:0 0 8px;text-align:center}#pushCv .cvSino{font-size:44px;line-height:1;text-align:center;margin:2px 0 10px}#pushCv .dlgTx{font-size:16px;line-height:1.5}#pushCv .dlgTx ul,#pushCv .dlgTx ol{padding-left:22px;margin:8px 0}#pushCv .dlgBt{display:flex;flex-direction:column;gap:8px;margin-top:14px}#pushCv .dlgBt .btn{width:100%}
+#pushCv,#dlgPC{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
 #dlgPC .dlgBx{background:var(--paper);color:var(--ink);border-radius:20px;padding:20px;max-width:430px;width:100%;max-height:92vh;overflow:auto}
 #dlgPC h2{margin:0 0 8px}#dlgPC .dlgTx{font-size:15.5px;line-height:1.5}#dlgPC .dlgTx ul{padding-left:20px;margin:8px 0}#dlgPC .dlgBt{display:flex;flex-direction:column;gap:8px;margin-top:14px}#dlgPC .dlgBt .btn{width:100%}
 #dlgPC .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-top:10px}.cadChk{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:16px}.cadChk[hidden]{display:none}.cadChk input{width:24px;height:24px;min-height:0;flex:none;margin:0}
@@ -4598,7 +4599,7 @@ function uso4Lista(){const L=[],vi=new Set(),add=(tipo,id,t,sub,ir,lido)=>{if(vi
 function uso4Le(ids){const S=new Set(ids),L=uso4Itens.filter(a=>S.has(a.id)&&!a.lido);if(!L.length)return;const lim=addDays(today(),-150),ld={};for(const[k,v]of Object.entries(uso4St().lidos||{}))if(v>=lim)ld[k]=v;let pr=false,ap=false;
   for(const a of L){a.lido=true;if(a.tipo==="preco"){vistos[a.id]=today();pr=true}else{ld[a.id]=today();if(a.tipo==="app"){avMarca(a.id);ap=true}}}
   uso4Grava({lidos:Object.fromEntries(Object.entries(ld).sort((a,b)=>a[1]<b[1]?1:-1).slice(0,300))});if(pr){saveAlertas();renderAlertas()}if(ap)avisosMostra();if(tabVis("hoje"))renderHoje();uso4Pinta()}
-function uso4Conta(){uso4Itens=uso4Pronto()?uso4Lista():[];uso4Pinta();if(on()){if(PUSH.buscou!==uid)pushChave();else if(PUSH.k)pushAgDepois()}
+function uso4Conta(){uso4Itens=uso4Pronto()?uso4Lista():[];uso4Pinta();if(on()){if(PUSH.buscou!==uid)pushChave();else if(PUSH.k){pushAgDepois();pushCvOlha()}}
   const quem=uid+"|"+pid+"|"+demo;if(!uso4Pronto()||perfGate)return;if(uso4JaDe!==quem){uso4JaDe=quem;uso4JaT=Date.now();uso4Ja=new Set()}
   for(const a of uso4Itens){if(uso4Ja.has(a.id))continue;uso4Ja.add(a.id);if(!a.lido&&Date.now()-uso4JaT>15000)uso4Sis(a)}}
 function uso4Agenda(){clearTimeout(uso4Agenda.t);uso4Agenda.t=setTimeout(()=>{if(toqAtivo){uso4Agenda();return}try{uso4Conta()}catch(e){}},500)}
@@ -4639,7 +4640,7 @@ const pushPrazo=(p,ms)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(new 
 const pushBin=s=>{const b=atob((s+"=".repeat((4-s.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 async function pushChave(){if(!on()||!(window.claude&&window.claude.economoNuvem)||PUSH.buscou===uid)return;PUSH.buscou=uid;
   try{const s=await pushPrazo(db.doc("folhetos/_push").get()),x=s&&s.exists&&mut(s.data());PUSH.k=x&&typeof x.k==="string"&&/^[\w-]{80,100}$/.test(x.k)?x.k:""}catch(e){PUSH.buscou="";return}
-  if(!PUSH.k)return;uso4Cfg();if(pushOn())pushFicha(false).catch(()=>{});pushAgDepois()}
+  if(!PUSH.k)return;uso4Cfg();if(pushOn())pushFicha(false).catch(()=>{});pushAgDepois();pushCvOlha()}
 // inscrição deste aparelho; com "novo" pede uma nova, sem ele só confere se a de antes continua valendo
 async function pushFicha(novo){const dono=uid,x=pushEu()||{id:uidGen("d").replace(/[^A-Za-z0-9]/g,"").slice(0,30),ps:{},em:Date.now()};
   const r=await pushPrazo(navigator.serviceWorker.register("sw.js"),20000);await pushPrazo(navigator.serviceWorker.ready,20000);
@@ -4692,6 +4693,34 @@ function pushLinha(){if(!PUSH.k||demo)return"";const cx=(d,b)=>`<div class="uso4
   if(!pushTem())return cx("Este navegador não recebe avisos. Abra o pricecity.com.br no Chrome ou no Safari.");
   return cx("Contas, faturas, vale, metas e recados, às 8h e às 18h, mesmo com o app fechado. Sem nomes nem valores. Preços e ofertas aparecem só no sino.",`<button type="button" class="btn sm${pushOn()?" ghost":""}" id="pushB" style="flex:0 0 auto;width:auto;padding-left:14px;padding-right:14px"${PUSH.ocup?" disabled":""}>${PUSH.ocup?"Aguarde…":pushOn()?"Desligar":"Ligar"}</button>`)}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#pushB"))pushLiga()});
+// ---------- CONVITE DOS AVISOS: aparece sozinho depois do cadastro ----------
+// Sem isso quase ninguém liga: a pessoa teria de achar o botão no sino. Pede no máximo 3 vezes (na hora, 3 e 10 dias depois).
+const PUSHCV=()=>"pc.pushCv."+uid;
+const pushDentro=()=>/Instagram|FBAN|FBAV|FB_IAB|musical_ly|Bytedance|TikTok|LinkedInApp|; wv\)/i.test(navigator.userAgent);
+const pushCvSt=()=>{try{const x=JSON.parse(localStorage.getItem(PUSHCV())||"null");return x&&+x.n>0?x:{n:0,em:0}}catch(e){return{n:0,em:0}}};
+function pushCvPode(){if(!PUSH.k||!on()||!uid||pushDentro()||pushOn()||PUSH.ocup||document.body.classList.contains("pj"))return false;
+  const s=pushCvSt();if(s.n>=3||s.n&&Date.now()-s.em<(s.n===1?3:10)*864e5)return false;
+  if(pushIos()&&!pushInst())return true;
+  try{return pushTem()&&Notification.permission!=="denied"}catch(e){return false}}
+// só quando a pessoa já entrou e está parada na tela Hoje, sem nada aberto por cima
+function pushCvLivre(){if(perfGate||!uso4Pronto()||!perfReady||novoFluxo||document.hidden||document.body.dataset.tab!=="hoje"||document.body.classList.contains("lock")||document.querySelector("#dlgPC,#pushCv"))return false;
+  if(["#ecoLogin","#pinScr","#perfScr","#roleScr","#cadScr","#tutScr","#apScr","#cfgScr","#pvScr","#uso4Av","#mlScr"].some(k=>{const x=document.querySelector(k);return x&&!x.hidden&&x.getClientRects().length}))return false;
+  const a=document.activeElement;return!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}
+let pushCvT=0,pushCvN=0;
+function pushCvOlha(){clearTimeout(pushCvT);pushCvT=setTimeout(()=>{if(!pushCvPode()){pushCvN=0;return}pushCvN=pushCvLivre()?pushCvN+1:0;if(pushCvN>=3){pushCvN=0;pushCvMostra();return}pushCvOlha()},700)}
+function pushCvMostra(){const ios=pushIos()&&!pushInst(),s=pushCvSt();try{localStorage.setItem(PUSHCV(),JSON.stringify({n:s.n+1,em:Date.now()}))}catch(e){}
+  const d=document.createElement("div");d.id="pushCv";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","pushCvT");
+  d.innerHTML=`<div class="dlgBx"><div class="cvSino" aria-hidden="true">🔔</div><h2 id="pushCvT">${ios?"Receba avisos no iPhone":"Quer que o app te avise?"}</h2>
+   <div class="dlgTx">${ios?`<p>O Price City avisa quando uma conta vai vencer e quando o vale está acabando. No iPhone, ele precisa estar na tela inicial:</p><ol><li>No <b>Safari</b>, toque em <b>Compartilhar</b> (o quadrado com a seta).</li><li>Toque em <b>Adicionar à Tela de Início</b>.</li><li>Abra pelo ícone novo e entre com a mesma conta.</li></ol>`
+    :`<ul><li>Conta ou fatura <b>vencendo amanhã</b></li><li>Vale-alimentação <b>acabando</b></li><li>Recados da <b>sua cidade</b></li></ul><p class="pmeta">Às 8h e às 18h, mesmo com o app fechado. Sem mostrar nomes nem valores. Dá para desligar no sino.</p>`}</div>
+   <p class="pmeta" id="pushCvM" role="status" style="margin:10px 0 0"></p>
+   <div class="dlgBt">${ios?'<button type="button" class="btn" data-cv="x">Entendi</button>':'<button type="button" class="btn" data-cv="s">Sim, quero ser avisado</button><button type="button" class="btn ghost" data-cv="x">Agora não</button>'}</div></div>`;
+  document.body.appendChild(d);const fecha=()=>{d.remove();document.removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape"&&!PUSH.ocup)fecha()};document.addEventListener("keydown",esc);
+  d.addEventListener("click",async e=>{const b=e.target.closest("[data-cv]");if(!b)return;if(b.dataset.cv!=="s"){fecha();return}
+    if(PUSH.ocup)return;const T=d.querySelectorAll("[data-cv]");for(const x of T)x.disabled=true;b.textContent="Ligando…";await pushLiga();for(const x of T)x.disabled=false;
+    if(pushOn()){fecha();toast("Avisos ligados neste aparelho.");return}
+    d.querySelector("#pushCvM").textContent=PUSH.msg;b.textContent="Tentar de novo";T[1].textContent="Fechar"});
+  setTimeout(()=>{const b=d.querySelector(".btn");if(b)b.focus({preventScroll:true})},50)}
 // tocou no aviso: abre o sino, depois do PIN
 (function(){let t0=0;const abre=()=>{t0=Date.now();const v=()=>{if(Date.now()-t0>180000)return;if(on()&&uso4Pronto()&&!perfGate&&!["#ecoLogin","#pinScr","#perfScr","#roleScr","#cadScr","#tutScr"].some(k=>{const x=$(k);return x&&!x.hidden}))uso4Abre();else setTimeout(v,400)};v()};
   if(location.hash==="#aviso"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}abre()}
@@ -5426,7 +5455,7 @@ $("#pinFid").addEventListener("click",async()=>{if(!perfAlvo)return;$("#pinErr")
 $("#perfGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;setTimeout(()=>{try{const v=fidPode&&perfAlvo&&perfAlvo.id===b.dataset.pf&&fidTem(perfAlvo.id)&&!$("#pinForm").hidden;const f=$("#pinFid");f.hidden=!v;if(v){f.textContent="Entrar com "+FIDNOME;f.click()}}catch(er){}},0)});
 setInterval(()=>{try{if(!$("#cfgScr").hidden)fidAtualiza()}catch(e){}},1500);
 // ---------- PAINEL DO DESENVOLVEDOR ----------
-const APPV="2026.12.29.0229";
+const APPV="2026.12.29.0250";
 $("#devForgot").addEventListener("click",async()=>{$("#devErr").textContent="";if(typeof window.economoConfirmarConta==="function"){const r=await window.economoConfirmarConta();if(r!==true){if(r)$("#devErr").textContent=r;return}}$("#devForm").dataset.novo="1";$("#devPinL").textContent="Crie o PIN novo do desenvolvedor (4 a 6 números)";$("#devPin").value="";$("#devPin").focus()});
 const NOVIDADES=[["11/12","Entrada separada: pessoa física ou estabelecimento, cada um com seus perfis e PIN"],["11/12","Área do estabelecimento: painel, produtos, promoções, folheto com fotos e loja"],["11/12","Tela Hoje, onde comprar mais barato, preços da comunidade, despensa, avisos de preço, trocas e retrato do mês"],["11/12","Vale-alimentação, extrato da conta corrente com cruzamento, cidade da compra"],["11/12","Renda, fatura, reserva de emergência, perfis com PIN, pedido de entrega pelo WhatsApp"]];
 let devOk=false,devUsers=[];
