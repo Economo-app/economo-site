@@ -93,12 +93,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div id="uso4Abre" role="status" style="position:fixed;inset:0;z-index:2147483600;background:#0f3d2e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;font:600 17px/1.45 Nunito,Figtree,system-ui,sans-serif"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#22B15A"/><rect x="27" y="29" width="7.5" height="18" rx="1.6" fill="#FBFBF8"/><rect x="36" y="17" width="8.5" height="30" rx="1.6" fill="#FF8A1F"/><rect x="46" y="24.5" width="6.5" height="22.5" rx="1.6" fill="#FBFBF8"/></svg><b style="font-size:34px;line-height:1.1;letter-spacing:-.5px">Price <span style="color:#FF8A1F">City</span></b><span id="uso4AbreT">Abrindo…</span><button id="uso4AbreB" type="button" onclick="location.reload()" style="display:none;min-height:50px;padding:0 22px;border:0;border-radius:12px;background:#fff;color:#0f3d2e;font:800 16px Nunito,system-ui,sans-serif">Tentar de novo</button></div>
 <script>(function(){var e=document.getElementById("uso4Abre"),t=Date.now(),v=function(i){var x=document.getElementById(i);return x&&!x.hidden};var k=setInterval(function(){var w=document.getElementById("pfWait");if(v("ecoLogin")||v("ecoFalha")||(window.uso4App&&(!w||w.hidden||!w.classList.contains("pfq")))){clearInterval(k);e.remove();return}if(Date.now()-t>25000){document.getElementById("uso4AbreT").textContent="Está demorando mais que o normal. Confira a internet.";document.getElementById("uso4AbreB").style.display="block"}},50)})()</script>
 <script>window.ECONOMO_DONOS=["visualoop01@gmail.com"];</script>
-<script src="js/firebase-app-compat.js?v=2026.12.29.0145"></script>
-<script src="js/firebase-auth-compat.js?v=2026.12.29.0145"></script>
-<script src="js/firebase-firestore-compat.js?v=2026.12.29.0145"></script>
-<script src="js/economo-ia-sdk.js?v=2026.12.29.0145"></script>
-<script src="js/economo-nuvem.js?v=2026.12.29.0145"></script>
-<script src="js/economo-migra.js?v=2026.12.29.0145"></script>
+<script src="js/firebase-app-compat.js?v=2026.12.29.0156"></script>
+<script src="js/firebase-auth-compat.js?v=2026.12.29.0156"></script>
+<script src="js/firebase-firestore-compat.js?v=2026.12.29.0156"></script>
+<script src="js/economo-ia-sdk.js?v=2026.12.29.0156"></script>
+<script src="js/economo-nuvem.js?v=2026.12.29.0156"></script>
+<script src="js/economo-migra.js?v=2026.12.29.0156"></script>
 <style>
 header{padding:calc(18px + env(safe-area-inset-top)) 18px 6px;max-width:720px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-size:32px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
@@ -5354,7 +5354,7 @@ $("#pinFid").addEventListener("click",async()=>{if(!perfAlvo)return;$("#pinErr")
 $("#perfGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;setTimeout(()=>{try{const v=fidPode&&perfAlvo&&perfAlvo.id===b.dataset.pf&&fidTem(perfAlvo.id)&&!$("#pinForm").hidden;const f=$("#pinFid");f.hidden=!v;if(v){f.textContent="Entrar com "+FIDNOME;f.click()}}catch(er){}},0)});
 setInterval(()=>{try{if(!$("#cfgScr").hidden)fidAtualiza()}catch(e){}},1500);
 // ---------- PAINEL DO DESENVOLVEDOR ----------
-const APPV="2026.12.29.0145";
+const APPV="2026.12.29.0156";
 $("#devForgot").addEventListener("click",async()=>{$("#devErr").textContent="";if(typeof window.economoConfirmarConta==="function"){const r=await window.economoConfirmarConta();if(r!==true){if(r)$("#devErr").textContent=r;return}}$("#devForm").dataset.novo="1";$("#devPinL").textContent="Crie o PIN novo do desenvolvedor (4 a 6 números)";$("#devPin").value="";$("#devPin").focus()});
 const NOVIDADES=[["11/12","Entrada separada: pessoa física ou estabelecimento, cada um com seus perfis e PIN"],["11/12","Área do estabelecimento: painel, produtos, promoções, folheto com fotos e loja"],["11/12","Tela Hoje, onde comprar mais barato, preços da comunidade, despensa, avisos de preço, trocas e retrato do mês"],["11/12","Vale-alimentação, extrato da conta corrente com cruzamento, cidade da compra"],["11/12","Renda, fatura, reserva de emergência, perfis com PIN, pedido de entrega pelo WhatsApp"]];
 let devOk=false,devUsers=[];

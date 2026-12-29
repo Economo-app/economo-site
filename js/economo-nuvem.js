@@ -547,10 +547,10 @@
   /* ---------- inteligência artificial (Gemini pelo Firebase) ---------- */
   // Lista conferida em 24/12/2026 em firebase.google.com/docs/ai-logic/models. Saíram o 2.5-flash e o 3.5-flash (o Google já desvia para outros).
   // O 3.1-flash-lite e o 2.5-flash-lite têm substituto indicado (3.5-flash-lite): ficam de reserva; se saírem do ar, o app pula para o próximo sozinho.
-  var MODELOS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash-lite"], fazModelo = null, modeloBom = 0;
+  var MODELOS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-3.8-flash"], fazModelo = null, modeloBom = 0;
   // Assistente (plano pago desde 28/12/2026): começa no modelo mais esperto, pensando pouco para responder rápido; se falhar, usa os outros.
   // Cupom, extrato e fatura seguem no modelo leve. Cada conta tem MELHOR_DIA respostas do modelo esperto por dia; depois disso, a assistente continua no leve.
-  var MELHOR = "gemini-3.8-flash", MELHOR_CFG = { thinkingConfig: { thinkingLevel: "LOW" } }, MELHOR_DIA = 15;
+  var MELHOR = "gemini-3.8-flash", MELHOR_CFG = { thinkingConfig: { thinkingLevel: "LOW" } }, MELHOR_DIA = 0;   // 0 = modo econômico (escolha do dono em 28/12/2026); 15 = liga o esperto de novo
   function melhorN(u) { try { var x = JSON.parse(localStorage.getItem("eco.iaMelhor." + u.uid) || "null"); return x && x.d === iaHoje() ? +x.n || 0 : 0; } catch (e) { return 0; } }
   function melhorSoma(u) { try { localStorage.setItem("eco.iaMelhor." + u.uid, JSON.stringify({ d: iaHoje(), n: melhorN(u) + 1 })); } catch (e) {} }
   // o plano mudou: esquece os modelos marcados como "sem cota" ou preferidos no plano grátis
@@ -572,6 +572,7 @@
     var corpo = msg.replace(/https?:\/\/\S+/g, " ") + " " + det;   // tira o endereço (ele contém "generateContent")
     // 429 com "limit: 0" = esse modelo não tem cota no plano (é como não existir para o app): tenta o próximo
     if ((st === 429 || /RESOURCE_EXHAUSTED/.test(corpo)) && /limit:?\s*0(?![\d.])/i.test(corpo)) return { tipo: "modelo", st: 429, semCota: true };
+    if (st === 402 || /prepay|credits? (are|is|has|have)? ?(been )?(depleted|exhausted)|insufficient (credit|balance)/i.test(corpo)) return { tipo: "credito", st: st || 402 };   // acabou o crédito pré-pago
     if (st === 429 || /RESOURCE_EXHAUSTED/.test(corpo)) return { tipo: "limite", st: st || 429 };
     if (st === 404 || (/\bmodels?\b/i.test(corpo) && /not (found|supported)|is not available|NOT_FOUND/i.test(corpo) && (st === 400 || st === 403 || !st))) return { tipo: "modelo", st: st };
     if (st === 403 && /billing|free tier/i.test(corpo)) return { tipo: "modelo", st: st };
@@ -640,7 +641,7 @@
       var ordem = [];
       for (var k = 0; k < MODELOS.length; k++) { var j = (modeloBom + k) % MODELOS.length; if (!estaFora(MODELOS[j])) ordem.push(j); }
       if (!ordem.length) { fora = {}; for (var k2 = 0; k2 < MODELOS.length; k2++) ordem.push((modeloBom + k2) % MODELOS.length); }
-      var iM = MODELOS.indexOf(MELHOR), querMelhor = !!(o && o.assist) && quemIA && !estaFora(MELHOR) && (iaDono() || melhorN(quemIA) < MELHOR_DIA);
+      var iM = MODELOS.indexOf(MELHOR), querMelhor = MELHOR_DIA > 0 && !!(o && o.assist) && quemIA && !estaFora(MELHOR) && (iaDono() || melhorN(quemIA) < MELHOR_DIA);
       if (querMelhor) { ordem = [iM].concat(ordem.filter(function (x) { return x !== iM; })); maxLimite++; }
       for (var n = 0; n < ordem.length; n++) {
         var idx = ordem[n], cfgM = querMelhor && n === 0 ? MELHOR_CFG : true;
@@ -672,6 +673,7 @@
         }
       }
       var tp = tipoUlt || { tipo: "outro", st: 0 };
+      if (tp.tipo === "credito") throw Object.assign(new Error("A leitura e a assistente por IA estão em pausa agora. O resto do app funciona normal e dá para digitar os itens à mão."), { code: "ia_dia" });
       throw Object.assign(new Error(tp.tipo), { code: CODIGO[tp.tipo] || "ia_erro", detalhe: erroCurto(tp) });
     }
   };
