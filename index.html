@@ -4650,7 +4650,7 @@ async function pushFicha(novo){const dono=uid,x=pushEu()||{id:uidGen("d").replac
   const d={e:j.endpoint,p:j.keys.p256dh,a:j.keys.auth,ps:x.ps,cid:minhaCidK(),app:uso4Quer("app")?1:0,em:x.em},h=JSON.stringify(d);
   if(novo||x.h!==h){await pushPrazo(db.doc(pushDoc("dv_"+x.id)).set(d));x.h=h}
   if(uid===dono)localStorage.setItem(PUSHK(),JSON.stringify(x));return r}
-async function pushLiga(){const diz=t=>{PUSH.msg=t;const m=$("#uso4SisM");if(m)m.textContent=t};if(PUSH.ocup)return;PUSH.ocup=true;
+async function pushLiga(){const diz=t=>{PUSH.msg=t;const m=$("#pushM");if(m)m.textContent=t};if(PUSH.ocup)return;PUSH.ocup=true;
   const quem=uid+"|"+pid;try{
     if(pushOn()){diz("Desligando…");uso4Cfg();await pushTira(pid);diz("Avisos desligados neste aparelho. O sino do app continua.");return}
     diz("Ligando…");uso4Cfg();let p="denied";try{p=Notification.permission==="granted"?"granted":await Notification.requestPermission()}catch(e){}
@@ -4687,10 +4687,10 @@ async function pushAgenda(){if(!PUSH.k||!on()||!uso4Pronto()||!finPronto||!buysO
   // lista vazia pode ser só falta de internet na abertura: confere no banco antes de apagar a agenda boa
   if(!contas.length||!faturas.length){try{for(const[c,m]of[["contas",contas],["faturas",faturas]])if(!m.length){const s=await pushPrazo(db.collection(PL(c)).get());if(s.docs.length||s.metadata&&s.metadata.fromCache)return}}catch(e){return}}
   if(uid+"|"+pid!==quem)return;await pushPrazo(db.doc(pushDoc("ag_"+pid)).set({l,em:Date.now()}));try{localStorage.setItem(lk,JSON.stringify({h,em:Date.now()}))}catch(e){}}
-function pushLinha(){if(!PUSH.k||demo)return"";const cx=(d,b)=>`<div class="uso4Tp" id="pushCx"><span><b>Avisos no celular</b><small>${d}</small></span>${b||""}</div>`;
+function pushLinha(){if(!PUSH.k||demo)return"";const cx=(d,b)=>`<div class="uso4Tp" id="pushCx" style="flex-wrap:wrap"><span style="flex:1;min-width:0"><b>Avisos no celular</b><small>${d}</small></span>${b||""}<p class="pmeta" id="pushM" role="status" style="margin:0;flex:0 0 100%">${esc(PUSH.msg)}</p></div>`;
   if(pushIos()&&!pushInst())return cx("No iPhone, primeiro coloque o app na tela inicial: abra o pricecity.com.br no Safari, toque em Compartilhar (o quadrado com a seta) e em “Adicionar à Tela de Início”. Depois abra por lá e volte aqui.");
   if(!pushTem())return cx("Este navegador não recebe avisos. Abra o pricecity.com.br no Chrome ou no Safari.");
-  return cx("Chegam às 8h e às 18h, mesmo com o app fechado. Não mostram nomes nem valores.",`<button type="button" class="btn sm${pushOn()?" ghost":""}" id="pushB"${PUSH.ocup?" disabled":""}>${PUSH.ocup?"Aguarde…":pushOn()?"Desligar":"Ligar"}</button>`)}
+  return cx("Contas, faturas, vale, metas e recados, às 8h e às 18h, mesmo com o app fechado. Sem nomes nem valores. Preços e ofertas aparecem só no sino.",`<button type="button" class="btn sm${pushOn()?" ghost":""}" id="pushB" style="flex:0 0 auto;width:auto;padding-left:14px;padding-right:14px"${PUSH.ocup?" disabled":""}>${PUSH.ocup?"Aguarde…":pushOn()?"Desligar":"Ligar"}</button>`)}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#pushB"))pushLiga()});
 // tocou no aviso: abre o sino, depois do PIN
 (function(){let t0=0;const abre=()=>{t0=Date.now();const v=()=>{if(Date.now()-t0>180000)return;if(on()&&uso4Pronto()&&!perfGate&&!["#ecoLogin","#pinScr","#perfScr","#roleScr","#cadScr","#tutScr"].some(k=>{const x=$(k);return x&&!x.hidden}))uso4Abre();else setTimeout(v,400)};v()};
