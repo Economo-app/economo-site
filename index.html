@@ -93,12 +93,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div id="uso4Abre" role="status" style="position:fixed;inset:0;z-index:2147483600;background:#0f3d2e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;font:600 17px/1.45 Nunito,Figtree,system-ui,sans-serif"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#22B15A"/><rect x="27" y="29" width="7.5" height="18" rx="1.6" fill="#FBFBF8"/><rect x="36" y="17" width="8.5" height="30" rx="1.6" fill="#FF8A1F"/><rect x="46" y="24.5" width="6.5" height="22.5" rx="1.6" fill="#FBFBF8"/></svg><b style="font-size:34px;line-height:1.1;letter-spacing:-.5px">Price <span style="color:#FF8A1F">City</span></b><span id="uso4AbreT">Abrindo…</span><button id="uso4AbreB" type="button" onclick="location.reload()" style="display:none;min-height:50px;padding:0 22px;border:0;border-radius:12px;background:#fff;color:#0f3d2e;font:800 16px Nunito,system-ui,sans-serif">Tentar de novo</button></div>
 <script>(function(){var e=document.getElementById("uso4Abre"),t=Date.now(),v=function(i){var x=document.getElementById(i);return x&&!x.hidden};var k=setInterval(function(){var w=document.getElementById("pfWait");if(v("ecoLogin")||v("ecoFalha")||(window.uso4App&&(!w||w.hidden||!w.classList.contains("pfq")))){clearInterval(k);e.remove();return}if(Date.now()-t>25000){document.getElementById("uso4AbreT").textContent="Está demorando mais que o normal. Confira a internet.";document.getElementById("uso4AbreB").style.display="block"}},50)})()</script>
 <script>window.ECONOMO_DONOS=["visualoop01@gmail.com"];</script>
-<script src="js/firebase-app-compat.js?v=2026.12.29.0250"></script>
-<script src="js/firebase-auth-compat.js?v=2026.12.29.0250"></script>
-<script src="js/firebase-firestore-compat.js?v=2026.12.29.0250"></script>
-<script src="js/economo-ia-sdk.js?v=2026.12.29.0250"></script>
-<script src="js/economo-nuvem.js?v=2026.12.29.0250"></script>
-<script src="js/economo-migra.js?v=2026.12.29.0250"></script>
+<script src="js/firebase-app-compat.js?v=2026.12.29.1323"></script>
+<script src="js/firebase-auth-compat.js?v=2026.12.29.1323"></script>
+<script src="js/firebase-firestore-compat.js?v=2026.12.29.1323"></script>
+<script src="js/economo-ia-sdk.js?v=2026.12.29.1323"></script>
+<script src="js/economo-nuvem.js?v=2026.12.29.1323"></script>
+<script src="js/economo-migra.js?v=2026.12.29.1323"></script>
 <style>
 header{padding:calc(18px + env(safe-area-inset-top)) 18px 6px;max-width:720px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-size:32px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
@@ -208,7 +208,9 @@ header>div:first-child{min-width:0}
     <div class="paper" id="apBox" data-dt="precos">
     <h2>Lançar preço conferido</h2>
     <p class="hint">O que você lançar aqui aparece para todos os clientes da cidade, nas Ofertas e em “Onde comprar a sua lista”. Não conta como gasto seu.</p>
-    <div class="row"><div style="flex:3;min-width:0"><label class="l" for="apMerc">Mercado</label><input id="apMerc" list="apMercL" maxlength="80" placeholder="Em qual mercado você está?"></div><div style="flex:2;min-width:140px"><label class="l" for="apData">Data</label><input id="apData" type="date"></div></div>
+    <label class="l" for="apMerc">Mercado</label><input id="apMerc" list="apMercL" maxlength="80" placeholder="Em qual mercado você está?">
+    <div class="cidObr" id="apCidBx" role="group" aria-labelledby="apCidT"><div class="cidObrH"><b id="apCidT">Cidade do mercado</b><span class="cidObrS" id="apCidS" role="status">Obrigatório</span></div><input id="apCid" placeholder="Ex.: Araputanga - MT"><p id="apCidAv" style="margin:8px 0 0"></p></div>
+    <label class="l" for="apData">Data</label><input id="apData" type="date">
     <datalist id="apMercL"></datalist><datalist id="apNomeL"></datalist>
     <label class="btn ghost filebtn" style="width:100%;margin-top:12px"><span>Fotografar código de barras</span><input id="apFoto" type="file" accept="image/*" capture="environment"></label>
     <div id="apCodSt" class="pmeta" role="status" style="margin-top:6px"></div>
@@ -220,7 +222,7 @@ header>div:first-child{min-width:0}
     </div>
     <div class="paper" id="apHistBox" data-dt="precos" hidden>
     <h2>Preços conferidos lançados</h2><p class="pmeta" id="apHoje" style="margin:0 0 8px"></p>
-    <input id="apBusca" type="search" placeholder="Buscar produto, mercado ou código" aria-label="Buscar nos preços anotados">
+    <input id="apBusca" type="search" placeholder="Buscar produto, mercado, cidade ou código" aria-label="Buscar nos preços anotados">
     <div id="apHist" style="margin-top:8px"></div>
     </div>
     <div class="paper" hidden><h2>Usuários</h2><div id="devUsers"></div></div>
@@ -722,7 +724,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:14px;margin-top:14px}
     <p class="hint">Variação dos preços dos itens que você repete, contra o IPCA no mesmo período.</p>
     <div class="row" style="align-items:flex-end;gap:18px">
       <div><div class="big" id="infBig">—</div><div class="pmeta" id="infSince"></div></div>
-      <div><div class="m ipc" style="font-size:22px;font-weight:600" id="ipcaBig">—</div><div class="pmeta">IPCA no período</div></div>
+      <div><div class="m ipc" style="font-size:22px;font-weight:600" id="ipcaBig">—</div><div class="pmeta" id="ipcaSub">IPCA oficial</div></div>
     </div>
     <div class="seg" id="segP" role="group" aria-label="Período do gráfico"><button data-p="compra" aria-pressed="true">Por compra</button><button data-p="mes" aria-pressed="false">Por mês</button></div>
     <div class="perBox"><div class="cfgLab" style="margin:0 0 2px">Período</div><div class="chips" id="infChips" role="group" aria-label="Período da inflação"><button class="chip" data-pq="0" aria-pressed="true">Tudo</button><button class="chip" data-pq="3" aria-pressed="false">3 meses</button><button class="chip" data-pq="6" aria-pressed="false">6 meses</button><button class="chip" data-pq="12" aria-pressed="false">12 meses</button></div>
@@ -1998,7 +2000,14 @@ function ipcaAt(ds){ // índice IPCA (começo de 2020 = 100) na data, interpolad
     if(ky<y||(ky===y&&km<m))v*=1+IPCA[k]/100;else if(ky===y&&km===m)v*=Math.pow(1+IPCA[k]/100,d/new Date(y,m,0).getDate())}
   return v;
 }
-let period="compra",infDe="",infAte="";
+let period="compra",infDe="",infAte="",infN=0;
+// IPCA oficial do período escolhido: não depende dos cupons da pessoa. "3, 6 e 12 meses" = os últimos meses já divulgados pelo IBGE; com datas, os meses inteiros entre elas.
+function ipcaPeriodo(){const ks=Object.keys(IPCA).filter(k=>IPCA[k]!=null).sort(),u=ks[ks.length-1];if(!u)return null;let L;
+  if(infN)L=ks.slice(-infN);else{const D=buys.map(b=>b.data).sort(),de=(infDe||(D[0]&&(!infAte||D[0]<=infAte)?D[0]:infAte)||"").slice(0,7),ate=(infAte||today()).slice(0,7);L=de?ks.filter(k=>k>=de&&k<=ate):[]}
+  const falta=!L.length;if(falta)L=infAte&&infAte.slice(0,7)<ks[0]?[ks[0]]:[u];
+  let v=100;const pts=[{m:L[0],ip:100,ini:true}];for(const k of L){v*=1+IPCA[k]/100;pts.push({m:k,ip:v})}
+  return{v:v-100,de:L[0],ate:L[L.length-1],falta,pts}}
+const ipcaPct=v=>(cent2(v)>0?"+":"")+cent2(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 function withPeriodo(fn){if(!infDe&&!infAte)return fn();const all=buys;buys=all.filter(b=>(!infDe||b.data>=infDe)&&(!infAte||b.data<=infAte));try{return fn()}finally{buys=all}}
 const serieInf=()=>uso4Memo("serie",()=>withPeriodo(()=>period==="compra"?seriesCompra():series()));
 function seriesCompra(){
@@ -2030,7 +2039,10 @@ function renderLast(){
 function drawChart(){return withCity(_drawChart)}
 function _drawChart(){if(typeof drawEvo==="function")drawEvo();
   const s=$("#chart");if(!s||$("#tab-comparar").hidden)return;const{pts}=serieInf(),W=s.clientWidth,H=s.clientHeight;
-  if(pts.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".55" font-size="14">${period==="compra"?"Precisa de pelo menos 2 compras":"Precisa de compras em pelo menos 2 meses"}${infDe||infAte?" no período":""}</text>`;return}
+  if(pts.length<2){const q=ipcaPeriodo();if(q&&W>0){const P=q.pts,V=P.map(p=>p.ip);let a=Math.min(...V),b=Math.max(...V);const pd=Math.max(.3,(b-a)*.15);a-=pd;b+=pd;const X=i=>46+(W-60)*i/(P.length-1),Y=v=>34+(H-62)*(1-(v-a)/(b-a)),st=[.2,.5,1,2,5,10,20].find(x=>(b-a)/x<=6)||50,ev=Math.ceil(P.length/(W<520?4:8));let g="";
+    for(let v=Math.ceil(a/st)*st;v<=b;v+=st)g+=`<line x1="46" x2="${W-14}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity="${Math.abs(v-100)<1e-6?.35:.1}"/><text x="40" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".55">${v.toFixed(st<1?1:0).replace(".",",")}</text>`;
+    s.innerHTML=`<text x="${W/2}" y="16" text-anchor="middle" fill="currentColor" opacity=".65" font-size="12.5">Só o IPCA por enquanto. A sua linha entra quando</text><text x="${W/2}" y="31" text-anchor="middle" fill="currentColor" opacity=".65" font-size="12.5">houver ${period==="compra"?"2 compras":"compras em 2 meses"} com o mesmo produto.</text>`+`<g transform="translate(0 6)">${g}<polyline fill="none" stroke="var(--ipca)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${P.map((p,i)=>X(i)+","+Y(p.ip)).join(" ")}"/>${P.map((p,i)=>!i?`<text x="46" y="${H-10}" font-size="11" fill="currentColor" opacity=".6">início</text>`:i!==P.length-1&&(i%ev||P.length-1-i<ev)?"":`<text x="${X(i)}" y="${H-10}" text-anchor="${i===P.length-1?"end":"middle"}" font-size="11" fill="currentColor" opacity=".6">${mlab(p.m)}</text>`).join("")}</g>`;return}
+    s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".55" font-size="14">${period==="compra"?"Precisa de pelo menos 2 compras":"Precisa de compras em pelo menos 2 meses"}${infDe||infAte?" no período":""}</text>`;return}
   const vals=pts.flatMap(p=>[p.me,p.ip]);let lo=Math.min(...vals),hi=Math.max(...vals);const pad=Math.max(1,(hi-lo)*.15);lo-=pad;hi+=pad;
   const L=40,R=14,T=14,B=28,x=i=>L+(W-L-R)*i/(pts.length-1),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
   const step=(hi-lo)>12?5:2;let g="";for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity="${v===100?.35:.1}" ${v===100?"":'stroke-dasharray="3 5"'}/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".55">${v}</text>`;
@@ -2069,14 +2081,15 @@ function renderComparar(){try{renderCityF()}catch(e){}return withCity(()=>{_rend
 function _renderComparar(){
   renderLast();
   const{pts,ms}=serieInf();const ms2=months(),filt=!!(infDe||infAte);
-  const ds=[...buys].map(b=>b.data).sort();if(ds.length){$("#infDe").min=$("#infAte").min=ds[0];$("#infDe").max=$("#infAte").max=today()}
+  const ds=[...buys].map(b=>b.data).sort();$("#infDe").min=$("#infAte").min="2020-01-01";$("#infDe").max=$("#infAte").max=today();
   const nP=filt?buys.filter(b=>(!infDe||b.data>=infDe)&&(!infAte||b.data<=infAte)).length:buys.length;
   $("#infPerMsg").textContent=filt?`${nP} compra${nP===1?"":"s"} entre ${infDe?dbr(infDe):"o início"} e ${infAte?dbr(infAte):"hoje"}.`:ds.length?`Todas as compras, de ${dbr(ds[0])} a ${dbr(ds[ds.length-1])}. Escolha as datas para ver um período.`:"";
   const desde=()=>filt?`de ${infDe?dbr(infDe).slice(0,6)+dbr(infDe).slice(8):"o início"} até ${infAte?dbr(infAte).slice(0,6)+dbr(infAte).slice(8):"hoje"}`:"desde "+mlab(ms[0]);
   if(pts.length>1){const l=pts[pts.length-1],v=l.me-100,iv=l.ip-100;
-    $("#infBig").textContent=pct(v);$("#infBig").className="big "+(v>0?"up":"down");$("#ipcaBig").textContent=pct(iv);
-    {const dv=cent2(v,1)-cent2(iv,1),u=ipcaUlt();$("#infSince").textContent=desde()+" · "+(dv>0?"acima do":dv<0?"abaixo do":"igual ao")+" IPCA"+(u&&String(l.m).slice(0,7)>u?` (IPCA até ${mlab(u)}, o último divulgado)`:"")}}
-  else{$("#infBig").textContent="—";$("#infBig").className="big";$("#ipcaBig").textContent="—";$("#infSince").textContent=filt?(period==="compra"?"Precisa de 2 compras no período":"Precisa de compras em 2 meses do período"):ms.length?(buys.length>1?"Ainda não há produto repetido para comparar":"Faça outra compra para comparar"):"Escaneie seu primeiro cupom"}
+    $("#infBig").textContent=pct(v);$("#infBig").className="big "+(v>0?"up":"down");
+    {const dv=cent2(v,1)-cent2(iv,1),u=ipcaUlt();$("#infSince").textContent=desde()+" · "+(dv>0?"acima do":dv<0?"abaixo do":"igual ao")+" IPCA entre essas compras ("+ipcaPct(iv)+")"+(u&&String(l.m).slice(0,7)>u?`. O IPCA vai até ${mlab(u)}, o último divulgado`:"")}}
+  else{$("#infBig").textContent="—";$("#infBig").className="big";$("#infSince").textContent=filt?(period==="compra"?"Precisa de 2 compras no período":"Precisa de compras em 2 meses do período"):ms.length?(buys.length>1?"Ainda não há produto repetido para comparar":"Faça outra compra para comparar"):"Escaneie seu primeiro cupom"}
+  {const q=ipcaPeriodo();$("#ipcaBig").textContent=q?ipcaPct(q.v):"—";$("#ipcaSub").textContent=!q?"IPCA oficial":q.falta?`IPCA de ${mlab(q.ate)}, o mês mais recente divulgado`:q.de===q.ate?`IPCA oficial de ${mlab(q.de)}`:`IPCA oficial de ${mlab(q.de)} a ${mlab(q.ate)}`}
   const cur=ms2[ms2.length-1]||today().slice(0,7);
   $("#kGasto").textContent=brl(buys.filter(b=>b.data.startsWith(cur)).reduce((s,b)=>s+tot(b),0));$("#kGastoL").textContent="gasto em "+mlab(cur);
   $("#kEco").textContent=brl(buys.reduce((s,b)=>s+(+b.economia||0),0));
@@ -2414,7 +2427,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-bco]");if(
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)go(b.dataset.t)});
 $("#mA").addEventListener("change",renderMes);$("#mB").addEventListener("change",renderMes);
 const ymdL=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-function setInfPer(de,ate,q){infDe=de;infAte=ate;$("#infDe").value=de;$("#infAte").value=ate;for(const c of $("#infChips").children)c.setAttribute("aria-pressed",c.dataset.pq===q);renderComparar()}
+function setInfPer(de,ate,q){infDe=de;infAte=ate;infN=/^(3|6|12)$/.test(q)?+q:0;$("#infDe").value=de;$("#infAte").value=ate;for(const c of $("#infChips").children)c.setAttribute("aria-pressed",c.dataset.pq===q);renderComparar()}
 $("#infChips").addEventListener("click",e=>{const b=e.target.closest("[data-pq]");if(!b)return;const n=+b.dataset.pq;if(!n){setInfPer("","","0");return}const d=new Date();d.setMonth(d.getMonth()-n);setInfPer(ymdL(d),"",b.dataset.pq)});
 for(const id of["#infDe","#infAte"])$(id).addEventListener("change",()=>{let de=$("#infDe").value,ate=$("#infAte").value;if(de&&ate&&de>ate){if(id==="#infDe")ate="";else de=""}setInfPer(de,ate,de||ate?"x":"0")});
 $("#segP").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;period=b.dataset.p;for(const x of $("#segP").children)x.setAttribute("aria-pressed",x===b);renderComparar()});
@@ -4327,7 +4340,7 @@ function cid4Comparar(){try{cid4Inflacao()}catch(e){console.error(e)}try{cid4Enc
 function cid4Inflacao(){const el=$("#cid4Inf");if(!el)return;const{c,uf}=cid4CidF(),tit=`<h3 class="sub3">Você, a cidade e os mercados</h3>`;if(!c){el.innerHTML=tit+`<p class="pmeta" style="margin:0">Escolha a sua cidade no cadastro para comparar.</p>`;return}
  if(!cid4Pronto()){el.innerHTML=tit+cid4Espera();return}
  const H=cid4Hist(c,uf),P=cid4Pontos(c,uf),M=cid4JuntaM(H.d&&H.d.cesta,cid4Meses(P)),ds=buys.map(b=>b.data).sort(),de=(infDe||ds[0]||Object.keys(M).sort()[0]||today()).slice(0,7),ate=(infAte||today()).slice(0,7),J=cid4Janela(M,de,ate),nome=esc(cid4Rot(c,uf)),dt=x=>x.data;let h=tit;
- if(!J.p){h+=`<p class="pmeta" style="margin:0">${!H.ok?"Buscando os meses anteriores…":de===ate?"Escolha um período com pelo menos dois meses para comparar com a cidade.":`Ainda faltam preços de ${nome} para calcular a inflação da cidade neste período. É preciso ter pelo menos ${CID4PAR} itens da cesta com preço em dois meses diferentes${J.mais?` (hoje são ${J.mais})`:""}. Cada cupom lido ajuda.`}</p>`}
+ if(!J.p){h+=`<p class="pmeta" style="margin:0">${!H.ok?"Buscando os meses anteriores…":de===ate?"Escolha um período com pelo menos dois meses para comparar com a cidade.":`Ainda faltam preços de ${nome} para calcular a inflação da cidade neste período. É preciso ter pelo menos ${CID4PAR} itens da cesta com preço em dois meses diferentes${J.mais?` (hoje são ${J.mais})`:""}. Cada cupom lido ajuda.`}</p>`;const q=ipcaPeriodo();if(q)h+=cid4Ln("<b>IPCA oficial</b>",q.falta?`Brasil, ${mlab(q.ate)} (o último divulgado)`:q.de===q.ate?`Brasil, ${mlab(q.de)}`:`Brasil, de ${mlab(q.de)} a ${mlab(q.ate)}`,`<b class="m" style="font-size:18px">${ipcaPct(q.v)}</b>`)}
  else{const{a,b,p}=J,mi=cid4Minha(a,b),ip=cid4Ipca(a,b),todo=a===de&&b===ate;
   h+=`<p class="pmeta" style="margin:0 0 4px">De <b>${mlab(a)}</b> a <b>${mlab(b)}</b>${todo?"":", o trecho do período escolhido em que já há preços da cidade"}. Os números abaixo são desses mesmos meses.</p>`
   +cid4Ln("<b>A sua</b>",mi?`os itens que você repete${mi.a!==a||mi.b!==b?` (de ${mlab(mi.a)} a ${mlab(mi.b)})`:""}`:"você ainda não repetiu produtos nesses meses",mi?cid4Pct(mi.v):"<b>—</b>")
@@ -5455,7 +5468,7 @@ $("#pinFid").addEventListener("click",async()=>{if(!perfAlvo)return;$("#pinErr")
 $("#perfGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;setTimeout(()=>{try{const v=fidPode&&perfAlvo&&perfAlvo.id===b.dataset.pf&&fidTem(perfAlvo.id)&&!$("#pinForm").hidden;const f=$("#pinFid");f.hidden=!v;if(v){f.textContent="Entrar com "+FIDNOME;f.click()}}catch(er){}},0)});
 setInterval(()=>{try{if(!$("#cfgScr").hidden)fidAtualiza()}catch(e){}},1500);
 // ---------- PAINEL DO DESENVOLVEDOR ----------
-const APPV="2026.12.29.0250";
+const APPV="2026.12.29.1323";
 $("#devForgot").addEventListener("click",async()=>{$("#devErr").textContent="";if(typeof window.economoConfirmarConta==="function"){const r=await window.economoConfirmarConta();if(r!==true){if(r)$("#devErr").textContent=r;return}}$("#devForm").dataset.novo="1";$("#devPinL").textContent="Crie o PIN novo do desenvolvedor (4 a 6 números)";$("#devPin").value="";$("#devPin").focus()});
 const NOVIDADES=[["11/12","Entrada separada: pessoa física ou estabelecimento, cada um com seus perfis e PIN"],["11/12","Área do estabelecimento: painel, produtos, promoções, folheto com fotos e loja"],["11/12","Tela Hoje, onde comprar mais barato, preços da comunidade, despensa, avisos de preço, trocas e retrato do mês"],["11/12","Vale-alimentação, extrato da conta corrente com cruzamento, cidade da compra"],["11/12","Renda, fatura, reserva de emergência, perfis com PIN, pedido de entrega pelo WhatsApp"]];
 let devOk=false,devUsers=[];
@@ -5935,7 +5948,7 @@ async function abrirExcluir(){const nao=m=>dlgPC({tit:"Excluir minha conta",html
       try{if(login){const r=await window.economoConfirmarConta("excluir");if(r!==true)return r||"Nada foi excluído: faltou confirmar que é você."}
         if(!dados){window.__ecoExcl=true;const r=await excluirDados(t=>{b.textContent=t});presos=r.presos;if(!r.falha.length&&!login){await new Promise(z=>setTimeout(z,2500));const g=db;db=null;for(const c of EXPUB)await g.doc(c+uid).delete().catch(()=>{});dbR=null}if(r.falha.length)return"Não consegui apagar tudo. Confira a internet e toque de novo em Excluir para sempre.";dados=true}
         if(login){try{await window.economoExcluirLogin()}catch(z){return"Os seus dados foram apagados, mas o login ainda não. Toque de novo em Excluir para sempre."}}
-        try{for(const k of Object.keys(localStorage))if(/^minha(s)?(Compras|Inflacao)|^eco\.|^finIntroVisto|^ocCidBusca|^apMercAtual/.test(k))localStorage.removeItem(k);sessionStorage.removeItem(SPID)}catch(z){}
+        try{for(const k of Object.keys(localStorage))if(/^minha(s)?(Compras|Inflacao)|^eco\.|^finIntroVisto|^ocCidBusca|^apMercAtual|^apCidAtual/.test(k))localStorage.removeItem(k);sessionStorage.removeItem(SPID)}catch(z){}
         d.querySelector(".dlgBx").innerHTML=`<h2>Conta excluída</h2><div class="dlgTx"><p>Os seus dados foram apagados.</p>${presos.length?`<p>${presos.some(p=>/^mercados/.test(p))?"A sua loja estava suspensa, por isso a ficha dela ficou para o suporte apagar.":"Um registro antigo com o seu e-mail ficou para o suporte apagar."}${typeof CONTATO!=="undefined"?" Se quiser, peça para "+contatoLink()+".":""}</p>`:""}</div><button type="button" class="btn" id="exFim" style="width:100%">Fechar</button>`;
         d.querySelector("#exFim").addEventListener("click",()=>location.reload());return null}
       finally{indo=false;if(b.isConnected){b.disabled=v.disabled=false;b.textContent="Excluir para sempre"}if(!dados)window.__ecoExcl=false}}})}
@@ -6365,12 +6378,12 @@ function apSugestoes(){const N=new Map();for(const x of AN)N.set(key(x.nome),x.n
  const M=new Set();for(const x of AN)if(x.merc)M.add(x.merc);try{for(const b of buys)if(b.mercado)M.add(b.mercado);for(const m of globalMercsAtivos())if(m.nome)M.add(m.nome)}catch(e){}
  $("#apMercL").innerHTML=[...M].slice(0,200).map(n=>`<option value="${esc(n)}">`).join("")}
 function apRender(){const el=$("#apHist");if(!el)return;try{apSugestoes()}catch(e){}
- const q=key(anBusca),G=new Map();for(const x of AN){if(q&&!key(x.nome+" "+x.merc+" "+(x.cod||"")).includes(q))continue;const k=x.cod||key(x.nome);if(!G.has(k))G.set(k,[]);G.get(k).push(x)}
+ const q=key(anBusca),G=new Map();for(const x of AN){if(q&&!key(x.nome+" "+x.merc+" "+(x.cid||"")+" "+(x.cod||"")).includes(q))continue;const k=x.cod||key(x.nome);if(!G.has(k))G.set(k,[]);G.get(k).push(x)}
  const hoje=today(),nHoje=AN.filter(x=>x.data===hoje).length;$("#apHoje").textContent=AN.length?`${AN.length} preço${AN.length>1?"s":""} lançado${AN.length>1?"s":""}${nHoje?` · ${nHoje} hoje`:""}`:"";
- const L=[...G.values()].map(v=>{v.sort((a,b)=>String(b.em).localeCompare(String(a.em)));const porM=new Map();for(const x of v)if(!porM.has(key(x.merc)))porM.set(key(x.merc),x);const ult=[...porM.values()].sort((a,b)=>a.preco-b.preco);return{v,ult,nome:v[0].nome,em:v[0].em}}).sort((a,b)=>String(b.em).localeCompare(String(a.em)));
+ const L=[...G.values()].map(v=>{v.sort((a,b)=>String(b.em).localeCompare(String(a.em)));const porM=new Map();for(const x of v){const km=key(x.merc)+"|"+key(x.cid||"");if(!porM.has(km))porM.set(km,x)}const ult=[...porM.values()].sort((a,b)=>a.preco-b.preco);return{v,ult,nome:v[0].nome,em:v[0].em}}).sort((a,b)=>String(b.em).localeCompare(String(a.em)));
  $("#apHistBox").hidden=!AN.length;
  el.innerHTML=L.length?L.slice(0,80).map(g=>{const k=g.v[0].cod||key(g.nome),ab=!!anAbertos[k],min=g.ult[0],max=g.ult[g.ult.length-1];
-  return`<div class="apIt"><button class="apHd" data-apab="${esc(k)}" aria-expanded="${ab}"><div style="min-width:0;flex:1"><b>${esc(g.nome)}</b><span class="pmeta">${g.ult.length>1?`Mais barato no ${esc(min.merc)} · diferença de ${brl(max.preco-min.preco)}`:`${esc(min.merc)} · ${dbr(min.data)}`}${g.v[0].cod?` · cód. ${esc(g.v[0].cod)}`:""}</span></div><div class="apPr">${brl(min.preco)}${g.ult.length>1?`<small>a ${brl(max.preco)}</small>`:""}</div></button>
+  return`<div class="apIt"><button class="apHd" data-apab="${esc(k)}" aria-expanded="${ab}"><div style="min-width:0;flex:1"><b>${esc(g.nome)}</b><span class="pmeta">${g.ult.length>1?`Mais barato no ${esc(min.merc)}${min.cid?" ("+esc(min.cid)+")":""} · diferença de ${brl(max.preco-min.preco)}`:`${esc(min.merc)}${min.cid?" · "+esc(min.cid):""} · ${dbr(min.data)}`}${g.v[0].cod?` · cód. ${esc(g.v[0].cod)}`:""}</span></div><div class="apPr">${brl(min.preco)}${g.ult.length>1?`<small>a ${brl(max.preco)}</small>`:""}</div></button>
   ${ab?`<div class="apDet">${g.v.map(x=>`<div class="apLn"><span>${esc(x.merc)}${x.tipo?` <i class="apTg">${x.tipo==="promo"?"promoção":"atacado"}</i>`:""}<small>${dbr(x.data)}${x.cid?" · "+esc(x.cid):""}</small></span><b>${brl(x.preco)}</b><button class="apX" data-apdel="${esc(x.id)}" aria-label="Apagar esta anotação">×</button></div>`).join("")}</div>`:""}</div>`}).join("")+(L.length>80?`<p class="pmeta">Mostrando 80 de ${L.length} produtos. Use a busca.</p>`:""):`<p class="pmeta">${anBusca?"Nada encontrado.":""}</p>`}
 async function apLerCodigo(file){const st=$("#apCodSt");st.textContent="Lendo o código de barras…";const url=URL.createObjectURL(file);
  try{const img=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=url});let cod="";
@@ -6385,15 +6398,20 @@ async function apLerCodigo(file){const st=$("#apCodSt");st.textContent="Lendo o 
   st.textContent=ja?`Código ${cod}: você já anotou este produto (${brl(ja.preco)} no ${ja.merc}).`:`Código ${cod} lido. Digite o nome do produto.`;
   ($("#apNome").value.trim()?$("#apPreco"):$("#apNome")).focus()}catch(e){st.textContent="Não consegui ler o código agora. Digite os números ou só o nome do produto."}finally{URL.revokeObjectURL(url)}}
 $("#apFoto").addEventListener("change",e=>{const f=e.target.files[0];if(f)apLerCodigo(f);e.target.value=""});
+// cidade do preço conferido: a pessoa escolhe; fica lembrada para os próximos do mesmo mercado
+function apCidPinta(){const b=$("#apCidBx");if(!b)return;const p=cidSepara($("#apCid").value),ok=!!(p.nome&&p.uf);b.classList.toggle("ok",ok);$("#apCidS").textContent=ok?"✓ Certo":"Obrigatório";$("#apCidAv").textContent=ok?`Os preços vão aparecer em ${p.nome} - ${p.uf}.`:"Escolha a cidade onde fica o mercado."}
+function apCidPoe(v){cidPicker($("#apCid"));$("#apCid").value=v||"";apCidPinta()}
+$("#apCid").addEventListener("change",apCidPinta);$("#apCidBx").addEventListener("change",()=>setTimeout(apCidPinta,0));
+// trocou de mercado: se ele já foi lançado em uma cidade só, usa essa; se for desconhecido, a cidade continua a mesma e à vista
+$("#apMerc").addEventListener("change",()=>{const k=key($("#apMerc").value);if(!k)return;const C=new Set(AN.filter(x=>key(x.merc)===k&&x.cid&&x.uf&&x.cs).map(x=>x.cid+" - "+x.uf));if(C.size===1)apCidPoe([...C][0]);else if(C.size>1)apCidPoe("")});
 $("#apSalvar").addEventListener("click",async()=>{const er=$("#apErr");er.textContent="";const merc=$("#apMerc").value.trim(),nome=$("#apNome").value.trim(),preco=num($("#apPreco").value),cod=$("#apCod").value.replace(/\D/g,"").slice(0,20),data=$("#apData").value||today();
- if(!merc){er.textContent="Diga em qual mercado você está.";$("#apMerc").focus();return}if(!nome){er.textContent="Digite o nome do produto.";$("#apNome").focus();return}if(!(preco>0)){er.textContent="Digite o preço, por exemplo 12,90.";$("#apPreco").focus();return}
- const pc=(()=>{try{return cidadeCad()}catch(e){return null}})(),cid=(()=>{try{return cidadePadrao()||""}catch(e){return""}})();
- const x={id:uidGen("an"),em:new Date().toISOString(),data,merc,cid,uf:(pc&&pc.c===cid&&pc.uf)||(()=>{try{return cidUfDe(cid)}catch(e){return""}})()||"",cod,nome,preco:Math.round(preco*100)/100,tipo:$("#apTipo").value};
- const b=$("#apSalvar");b.disabled=true;AN.push(x);try{await apGuardar(x);lsSet("apMercAtual",merc);toast(`${nome}: ${brl(x.preco)} lançado para a comunidade.`);$("#apNome").value="";$("#apPreco").value="";$("#apCod").value="";$("#apTipo").value="";$("#apCodSt").textContent="";apRender()}catch(e){AN=AN.filter(z=>z.id!==x.id);er.textContent="Não consegui salvar. Confira a internet e tente de novo."}finally{b.disabled=false}});
+ if(!merc){er.textContent="Diga em qual mercado você está.";$("#apMerc").focus();return}const cp=cidSepara($("#apCid").value);if(!cp.nome||!cp.uf){er.textContent="Escolha a cidade do mercado.";const cb=$("#apCidBx");cb.scrollIntoView({block:"center"});const cs=cb.querySelector(".cidSel");if(cs&&!cs.disabled)cs.focus({preventScroll:true});return}if(!nome){er.textContent="Digite o nome do produto.";$("#apNome").focus();return}if(!(preco>0)){er.textContent="Digite o preço, por exemplo 12,90.";$("#apPreco").focus();return}
+ const x={id:uidGen("an"),em:new Date().toISOString(),data,merc,cid:cp.nome,uf:cp.uf,cs:1,cod,nome,preco:Math.round(preco*100)/100,tipo:$("#apTipo").value};
+ const b=$("#apSalvar");b.disabled=true;AN.push(x);try{await apGuardar(x);lsSet("apMercAtual",merc);lsSet("apCidAtual",x.cid+" - "+x.uf);toast(`${nome}: ${brl(x.preco)} lançado em ${x.cid} - ${x.uf}.`);$("#apNome").value="";$("#apPreco").value="";$("#apCod").value="";$("#apTipo").value="";$("#apCodSt").textContent="";apRender()}catch(e){AN=AN.filter(z=>z.id!==x.id);er.textContent="Não consegui salvar. Confira a internet e tente de novo."}finally{b.disabled=false}});
 $("#apBusca").addEventListener("input",e=>{anBusca=e.target.value;apRender()});
 $("#apHist").addEventListener("click",e=>{const d=e.target.closest("[data-apdel]");if(d){apApagar(d.dataset.apdel);return}const h=e.target.closest("[data-apab]");if(h){anAbertos[h.dataset.apab]=!anAbertos[h.dataset.apab];apRender()}});
 $("#apPreco").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#apSalvar").click()}});
-function apAbrir(){if(!$("#apData").value)$("#apData").value=today();if(!$("#apMerc").value)$("#apMerc").value=lsGet("apMercAtual","")||"";apCarregar()}
+function apAbrir(){if(!$("#apData").value)$("#apData").value=today();if(!$("#apMerc").value)$("#apMerc").value=lsGet("apMercAtual","")||"";if(!$("#apCid").dataset.cp||!$("#apCid").value)apCidPoe(lsGet("apCidAtual","")||"");apCarregar()}
 
 // ---------- NOME DOS MERCADOS POR CNPJ ----------
 // O cupom traz a razão social ("M.C. Celine Ltda"); o cliente conhece o nome da fachada. O nome mostrado sai, nesta ordem:
