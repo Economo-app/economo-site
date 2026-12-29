@@ -530,7 +530,8 @@
   var saiMesmo = 0;
   window.economoSair = function () {
     if (pend().n && Date.now() - saiMesmo > 8000) { saiMesmo = Date.now(); avisou = true; faixaPend("A sua última mudança ainda não foi salva. Se sair agora, ela se perde. Para sair assim mesmo, toque de novo."); return; }
-    filaLimpa(); auth.signOut().then(function () { location.reload(); }); };
+    filaLimpa(); try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf("eco.rasc.") === 0) localStorage.removeItem(k); }); } catch (e) {}
+    auth.signOut().then(function () { location.reload(); }); };
 
   /* ---------- outras "tomadas" que o app pede ---------- */
   var downloads = {
