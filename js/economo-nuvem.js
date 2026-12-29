@@ -548,7 +548,14 @@
   // Lista conferida em 24/12/2026 em firebase.google.com/docs/ai-logic/models. Saíram o 2.5-flash e o 3.5-flash (o Google já desvia para outros).
   // O 3.1-flash-lite e o 2.5-flash-lite têm substituto indicado (3.5-flash-lite): ficam de reserva; se saírem do ar, o app pula para o próximo sozinho.
   var MODELOS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash-lite"], fazModelo = null, modeloBom = 0;
-  try { var mb = localStorage.getItem("eco.iaModelo"); if (mb && MODELOS.indexOf(mb) > 0) { MODELOS.splice(MODELOS.indexOf(mb), 1); MODELOS.unshift(mb); } } catch (e) {}
+  // Assistente (plano pago desde 28/12/2026): começa no modelo mais esperto, pensando pouco para responder rápido; se falhar, usa os outros.
+  // Cupom, extrato e fatura seguem no modelo leve. Cada conta tem MELHOR_DIA respostas do modelo esperto por dia; depois disso, a assistente continua no leve.
+  var MELHOR = "gemini-3.8-flash", MELHOR_CFG = { thinkingConfig: { thinkingLevel: "LOW" } }, MELHOR_DIA = 15;
+  function melhorN(u) { try { var x = JSON.parse(localStorage.getItem("eco.iaMelhor." + u.uid) || "null"); return x && x.d === iaHoje() ? +x.n || 0 : 0; } catch (e) { return 0; } }
+  function melhorSoma(u) { try { localStorage.setItem("eco.iaMelhor." + u.uid, JSON.stringify({ d: iaHoje(), n: melhorN(u) + 1 })); } catch (e) {} }
+  // o plano mudou: esquece os modelos marcados como "sem cota" ou preferidos no plano grátis
+  try { if (localStorage.getItem("eco.iaPlano") !== "pago") { localStorage.removeItem("eco.iaFora"); localStorage.removeItem("eco.iaModelo"); localStorage.setItem("eco.iaPlano", "pago"); } } catch (e) {}
+  try { var mb = localStorage.getItem("eco.iaModelo"); if (mb && mb !== MELHOR && MODELOS.indexOf(mb) > 0) { MODELOS.splice(MODELOS.indexOf(mb), 1); MODELOS.unshift(mb); } } catch (e) {}
   // modelos que responderam "não existe" ficam de fora por 7 dias (não gastam uma chamada a cada pedido)
   var FORA_K = "eco.iaFora", fora = {};
   try { fora = JSON.parse(localStorage.getItem(FORA_K) || "{}") || {}; } catch (e) { fora = {}; }
@@ -633,21 +640,24 @@
       var ordem = [];
       for (var k = 0; k < MODELOS.length; k++) { var j = (modeloBom + k) % MODELOS.length; if (!estaFora(MODELOS[j])) ordem.push(j); }
       if (!ordem.length) { fora = {}; for (var k2 = 0; k2 < MODELOS.length; k2++) ordem.push((modeloBom + k2) % MODELOS.length); }
+      var iM = MODELOS.indexOf(MELHOR), querMelhor = !!(o && o.assist) && quemIA && !estaFora(MELHOR) && (iaDono() || melhorN(quemIA) < MELHOR_DIA);
+      if (querMelhor) { ordem = [iM].concat(ordem.filter(function (x) { return x !== iM; })); maxLimite++; }
       for (var n = 0; n < ordem.length; n++) {
-        var idx = ordem[n];
+        var idx = ordem[n], cfgM = querMelhor && n === 0 ? MELHOR_CFG : true;
         try {
           var r = null;
           if (prot) {
-            try { r = await fazProt(MODELOS[idx], true).generateContent(partes); var ac = window.__ecoAC; acDiz(!(ac && ac.ok === false), ac && ac.m); }
+            try { r = await fazProt(MODELOS[idx], cfgM).generateContent(partes); var ac = window.__ecoAC; acDiz(!(ac && ac.ok === false), ac && ac.m); }
             catch (e) {
               var tA = tipoErroIA(e), acR = window.__ecoAC;
               if (!(tA.tipo === "permissao" || (acR && acR.ok === false && tA.tipo !== "limite" && tA.tipo !== "modelo"))) throw e;
               prot = false; acDiz(false, (acR && acR.ok === false && acR.m) || "erro " + (tA.st || "?")); r = null;   // refaz sem a proteção
             }
           }
-          if (!r) r = await fazModelo(MODELOS[idx], true).generateContent(partes);
+          if (!r) r = await fazModelo(MODELOS[idx], cfgM).generateContent(partes);
           if (quemIA) iaSoma(quemIA);
-          modeloBom = idx; try { localStorage.setItem("eco.iaModelo", MODELOS[idx]); } catch (e) {}
+          if (cfgM !== true) melhorSoma(quemIA); else if (MODELOS[idx] !== MELHOR) modeloBom = idx;
+          if (MODELOS[idx] !== MELHOR) try { localStorage.setItem("eco.iaModelo", MODELOS[idx]); } catch (e) {}
           var t = r.response.text();
           try { return limpaJson(t); } catch (e) { throw Object.assign(new Error("json"), { text: t }); }
         } catch (e) {
@@ -657,6 +667,7 @@
           try { console.warn("IA", MODELOS[idx], tipoUlt.tipo, msg.slice(0, 300)); localStorage.setItem("eco.iaErro", new Date().toISOString().slice(0, 16) + " " + MODELOS[idx] + " [" + tipoUlt.tipo + "]: " + msg.slice(0, 300)); } catch (x) {}
           if (tipoUlt.tipo === "modelo") { marcaFora(MODELOS[idx], tipoUlt.semCota ? 1 : 7); continue; }          // modelo não existe / fora do plano: próximo
           if (tipoUlt.tipo === "limite" && limites < maxLimite) { limites++; continue; } // limite: tenta outro modelo, poucas vezes
+          if (cfgM !== true && (tipoUlt.tipo === "servidor" || tipoUlt.tipo === "entrada" || tipoUlt.tipo === "outro")) continue;   // o modelo esperto falhou: tenta o leve
           break;                                                                        // rede, foto, permissão, servidor: para na hora
         }
       }
