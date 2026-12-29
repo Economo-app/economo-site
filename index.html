@@ -93,12 +93,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div id="uso4Abre" role="status" style="position:fixed;inset:0;z-index:2147483600;background:#0f3d2e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;font:600 17px/1.45 Nunito,Figtree,system-ui,sans-serif"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#22B15A"/><rect x="27" y="29" width="7.5" height="18" rx="1.6" fill="#FBFBF8"/><rect x="36" y="17" width="8.5" height="30" rx="1.6" fill="#FF8A1F"/><rect x="46" y="24.5" width="6.5" height="22.5" rx="1.6" fill="#FBFBF8"/></svg><b style="font-size:34px;line-height:1.1;letter-spacing:-.5px">Price <span style="color:#FF8A1F">City</span></b><span id="uso4AbreT">Abrindo…</span><button id="uso4AbreB" type="button" onclick="location.reload()" style="display:none;min-height:50px;padding:0 22px;border:0;border-radius:12px;background:#fff;color:#0f3d2e;font:800 16px Nunito,system-ui,sans-serif">Tentar de novo</button></div>
 <script>(function(){var e=document.getElementById("uso4Abre"),t=Date.now(),v=function(i){var x=document.getElementById(i);return x&&!x.hidden};var k=setInterval(function(){var w=document.getElementById("pfWait");if(v("ecoLogin")||v("ecoFalha")||(window.uso4App&&(!w||w.hidden||!w.classList.contains("pfq")))){clearInterval(k);e.remove();return}if(Date.now()-t>25000){document.getElementById("uso4AbreT").textContent="Está demorando mais que o normal. Confira a internet.";document.getElementById("uso4AbreB").style.display="block"}},50)})()</script>
 <script>window.ECONOMO_DONOS=["visualoop01@gmail.com"];</script>
-<script src="js/firebase-app-compat.js?v=2026.12.28.2359"></script>
-<script src="js/firebase-auth-compat.js?v=2026.12.28.2359"></script>
-<script src="js/firebase-firestore-compat.js?v=2026.12.28.2359"></script>
-<script src="js/economo-ia-sdk.js?v=2026.12.28.2359"></script>
-<script src="js/economo-nuvem.js?v=2026.12.28.2359"></script>
-<script src="js/economo-migra.js?v=2026.12.28.2359"></script>
+<script src="js/firebase-app-compat.js?v=2026.12.29.0010"></script>
+<script src="js/firebase-auth-compat.js?v=2026.12.29.0010"></script>
+<script src="js/firebase-firestore-compat.js?v=2026.12.29.0010"></script>
+<script src="js/economo-ia-sdk.js?v=2026.12.29.0010"></script>
+<script src="js/economo-nuvem.js?v=2026.12.29.0010"></script>
+<script src="js/economo-migra.js?v=2026.12.29.0010"></script>
 <style>
 header{padding:calc(18px + env(safe-area-inset-top)) 18px 6px;max-width:720px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-size:32px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
@@ -1097,36 +1097,14 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
   </div>
   <div class="paper"><h2>Extratos enviados</h2><div id="exHist"></div></div>
 </section>
-<section id="tab-energia" class="tab" hidden>
-  <div class="paper zig">
-    <h2>Conta de luz</h2>
-    <p class="hint">Envie a conta e veja quanto é energia, quanto é imposto e como está o seu consumo. Fica só neste perfil.</p>
-    <div class="row"><label class="btn filebtn" style="flex:2"><span>Enviar conta (PDF ou foto)</span><input id="luzFile" type="file" accept="application/pdf,image/*"></label><button type="button" class="btn ghost" id="luzMao" style="flex:1">Digitar</button></div>
-    <p class="pmeta avIA" style="margin:10px 0 0">O PDF da Energisa Mato Grosso é lido aqui no aparelho. Foto, ou conta de outro modelo, vai para o Google (inteligência artificial Gemini) ler. No plano grátis que o app usa, o Google pode usar esse conteúdo para melhorar os produtos dele. Nome, CPF e endereço não são guardados.</p>
-    <form id="luzPw" class="lock" hidden><label class="l" for="luzPwIn">Este PDF tem senha. Ela só abre o arquivo aqui e não é guardada.</label><div class="row"><input id="luzPwIn" type="password" autocomplete="off" style="flex:1"><button class="btn sm">Abrir</button></div></form>
-    <div class="pmeta" id="luzSt" role="status" style="margin-top:8px"></div><div class="prog" id="luzProg" hidden><i></i></div><div class="err" id="luzErr" role="alert"></div>
-  </div>
-  <div class="paper" id="luzRev" hidden>
-    <h2>Confira a conta</h2>
-    <div id="luzChk"></div>
-    <div class="grid2" style="margin-top:10px"><div><label class="l" for="luzRefI">Mês da conta</label><input id="luzRefI" type="month"></div><div><label class="l" for="luzVenc">Vencimento</label><input id="luzVenc" type="date"></div>
-    <div><label class="l" for="luzTotI">Total a pagar</label><input id="luzTotI" class="m" inputmode="decimal" placeholder="R$ 0,00"></div><div><label class="l" for="luzKwh">Consumo (kWh)</label><input id="luzKwh" class="m" inputmode="decimal"></div>
-    <div><label class="l" for="luzIcms">ICMS</label><input id="luzIcms" class="m" inputmode="decimal" placeholder="R$ 0,00"></div><div><label class="l" for="luzPis">PIS e Cofins</label><input id="luzPis" class="m" inputmode="decimal" placeholder="R$ 0,00"></div></div>
-    <h3 class="sub3">O que foi cobrado</h3><div id="luzItL"></div><button type="button" class="btn sm ghost" id="luzMaisI" style="margin-top:8px">+ Item</button>
-    <details style="margin-top:12px"><summary>Leitura do medidor e nome do imóvel</summary><div class="grid2" style="margin-top:8px"><div><label class="l" for="luzLa">Leitura anterior</label><input id="luzLa" class="m" inputmode="numeric"></div><div><label class="l" for="luzLb">Leitura atual</label><input id="luzLb" class="m" inputmode="numeric"></div><div><label class="l" for="luzDb">Data da leitura atual</label><input id="luzDb" type="date"></div><div><label class="l" for="luzDias">Dias de consumo</label><input id="luzDias" class="m" inputmode="numeric"></div></div><label class="l" for="luzNomeI" style="margin-top:8px">Nome do imóvel (opcional)</label><input id="luzNomeI" maxlength="30" placeholder="Ex.: Casa"></details>
-    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="luzSalvar">Salvar conta</button><button type="button" class="btn ghost" id="luzCanc">Descartar</button></div><div class="err" id="luzErrS" role="alert"></div>
-  </div>
-  <div class="row" id="luzUcs" hidden style="gap:8px;margin:12px 0"></div>
-  <div id="luzView"></div>
-  <div class="paper" id="luzHistB" hidden><h2>Contas guardadas</h2><div id="luzHist"></div></div>
-</section>
 <section id="tab-economias" class="tab" hidden>
   <div class="paper zig">
-    <div class="ecoHd"><span class="ecoHdI" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0-3.3-3.1-6-7-6s-7 2.7-7 6c0 1.9 1 3.6 2.6 4.7L8 18h3l.5-1.5h1L13 18h3l.4-3.3c.9-.6 1.6-1.4 2-2.2H21v-3h-2.2"/><path d="M9 4.5 8 2.5M15.5 9.5h.01"/></svg></span><div><h2 style="margin:0">Economias</h2><p class="hint" style="margin:0">Metas, carteira e simuladores</p></div></div>
+    <div class="ecoHd"><span class="ecoHdI" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0-3.3-3.1-6-7-6s-7 2.7-7 6c0 1.9 1 3.6 2.6 4.7L8 18h3l.5-1.5h1L13 18h3l.4-3.3c.9-.6 1.6-1.4 2-2.2H21v-3h-2.2"/><path d="M9 4.5 8 2.5M15.5 9.5h.01"/></svg></span><div><h2 style="margin:0">Economias</h2><p class="hint" style="margin:0">Metas, carteira, simuladores e energia</p></div></div>
     <div role="tablist" aria-label="Partes de Economias" id="ecoSeg" class="ecoSegP">
       <button class="chip" role="tab" data-es="metas" aria-pressed="true">Metas</button>
       <button class="chip" role="tab" data-es="inv" aria-pressed="false">Carteira</button>
       <button class="chip" role="tab" data-es="sim" aria-pressed="false">Simular</button>
+      <button class="chip" role="tab" data-es="luz" aria-pressed="false">Energia</button>
     </div>
   </div>
   <div class="ecoTot" id="ecoTot"></div>
@@ -1306,7 +1284,30 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
   </div>
 
 
-  <p class="pmeta" style="margin:10px 4px 0">Simulação, não é recomendação de investimento. Rentabilidade passada ou estimada não garante resultado futuro. As taxas usadas estão em Simular, no quadro Mercado.</p>
+  <p id="ecoAvInv" class="pmeta" style="margin:10px 4px 0">Simulação, não é recomendação de investimento. Rentabilidade passada ou estimada não garante resultado futuro. As taxas usadas estão em Simular, no quadro Mercado.</p>
+<div id="tab-energia" hidden>
+  <div class="paper zig">
+    <h2>Conta de luz</h2>
+    <p class="hint">Envie a conta e veja quanto é energia, quanto é imposto e como está o seu consumo. Fica só neste perfil.</p>
+    <div class="row"><label class="btn filebtn" style="flex:2"><span>Enviar conta (PDF ou foto)</span><input id="luzFile" type="file" accept="application/pdf,image/*"></label><button type="button" class="btn ghost" id="luzMao" style="flex:1">Digitar</button></div>
+    <p class="pmeta avIA" style="margin:10px 0 0">O PDF da Energisa Mato Grosso é lido aqui no aparelho. Foto, ou conta de outro modelo, vai para o Google (inteligência artificial Gemini) ler. No plano grátis que o app usa, o Google pode usar esse conteúdo para melhorar os produtos dele. Nome, CPF e endereço não são guardados.</p>
+    <form id="luzPw" class="lock" hidden><label class="l" for="luzPwIn">Este PDF tem senha. Ela só abre o arquivo aqui e não é guardada.</label><div class="row"><input id="luzPwIn" type="password" autocomplete="off" style="flex:1"><button class="btn sm">Abrir</button></div></form>
+    <div class="pmeta" id="luzSt" role="status" style="margin-top:8px"></div><div class="prog" id="luzProg" hidden><i></i></div><div class="err" id="luzErr" role="alert"></div>
+  </div>
+  <div class="paper" id="luzRev" hidden>
+    <h2>Confira a conta</h2>
+    <div id="luzChk"></div>
+    <div class="grid2" style="margin-top:10px"><div><label class="l" for="luzRefI">Mês da conta</label><input id="luzRefI" type="month"></div><div><label class="l" for="luzVenc">Vencimento</label><input id="luzVenc" type="date"></div>
+    <div><label class="l" for="luzTotI">Total a pagar</label><input id="luzTotI" class="m" inputmode="decimal" placeholder="R$ 0,00"></div><div><label class="l" for="luzKwh">Consumo (kWh)</label><input id="luzKwh" class="m" inputmode="decimal"></div>
+    <div><label class="l" for="luzIcms">ICMS</label><input id="luzIcms" class="m" inputmode="decimal" placeholder="R$ 0,00"></div><div><label class="l" for="luzPis">PIS e Cofins</label><input id="luzPis" class="m" inputmode="decimal" placeholder="R$ 0,00"></div></div>
+    <h3 class="sub3">O que foi cobrado</h3><div id="luzItL"></div><button type="button" class="btn sm ghost" id="luzMaisI" style="margin-top:8px">+ Item</button>
+    <details style="margin-top:12px"><summary>Leitura do medidor e nome do imóvel</summary><div class="grid2" style="margin-top:8px"><div><label class="l" for="luzLa">Leitura anterior</label><input id="luzLa" class="m" inputmode="numeric"></div><div><label class="l" for="luzLb">Leitura atual</label><input id="luzLb" class="m" inputmode="numeric"></div><div><label class="l" for="luzDb">Data da leitura atual</label><input id="luzDb" type="date"></div><div><label class="l" for="luzDias">Dias de consumo</label><input id="luzDias" class="m" inputmode="numeric"></div></div><label class="l" for="luzNomeI" style="margin-top:8px">Nome do imóvel (opcional)</label><input id="luzNomeI" maxlength="30" placeholder="Ex.: Casa"></details>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="luzSalvar">Salvar conta</button><button type="button" class="btn ghost" id="luzCanc">Descartar</button></div><div class="err" id="luzErrS" role="alert"></div>
+  </div>
+  <div class="row" id="luzUcs" hidden style="gap:8px;margin:12px 0"></div>
+  <div id="luzView"></div>
+  <div class="paper" id="luzHistB" hidden><h2>Contas guardadas</h2><div id="luzHist"></div></div>
+</div>
 </section>
 
 
@@ -1788,7 +1789,6 @@ body.pj .fiSelo{display:none}
   <button data-t="resumo" data-a="fin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9l6.4 6.4"/><circle cx="12" cy="12" r="9"/></svg>Resumo</button>
   <button data-t="renda" data-a="fin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M7 3h10"/></svg>Renda</button>
   <button data-t="banco" data-a="fin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Banco</button>
-  <button data-t="energia" data-a="fin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>Energia</button>
   <button data-t="economias" data-a="fin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9.5c.7.4 1.4 1.3 1.5 2.5H22v3h-1.6a6 6 0 0 1-2.4 2.4V20h-3v-1.6h-4V20H8v-2.3A6.5 6.5 0 0 1 5.5 12c0-3.6 3.4-6.5 7.5-6.5 2.2 0 4.2.8 5.6 2.1"/><path d="M16 11h.01"/><path d="M3 9.5c0 1.5.8 2.5 2.3 2.5"/></svg>Economias</button>
 </div></nav>
 <nav id="pjNav"><div><button data-pt="pjp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button><button data-pt="pjprod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Produtos</button><button data-pt="pjpromo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Promoções</button><button data-pt="pjfol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Folheto</button><button data-pt="pjloja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/></svg>Loja</button></div></nav>
@@ -2364,7 +2364,7 @@ $("#demoOff").addEventListener("click",stopDemo);
 
 // ---------- NAVEGAÇÃO ----------
 const FINT=["resumo","renda","cartao","conta","economias","energia","dados"],TABS=["hoje","pjp","pjprod","pjpromo","pjfol","pjloja","lista","ofertas","escanear","historico","comparar",...FINT],lastT={hoje:"hoje",mer:"lista",fin:"resumo",pj:"pjp"};
-let bcoUlt="cartao";function go(t){if(t==="banco")t=bcoUlt;if(t==="cartao"||t==="conta")bcoUlt=t;const tNav=t==="cartao"||t==="conta"?"banco":t;if(t==="hoje"&&document.body.dataset.tab&&document.body.dataset.tab!=="hoje")try{renderComAviso(true)}catch(e){}const pjm=document.body.classList.contains("pj");if(pjm&&!String(t).startsWith("pj"))t="pjp";if(!pjm&&String(t).startsWith("pj"))t="hoje";const a=pjm?"pj":t==="hoje"?"hoje":FINT.includes(t)?"fin":"mer";lastT[a]=t;const show=a==="fin"&&FINLD()?"fload":a==="fin"&&!okFin()?"gate":t;for(const s of document.querySelectorAll(".tab"))s.hidden=s.id!=="tab-"+show;document.body.dataset.tab=show;if(typeof moverHub==="function")moverHub(show);if(show==="pjfol"&&typeof carregarFolEnv==="function")carregarFolEnv();try{renderSujos()}catch(e){}for(const b of document.querySelectorAll("nav [data-t]")){b.hidden=b.dataset.a!==a;if(b.dataset.t===tNav)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
+let bcoUlt="cartao";function go(t){if(t==="energia"){ECO.aba="luz";ECO.sim="";t="economias"}if(t==="banco")t=bcoUlt;if(t==="cartao"||t==="conta")bcoUlt=t;const tNav=t==="cartao"||t==="conta"?"banco":t;if(t==="hoje"&&document.body.dataset.tab&&document.body.dataset.tab!=="hoje")try{renderComAviso(true)}catch(e){}const pjm=document.body.classList.contains("pj");if(pjm&&!String(t).startsWith("pj"))t="pjp";if(!pjm&&String(t).startsWith("pj"))t="hoje";const a=pjm?"pj":t==="hoje"?"hoje":FINT.includes(t)?"fin":"mer";lastT[a]=t;const show=a==="fin"&&FINLD()?"fload":a==="fin"&&!okFin()?"gate":t;for(const s of document.querySelectorAll(".tab"))s.hidden=s.id!=="tab-"+show;document.body.dataset.tab=show;if(typeof moverHub==="function")moverHub(show);if(show==="pjfol"&&typeof carregarFolEnv==="function")carregarFolEnv();try{renderSujos()}catch(e){}for(const b of document.querySelectorAll("nav [data-t]")){b.hidden=b.dataset.a!==a;if(b.dataset.t===tNav)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
   for(const x of $("#segArea").children)x.setAttribute("aria-pressed",x.dataset.a===a);for(const x of document.querySelectorAll("#pjNav [data-pt]")){if(x.dataset.pt===t)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")}
   try{renderPendSel()}catch(e){}
   if(t==="comparar")drawChart();if(show==="economias"&&typeof renderEco==="function")renderEco();try{history.replaceState(null,"","#"+t)}catch(e){}window.scrollTo(0,0)}
@@ -2379,7 +2379,7 @@ for(const id of["#infDe","#infAte"])$(id).addEventListener("change",()=>{let de=
 $("#segP").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;period=b.dataset.p;for(const x of $("#segP").children)x.setAttribute("aria-pressed",x===b);renderComparar()});
 $("#segS").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;sortBy=b.dataset.s;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);renderMes()});
 const SUJO={};
-const tabVis=id=>{const e=document.getElementById("tab-"+id);return!!e&&!e.hidden};
+const tabVis=id=>{const e=document.getElementById("tab-"+id);return!!e&&!e.hidden&&!e.closest(".tab[hidden]")};
 const SUJOV={ofe:()=>tabVis("ofertas"),hoje:()=>tabVis("hoje"),comparar:()=>tabVis("comparar"),hist:()=>tabVis("historico"),fin:()=>FINT.some(tabVis)||tabVis("gate"),pj:()=>document.body.classList.contains("pj")};
 function rSe(nome,vis,fn){if(vis){delete SUJO[nome];fn()}else SUJO[nome]=fn}
 function renderSujos(){for(const[n,fn]of Object.entries(SUJO)){if(SUJOV[n]&&!SUJOV[n]())continue;delete SUJO[n];try{fn()}catch(e){}}}
@@ -3572,7 +3572,7 @@ const ecoGuard=m=>(m.aportes||[]).reduce((s,a)=>s+(+a.v||0),0);
 function ecoMesesAte(ym){if(!ym)return 0;const[y,m]=ym.split("-").map(Number);const h=new Date();return (y-h.getFullYear())*12+(m-(h.getMonth()+1))}
 function renderEco(){if(!ECO_ON)return;ecoTaxas().then(()=>{ecoTxRender();try{sim2Pre()}catch(e){}});ecoTxRender();
   const sim=["sim","prev","calc"].includes(ECO.aba),fer=sim&&!(ECO.aba==="sim"&&!ECO.sim);for(const b of $("#ecoSeg").querySelectorAll("[data-es]"))b.setAttribute("aria-pressed",String(b.dataset.es===(sim?"sim":ECO.aba)));
-  $("#ecoMenu").hidden=!sim||fer;$("#ecoVolta").hidden=!fer;$("#ecoTot").hidden=sim;$("#ecoTx").hidden=fer&&!ecoTxVelha();
+  $("#ecoMenu").hidden=!sim||fer;$("#ecoVolta").hidden=!fer;const luz=ECO.aba==="luz";$("#ecoTot").hidden=sim||luz;$("#ecoTx").hidden=luz||fer&&!ecoTxVelha();$("#tab-energia").hidden=!luz;$("#ecoAvInv").hidden=luz;if(luz)renderLuz();
   $("#ecoMetas").hidden=ECO.aba!=="metas";$("#ecoInv").hidden=ECO.aba!=="inv";$("#ecoSim").hidden=ECO.aba!=="sim"||!ECO.sim;$("#ecoPrev").hidden=ECO.aba!=="prev";$("#ecoCalc").hidden=ECO.aba!=="calc";if(ECO.aba==="calc"||ECO.aba==="sim")ecoClcRenda();if(ECO.aba==="calc"||ECO.aba==="sim")try{sim2Pre()}catch(e){}
   const k=uid+"|"+pid;if(!ECO.carregado||ECO.key!==k){/*A05-019*/$("#ecoTot").innerHTML="";$("#ecoMetaL").innerHTML=$("#ecoInvL").innerHTML='<p class="pmeta">Abrindo…</p>';ecoCarregar().then(()=>{ecoListas()})}else ecoListas()}
 function ecoTxRender(){const f2=v=>(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}),t=ECO.tx,po=(Math.pow(1+poupMesDe(t.selic),12)-1)*100,hm=t.ts?" "+new Date(+t.ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"",c=(n,v,u)=>`<div><span>${n}</span><b>${v}</b><small>${u}</small></div>`;
@@ -5289,7 +5289,7 @@ $("#pinFid").addEventListener("click",async()=>{if(!perfAlvo)return;$("#pinErr")
 $("#perfGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;setTimeout(()=>{try{const v=fidPode&&perfAlvo&&perfAlvo.id===b.dataset.pf&&fidTem(perfAlvo.id)&&!$("#pinForm").hidden;const f=$("#pinFid");f.hidden=!v;if(v){f.textContent="Entrar com "+FIDNOME;f.click()}}catch(er){}},0)});
 setInterval(()=>{try{if(!$("#cfgScr").hidden)fidAtualiza()}catch(e){}},1500);
 // ---------- PAINEL DO DESENVOLVEDOR ----------
-const APPV="2026.12.28.2359";
+const APPV="2026.12.29.0010";
 $("#devForgot").addEventListener("click",async()=>{$("#devErr").textContent="";if(typeof window.economoConfirmarConta==="function"){const r=await window.economoConfirmarConta();if(r!==true){if(r)$("#devErr").textContent=r;return}}$("#devForm").dataset.novo="1";$("#devPinL").textContent="Crie o PIN novo do desenvolvedor (4 a 6 números)";$("#devPin").value="";$("#devPin").focus()});
 const NOVIDADES=[["11/12","Entrada separada: pessoa física ou estabelecimento, cada um com seus perfis e PIN"],["11/12","Área do estabelecimento: painel, produtos, promoções, folheto com fotos e loja"],["11/12","Tela Hoje, onde comprar mais barato, preços da comunidade, despensa, avisos de preço, trocas e retrato do mês"],["11/12","Vale-alimentação, extrato da conta corrente com cruzamento, cidade da compra"],["11/12","Renda, fatura, reserva de emergência, perfis com PIN, pedido de entrega pelo WhatsApp"]];
 let devOk=false,devUsers=[];
