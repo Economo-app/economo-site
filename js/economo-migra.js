@@ -3,6 +3,7 @@
    2) Cada pessoa: na tela de cadastro → "Já usava o Price City? Traga seus dados" (compras, renda, perfis...). */
 (function () {
   "use strict";
+  var ENCERRADA = true;   // 30/12/2026: todos já vieram; troque para false para mostrar de novo
   var PUBLICAS = ["mercados", "precos", "usuarios", "sugestoes", "folhetos", "cadastros", "diretorio", "feed", "feedimg", "rcom", "rcomimg", "play"];
   function db() { return window.__ecoDB; }
   function eu() { var a = window.firebase && firebase.auth && firebase.auth(); return a && a.currentUser; }
@@ -150,6 +151,7 @@
     box.innerHTML = L.length ? '<h3 class="sub3" style="margin-top:18px">Limpar cadastros antigos (' + L.length + ')</h3><p class="hint">Opcional. Compras, renda e finanças destas pessoas já vieram com elas. O botão Juntar passa a loja, os preços publicados e as liberações do cadastro antigo para a conta nova e apaga a cópia velha. Para quem não tinha loja nem preço publicado, pode deixar como está.</p>' + L.map(linhaPedido).join("") : "";
   }
   function cartaoDev() {
+    if (ENCERRADA) return;
     var body = document.getElementById("devBody");
     if (!body || body.hidden || document.getElementById("ecoMigDev")) return;
     var bar = body.querySelector(".devBar");
@@ -439,6 +441,7 @@
     setTimeout(function () { location.reload(); }, o.pub && o.pub.mercados ? 6000 : 1800);
   }
   function linkPessoa() {
+    if (ENCERRADA) return;
     var sub = document.getElementById("cadSub");
     if (!sub || document.getElementById("ecoMigEu")) return;
     var c = el('<div id="ecoMigEu" class="cadAviso" style="margin-top:10px"><b>Já usava o Price City antes?</b> Traga o seu histórico: no app antigo, toque em <b>"Levar meus dados para o app novo"</b> e depois escolha aqui o arquivo que ele baixou.' +
