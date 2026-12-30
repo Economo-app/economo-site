@@ -93,12 +93,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div id="uso4Abre" role="status" style="position:fixed;inset:0;z-index:2147483600;background:#0f3d2e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;font:600 17px/1.45 Nunito,Figtree,system-ui,sans-serif"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8H52a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H24L8 32ZM22.6 32a3.6 3.6 0 1 0-7.2 0a3.6 3.6 0 1 0 7.2 0Z" fill="#22B15A"/><rect x="27" y="29" width="7.5" height="18" rx="1.6" fill="#FBFBF8"/><rect x="36" y="17" width="8.5" height="30" rx="1.6" fill="#FF8A1F"/><rect x="46" y="24.5" width="6.5" height="22.5" rx="1.6" fill="#FBFBF8"/></svg><b style="font-size:34px;line-height:1.1;letter-spacing:-.5px">Price <span style="color:#FF8A1F">City</span></b><span id="uso4AbreT">Abrindo…</span><button id="uso4AbreB" type="button" onclick="location.reload()" style="display:none;min-height:50px;padding:0 22px;border:0;border-radius:12px;background:#fff;color:#0f3d2e;font:800 16px Nunito,system-ui,sans-serif">Tentar de novo</button></div>
 <script>(function(){var e=document.getElementById("uso4Abre"),t=Date.now(),v=function(i){var x=document.getElementById(i);return x&&!x.hidden};var k=setInterval(function(){var w=document.getElementById("pfWait");if(v("ecoLogin")||v("ecoFalha")||(window.uso4App&&(!w||w.hidden||!w.classList.contains("pfq")))){clearInterval(k);e.remove();return}if(Date.now()-t>25000){document.getElementById("uso4AbreT").textContent="Está demorando mais que o normal. Confira a internet.";document.getElementById("uso4AbreB").style.display="block"}},50)})()</script>
 <script>window.ECONOMO_DONOS=["visualoop01@gmail.com"];</script>
-<script src="js/firebase-app-compat.js?v=2026.12.30.2048"></script>
-<script src="js/firebase-auth-compat.js?v=2026.12.30.2048"></script>
-<script src="js/firebase-firestore-compat.js?v=2026.12.30.2048"></script>
-<script src="js/economo-ia-sdk.js?v=2026.12.30.2048"></script>
-<script src="js/economo-nuvem.js?v=2026.12.30.2048"></script>
-<script src="js/economo-migra.js?v=2026.12.30.2048"></script>
+<script src="js/firebase-app-compat.js?v=2026.12.30.2101"></script>
+<script src="js/firebase-auth-compat.js?v=2026.12.30.2101"></script>
+<script src="js/firebase-firestore-compat.js?v=2026.12.30.2101"></script>
+<script src="js/economo-ia-sdk.js?v=2026.12.30.2101"></script>
+<script src="js/economo-nuvem.js?v=2026.12.30.2101"></script>
+<script src="js/economo-migra.js?v=2026.12.30.2101"></script>
 <style>
 header{padding:calc(18px + env(safe-area-inset-top)) 18px 6px;max-width:720px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-size:32px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
@@ -428,7 +428,7 @@ header>div:first-child{min-width:0}
    <div class="err" id="supEr" role="alert"></div><p class="tag ok" id="supOk" role="status" hidden style="display:block;margin-top:8px">Pedido enviado. A resposta aparece aqui embaixo.</p>
    <button class="btn" id="supGo" type="submit" style="width:100%;margin-top:10px">Enviar pedido</button></form>
   <div class="paper"><h2>Meus pedidos</h2><div id="supL"></div></div></div></div>
-<div id="mlScr" hidden><div class="mlBg" data-mlx></div><aside class="mlPan" role="dialog" aria-label="Menu"><div class="mlTop"><b>Price City</b><button class="mlX" data-mlx aria-label="Fechar menu">×</button></div><button class="mlPerf" id="mlPerf"><span id="mlAv"></span><span style="min-width:0"><span class="mlNm" id="mlNm"></span><small>Perfil e configurações</small></span></button><div class="mlPF"><button class="mlIt" id="mlInicio"><span class="ci2 g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span><span class="ct">Início<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Voltar para a tela Hoje</small></span></button><button class="mlIt" data-pv="cidades"><span class="ci2 o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span class="ct">Cidades no Price City<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Onde o Price City já chegou</small></span><span class="soon novo">novo</span></button><button class="mlIt" data-pv="assistente"><span class="ci2 b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="ct">Assistente<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Pergunte sobre compras e preços</small></span><span class="soon novo">novo</span></button><button class="mlIt" data-pv="receitas"><span class="ci2 o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M2 11h20M9 7c0-1 1-1.5 1-2.5M13 7c0-1 1-1.5 1-2.5"/></svg></span><span class="ct">Receitas<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Ingredientes direto no carrinho</small></span><span class="soon novo">novo</span></button><div class="mlSec mlPrev">Em breve · veja a prévia</div><button class="mlIt" data-pv="dieta"><span class="ci2 g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-1.5-2.5-5-3-7-1-2.5 2.5-1.5 8 2 12 1.5 1.7 3 2 5 1 2 1 3.5.7 5-1 3.5-4 4.5-9.5 2-12-2-2-5.5-1.5-7 1z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg></span><span class="ct">Dieta<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Sua dieta com o menor preço</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="tanquedar"><span class="ci2 r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12M7 8h4"/><path d="M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></span><span class="ct">Abastece Aí<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Preço dos postos da cidade</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="saude"><span class="ci2 k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/><path d="M8.5 12h2l1-2 1.5 4 1-2h2"/></svg></span><span class="ct">Minha Saúde<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Preço de exames, consultas e remédios</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="play"><span class="ci2 g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></span><span class="ct">Dá o Play<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Passeios perto de você e quanto custam</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="aluga"><span class="ci2 b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M16 7l3 3M14 9l2 2"/></svg></span><span class="ct">Aluga Aí<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Ferramentas, festa, temporada e mais</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="trocou"><span class="ci2 o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span><span class="ct">Cresceu / Trocou<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Venda e troca de roupas, calçados e brinquedos</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="recompra"><span class="ci2 r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5.5C10 9 11 10 12 11c.5-2.5 0-5.5 0-8z"/></svg></span><span class="ct">Recompra<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Gás, água e itens da casa</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="construcao"><span class="ci2 y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></span><span class="ct">Material de construção</span><span class="soon pv">prévia</span></button></div><div class="mlSec">Conta</div><button class="mlIt" id="mlCad"><span class="ci2 b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="ct">Meu cadastro</span></button><button class="mlIt" id="mlSup" type="button"><span class="ci2 g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8M12 17h.01"/></svg></span><span class="ct">Ajuda e suporte<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Fale com a gente</small></span></button><p class="mlNote appVer">Versão do app: <b></b></p></aside></div>
+<div id="mlScr" hidden><div class="mlBg" data-mlx></div><aside class="mlPan" role="dialog" aria-label="Menu"><div class="mlTop"><b>Price City</b><button class="mlX" data-mlx aria-label="Fechar menu">×</button></div><button class="mlPerf" id="mlPerf"><span id="mlAv"></span><span style="min-width:0"><span class="mlNm" id="mlNm"></span><small>Perfil e configurações</small></span></button><div class="mlPF"><button class="mlIt" id="mlInicio"><span class="ci2 g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span><span class="ct">Início<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Voltar para a tela Hoje</small></span></button><button class="mlIt" data-pv="cidades"><span class="ci2 o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span class="ct">Cidades no Price City<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Onde o Price City já chegou</small></span><span class="soon novo">novo</span></button><button class="mlIt" data-pv="assistente"><span class="ci2 b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="ct">Assistente<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Pergunte sobre compras e preços</small></span><span class="soon novo">novo</span></button><button class="mlIt" data-pv="receitas"><span class="ci2 o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M2 11h20M9 7c0-1 1-1.5 1-2.5M13 7c0-1 1-1.5 1-2.5"/></svg></span><span class="ct">Receitas<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Ingredientes direto no carrinho</small></span><span class="soon novo">novo</span></button><button class="mlIt" data-pv="dieta"><span class="ci2 g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-1.5-2.5-5-3-7-1-2.5 2.5-1.5 8 2 12 1.5 1.7 3 2 5 1 2 1 3.5.7 5-1 3.5-4 4.5-9.5 2-12-2-2-5.5-1.5-7 1z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg></span><span class="ct">Dieta<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Hoje, semana e compras da dieta</small></span><span class="soon novo">novo</span></button><div class="mlSec mlPrev">Em breve · veja a prévia</div><button class="mlIt" data-pv="tanquedar"><span class="ci2 r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12M7 8h4"/><path d="M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></span><span class="ct">Abastece Aí<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Preço dos postos da cidade</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="saude"><span class="ci2 k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/><path d="M8.5 12h2l1-2 1.5 4 1-2h2"/></svg></span><span class="ct">Minha Saúde<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Preço de exames, consultas e remédios</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="play"><span class="ci2 g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></span><span class="ct">Dá o Play<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Passeios perto de você e quanto custam</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="aluga"><span class="ci2 b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M16 7l3 3M14 9l2 2"/></svg></span><span class="ct">Aluga Aí<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Ferramentas, festa, temporada e mais</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="trocou"><span class="ci2 o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span><span class="ct">Cresceu / Trocou<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Venda e troca de roupas, calçados e brinquedos</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="recompra"><span class="ci2 r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5.5C10 9 11 10 12 11c.5-2.5 0-5.5 0-8z"/></svg></span><span class="ct">Recompra<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Gás, água e itens da casa</small></span><span class="soon pv">prévia</span></button><button class="mlIt" data-pv="construcao"><span class="ci2 y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></span><span class="ct">Material de construção</span><span class="soon pv">prévia</span></button></div><div class="mlSec">Conta</div><button class="mlIt" id="mlCad"><span class="ci2 b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="ct">Meu cadastro</span></button><button class="mlIt" id="mlSup" type="button"><span class="ci2 g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8M12 17h.01"/></svg></span><span class="ct">Ajuda e suporte<small style="display:block;font-size:12px;color:var(--mut);font-weight:400">Fale com a gente</small></span></button><p class="mlNote appVer">Versão do app: <b></b></p></aside></div>
 <main>
 <script>try{if(document.documentElement.classList.contains("embx"))document.body.classList.add("emb")}catch(e){}</script><div id="atuAv" style="position:sticky;top:0;z-index:50;margin:8px 0;padding:12px 14px;border-radius:14px;background:#16a34a;color:#fff;font-weight:700;display:none;gap:10px;align-items:center;justify-content:space-between"><span>Tem uma versão nova do Price City.</span><button class="btn sm" id="atuOk" style="background:#fff;color:#166534">Atualizar agora</button></div>
 <div id="rascBox" class="comAv" style="display:none"></div><div id="cidSem" class="comAv" style="display:none"></div><div id="cidFalta" class="comAv" style="display:none"><b>Falta a sua cidade no cadastro</b><p>Escolha o estado e a cidade para ver os preços de onde você mora e aparecer em Cidades no Price City.</p><button class="btn sm" id="cidFaltaOk">Escolher minha cidade</button></div>
@@ -461,6 +461,7 @@ header>div:first-child{min-width:0}
     <h2 id="hjOla" style="margin-bottom:0">Olá!</h2><p class="pmeta" id="hjData" style="margin:2px 0 12px"></p>
     <div id="hjGasto"></div>
   </div>
+  <div class="paper" id="hjDieta" hidden></div>
   <div class="paper"><h2>Avisos</h2><div id="hjAv"></div></div>
   <div class="paper"><h2>Sua lista</h2><div id="hjLista"></div></div>
   <div class="paper" hidden><h2>Pode estar acabando</h2><div id="hjDesp"></div></div>
@@ -885,7 +886,7 @@ body.priv .fv{filter:blur(8px)}
 .ondeNotas{margin-top:10px}.ondeNotas summary{font-size:13px;color:var(--mut);cursor:pointer}
 .rcAcesso{display:flex;align-items:center;gap:12px;width:100%;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0;color:inherit}
 .rcOk{display:block;color:var(--down);font-size:12.5px;font-weight:700}.rcQq{color:var(--mut);font-size:13px;font-weight:400}.rcTemTx{font-size:12px;color:var(--down);font-weight:700}.soon.novo{background:var(--downS);color:#fff}
-body.semPrevias #mlScr [data-pv]:not([data-pv=receitas]):not([data-pv=cidades]),body.semPrevias #mlScr .mlPrev{display:none!important}
+body.semPrevias #mlScr [data-pv]:not([data-pv=receitas]):not([data-pv=cidades]):not([data-pv=dieta]),body.semPrevias #mlScr .mlPrev{display:none!important}
 body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}body.semPrevias.temPvLib #mlScr .mlPrev{display:block!important}#mlScr [data-pv].pvOff{display:none!important}
 .dpFotos{display:flex;gap:8px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}.dpFotos img,.dpFotoV{flex:none;width:220px;height:150px;object-fit:cover;border-radius:14px;background:var(--line)}.dpFotos .fdTh{width:110px;height:84px}.dpFotos .fdTh img{width:100%;height:100%}.dpVer{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--downS);border-radius:999px;padding:2px 8px;vertical-align:middle}.dpCi{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;font-weight:700}.dpCal{margin-top:10px;padding:12px;border-radius:12px;background:light-dark(#f6f7f5,#12402f)}.dpCalH{display:flex;justify-content:space-between;align-items:baseline}.dpCalN{display:flex;align-items:center;justify-content:space-between;margin:6px 0}.dpCalN button{min-width:44px;min-height:40px;border:0;background:none;font-size:24px;color:var(--ink)}.dpCalN button:disabled{opacity:.25}.dpCalG{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.dpCalG i{font-style:normal;font-size:11px;color:var(--mut);font-weight:700}.dpDia2{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:40px;border-radius:10px;font-size:14px;font-weight:700;border:0;padding:0;color:var(--ink)}.dpDia2 small{font-size:10px;line-height:1;font-weight:800}.dpDia2.liv{background:light-dark(#dcfce7,#1f6b45)}.dpDia2.par{background:light-dark(#fef3c7,#6a5316)}.dpDia2.lot{background:light-dark(#fee2e2,#5e2723);color:light-dark(#b91c1c,#ffc9c4);text-decoration:line-through}.dpDia2.pas{color:var(--mut);opacity:.45}.dpDia2.sel{outline:3px solid var(--o);outline-offset:-2px}.dpLeg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12px;color:var(--mut)}.dpLeg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px}.dpLeg i.liv{background:light-dark(#dcfce7,#1f6b45)}.dpLeg i.par{background:light-dark(#fef3c7,#6a5316)}.dpLeg i.lot{background:light-dark(#fee2e2,#5e2723)}.dpCalEd{margin-top:10px}.dpCalSel{margin-top:10px;padding:10px;border-radius:10px;background:var(--paper)}.dpCalBt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.dpCalBt>*{width:100%;margin:0}.dpTot b{white-space:nowrap}.dpCard>.pvBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dpCard>.pvBtns>*{width:100%;margin:0}.dpDia .pvBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dpDia .pvBtns>*{width:100%;margin:0}.dpLin{margin:8px 0 4px;font-size:14px}.dpStar{color:#f59e0b;letter-spacing:1px}.dpComo{margin-top:10px;padding:10px 12px;border-radius:12px;background:light-dark(#ecfdf5,#1d5a41);display:flex;flex-direction:column;gap:2px;font-size:14px}.dpComo.ruim{background:light-dark(#fef3c7,#5a4714)}.dpComo span{font-size:12px;color:var(--mut)}.dpBen{margin-top:10px;padding:10px 12px;border-radius:12px;border:2px dashed var(--down);display:flex;flex-direction:column;gap:2px;font-size:14px}.dpBen span{font-size:12px;color:var(--mut)}.dpBen.tranc{opacity:.75}.dpEv{margin-top:10px;font-size:14px}.dpEv div{display:flex;gap:8px;padding:4px 0}.dpEv span{font-weight:800;color:var(--ot);min-width:44px}.dpAval,.dpDia,.dpRev,.dpCond{margin-top:10px;padding:12px;border-radius:12px;background:light-dark(#f6f7f5,#12402f)}.dpAval textarea{width:100%;margin-top:8px}.dpStars{display:flex;gap:4px;margin-top:6px}.dpStars button{font-size:30px;line-height:1;background:none;border:0;color:light-dark(#d1d5db,#5f8a78);padding:2px;min-width:40px;min-height:40px}.dpStars button.on{color:#f59e0b}.dpCond>div,.dpDiaIt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.dpCond .pvChip,.dpDiaIt .pvChip{border:0;cursor:pointer;min-height:34px}.dpDiaIt .pvChip.on{background:var(--downS);color:#fff}.dpDiaL{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.dpDiaL small{display:block;color:var(--mut);font-size:12px;text-align:right}.dpDiaL span:first-child small{text-align:left;display:inline}.dpRev>div{padding:8px 0;border-top:1px solid var(--line);font-size:14px}.dpRev p{margin:2px 0 0}.lnk{background:none;border:0;color:var(--rt);font-size:12px;padding:4px 0;text-decoration:underline}
 .dpEnd{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:14px;font-weight:600;color:var(--mut);text-decoration:none;line-height:1.35}.dpEnd svg{flex:none;width:18px;height:18px;margin-top:1px}.dpEnd span{text-decoration:none}
@@ -919,6 +920,53 @@ body.semPrevias #mlScr [data-pv].pvLib.pvLib.pvLib.pvLib{display:flex!important}
 .split>div{border-top:1.5px dashed var(--line);padding-top:8px}
 .split b{display:block;font-size:22px}.split span{font-size:12px;color:var(--mut)}
 #segArea{margin:6px 0 0}
+/* ---- Dieta (d2) ---- */
+.d2Tabs{margin:10px 0 0;gap:4px;flex-wrap:wrap;overflow:visible}.d2Tabs button{flex:1 1 auto;padding:0 6px;font-size:13.5px}.d2Wrap{flex-wrap:wrap;overflow:visible}
+.d2Ref.ok{border-color:var(--g)}.d2Ref.prox{border-color:var(--o);box-shadow:0 0 0 3px color-mix(in srgb,var(--o) 22%,transparent)}
+.d2RefH{display:flex;align-items:center;gap:10px}.d2RefH h3{margin:0;font-size:16.5px;line-height:1.25;overflow-wrap:anywhere}
+.d2Hr{flex:none;font-weight:800;font-size:14px;min-width:54px;padding:6px 6px;border-radius:10px;background:var(--bg);text-align:center}
+.d2Comi{flex:none;min-height:44px;min-width:82px;padding:0 12px;border-radius:999px;border:2px solid var(--g);background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:15px;white-space:nowrap}
+.d2Comi[aria-pressed=true]{background:var(--g);color:#fff}
+.d2Px{background:var(--o)!important;color:#fff!important}.d2Ok{background:color-mix(in srgb,var(--g) 20%,transparent)!important;color:var(--ink)!important}
+.d2Its{list-style:none;margin:10px 0 0;padding:0}
+.d2Its li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1.5px solid var(--line);font-size:15px;line-height:1.35}.d2Its li:first-child{border-top:0}
+.d2ItT{flex:1;min-width:0;overflow-wrap:anywhere}.d2ItT small{display:block;color:var(--mut);font-size:12.5px}.d2ItT .stag{display:block;width:fit-content}
+.d2Abre{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;padding:0;color:var(--ink);font:inherit;text-align:left}.d2Abre i{flex:none;font-style:normal;color:var(--mut)}.d2AbT{flex:1;min-width:0}.d2AbT b{display:block;font-size:16.5px;line-height:1.25;overflow-wrap:anywhere}.d2AbT small{display:block;font-size:13px;line-height:1.35;color:var(--mut);margin-top:2px}.d2Hj{display:flex;align-items:center;gap:10px}.d2Ex .d2Hj{margin-top:12px}.d2Hj b{display:block;font-size:16px;line-height:1.3}.d2Hj .pmeta,.d2Hj .pvMeta{display:block}.d2CstV{font-size:32px;font-weight:900;line-height:1.15;margin:2px 0}.d2Cst p{margin:0}.d2Cst .btn{margin-top:10px}.d2Dia{flex:none;min-height:44px}.d2Up{flex-direction:column}.d2Up>*{width:100%}.d2Wrap button{white-space:normal;text-align:left;line-height:1.25}
+.d2Tr{max-width:44%;overflow-wrap:anywhere;flex:none;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:4px 10px;font:inherit;font-size:13px;font-weight:800;min-height:44px;min-width:64px;text-align:center;line-height:1.2}
+.d2Tr small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+.d2Obs{margin-top:8px}
+.d2Bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;margin-top:12px}
+.d2Bar{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.d2BarT{width:100%;max-width:34px;height:104px;border-radius:10px;background:var(--line);overflow:hidden;display:flex;align-items:flex-end}
+.d2BarT i{display:block;width:100%;background:var(--g);border-radius:8px 8px 0 0;min-height:0}
+.d2Bar b{font-size:11.5px;white-space:nowrap}.d2Bar span{font-size:12px;color:var(--mut);font-weight:700}
+.d2Bar.fut{opacity:.45}.d2Bar.hj span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.d2Big{display:flex;gap:8px;margin-top:12px}.d2Big>div{flex:1;background:var(--bg);border-radius:14px;padding:10px 12px;min-width:0}.d2Big b{display:block;font-size:22px}.d2Big span{display:block;font-size:12.5px;color:var(--mut);line-height:1.3}
+.d2Graf{width:100%;height:auto;display:block;margin-top:12px}
+.d2Gp{fill:none;stroke:var(--g);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.d2Gc{fill:var(--paper);stroke:var(--g);stroke-width:2}
+.d2Gl{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}.d2Gt{font-size:10px;fill:var(--mut);font-family:inherit}
+.d2Row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.d2Row2>div{flex:1 1 130px;min-width:0}
+.d2It{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1.5px solid var(--line)}.d2It.tem{opacity:.5}.d2It.tem b{text-decoration:line-through}
+.d2ItN{flex:1;min-width:0}.d2ItN>b{display:block;font-size:15px;overflow-wrap:anywhere}
+.d2Q{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}.d2Q .pvMeta{font-weight:400}
+.d2Pr{display:block;font-size:13px;color:var(--mut);margin-top:2px;overflow-wrap:anywhere}.d2Pr b{color:var(--down)}
+.d2Nt{display:block;font-size:12px;color:var(--mut);font-style:italic;line-height:1.35}
+.d2Avi{background:var(--warn);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.4;margin:8px 0;display:grid;gap:4px}
+.d2Wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.d2Wd button{min-width:0;min-height:42px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:0 2px}.d2Wd button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+details.d2EdG>summary,details.d2EdR>summary,details.d2Pl>summary{cursor:pointer;padding:6px 0;line-height:1.35}
+details.d2EdG>summary .pvMeta,details.d2EdR>summary .pvMeta,details.d2Pl>summary .pvMeta{display:block;padding-left:18px}
+.d2EdR{border-top:1.5px solid var(--line);margin-top:10px;padding-top:4px}
+.d2EdO{background:var(--bg);border-radius:14px;padding:10px;margin-top:10px}
+.d2EdOt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px;font-size:14px}
+.d2EdI{border-top:1px dashed var(--line);padding:6px 0 8px}.d2EdI:first-of-type{border-top:0}
+.d2EdL{display:flex;gap:6px;margin-top:6px}.d2EdL input{min-width:0;flex:1}
+.d2EdO .d2Qn{flex:0 0 74px!important;width:74px!important;min-width:0}
+.d2EdA{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-left:8px;border-left:3px solid var(--line)}
+.d2EdA span{font-size:12px;font-weight:800;color:var(--mut);flex:0 0 22px}.d2EdA .d2An{flex:1 1 calc(100% - 30px);min-width:0}.d2EdA .d2Un{flex:1 1 60px;min-width:0}
+.d2X{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;line-height:1;padding:0}
+.d2Lk{margin-top:8px;font-size:13.5px;min-height:32px}
+.d2Del{color:var(--up)!important;border-color:var(--up)!important;background:transparent!important;box-shadow:none!important}
+.d2Pl{margin-top:8px;border-top:1.5px solid var(--line);padding-top:2px}.d2PlO{display:block!important;margin-top:2px}
 </style>
 <section id="tab-fload" class="tab" hidden><div class="paper empty" role="status" style="text-align:center;padding:28px 16px"><span class="ldSpin" aria-hidden="true"></span>Carregando as suas finanças…</div></section>
 <section id="tab-gate" class="tab" hidden>
@@ -2584,6 +2632,7 @@ const PRIV=[
  "<b>Cadastro:</b> nome, e-mail, WhatsApp e cidade ficam guardados na sua conta, e só a equipe que cuida do painel do Price City vê, para dar suporte. Na tela Cidades aparece só quantas pessoas usam o app em cada cidade, sem nenhum nome. Você muda quando quiser em Perfil › Meu cadastro.",
  "<b>Lista de perfis:</b> o primeiro nome do seu cadastro e os nomes dos seus perfis são vistos só pela equipe que cuida do painel do app. Compras, renda, cartão, fotos e PIN continuam só na sua conta.",
  "<b>Restrições de saúde e dieta:</b> as restrições alimentares que você marcar (por exemplo, glúten ou lactose) são dados de saúde. O app só guarda depois que você autoriza, numa pergunta separada. Ficam só no seu perfil, servem só para os avisos nos produtos, não vão para a comunidade e você apaga quando quiser em Perfil.",
+ "<b>Dieta:</b> a dieta que você enviar, o que você marcar como comido e o peso que anotar são dados de saúde. Ficam só no perfil aberto, não vão para a comunidade nem para o ranking, e você apaga quando quiser em Dieta › Minha dieta. Se você enviar o arquivo, o conteúdo vai para a inteligência artificial Gemini, do Google, só depois de uma autorização separada, para separar as refeições. No PDF com texto, o app apaga antes nome, CPF, e-mail e telefone, mas algum dado pode escapar; em foto ou PDF escaneado isso não é possível; o arquivo não fica guardado. O Price City não substitui o seu nutricionista.",
  "<b>Idade:</b> o Price City é para quem tem 18 anos ou mais. No cadastro, a pessoa declara isso.",
  "<b>Metas e preferências:</b> suas metas de economia, o tema, o ocultar valores e as outras preferências ficam no seu perfil, para não se perderem se o celular limpar a memória.",
  "<b>Ranking e Retrato do mês:</b> o ranking da cidade mostra a sua posição e o seu nível; os outros perfis aparecem como anônimos, sem nome. O Retrato do mês só sai do app se você mesmo compartilhar a imagem, e ele mostra só economia, cupons e ranking: nenhum valor de gasto, renda ou cartão.",
@@ -5067,6 +5116,22 @@ function loj4Ler(X,d,o){const O=Object.prototype,a=new Set(Object.getOwnProperty
 // programas de leitura que vêm de outro site: o navegador só aceita se o arquivo for exatamente o conferido
 function loj4Sri(sc,u){if(!/^https:/.test(u))return;const M=[[/xlsx[@/]0\.18\.5\/.*xlsx\.full\.min\.js$/,"vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw"],[/(pdf\.js\/|pdfjs-dist@)3\.11\.174\/.*pdf\.min\.js$/,"/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e"],[/jsqr@1\.4\.0\/dist\/jsQR\.js$/,"b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx"],[/@zxing\/library@0\.23\.0\/umd\/index\.min\.js$/,"0ASr5PEWAMtTnWsn0PzKmioHVDA4+QqFiJr94io/0DCrGP6E1gRAmbO6O8y5WZW9"]];for(const[r,h]of M)if(r.test(u)){sc.integrity="sha384-"+h;sc.crossOrigin="anonymous";return}}
 
+// ---- dieta: conferências extras (loj4) ----
+// carne e frango já prontos na dieta viram peso cru na compra. Fator = peso pronto / peso cru.
+// Fonte: UNIFAL-MG, Manual de per capita para a alimentação escolar (PNAE, 2023): filé de frango 0,72; carne bovina 0,77. Porco e peixe ficam sem conversão (sem número na fonte).
+function loj4Carne(n,k){if(!/\b(cozid|grelhad|assad|refogad|desfiad|frit|pront|chapead|moqueca|ensopad)/.test(k)||/\bcru[as]?\b/.test(k))return null;if(/suin|porco|lombo|pernil/.test(k))return null;const f=n==="Peito de frango"||n==="Carne, frango ou peixe"?.72:n==="Carne magra"?.77:0;if(!f||(n==="Carne, frango ou peixe"&&/^(?!.*(carne|frango)).*peixe/.test(k)))return null;return{f,nota:`${n==="Peito de frango"?"Frango":"Carne"} em peso cru: a dieta pede já pronto, e depois do preparo sobram cerca de ${Math.round(f*100)}% do peso (tabela da UNIFAL-MG para a merenda escolar, 2023).${n==="Carne, frango ou peixe"?" Na conta entra peito de frango. Troque pela carne que você preferir.":""}`}}
+// compara os mercados só pelos itens que os dois têm. O primeiro é o que tem mais itens; no empate, o que ganha mais comparações.
+function loj4Cesta(P){if(!P.length)return;const par=(x,y)=>{let a=0,b=0,n=0;x.p.forEach((e,i)=>{const z=y.p[i];if(e&&z){a+=e.c.v;b+=z.c.v;n++}});return{n,aqui:a,la:b}},mx=P[0].cov,T=P.filter(q=>q.cov===mx),v=q=>T.reduce((s,z)=>{if(z===q)return s;const c=par(q,z);return s+(c.n&&c.aqui<c.la-.004?1:c.n&&c.aqui>c.la+.004?-1:0)},0),nt=new Map(T.map(q=>[q,v(q)])),b=T.slice().sort((x,y)=>nt.get(y)-nt.get(x)||x.tot-y.tot)[0];for(const q of P)q.cm=q===b?null:par(q,b);const r=q=>q===b?-1:q.cm.n&&q.cm.la>0?q.cm.aqui/q.cm.la:9;P.sort((x,y)=>(y===b)-(x===b)||y.cov-x.cov||r(x)-r(y))}
+function loj4CestaTx(P,i){const b=P[0],q=P[i],o=P.slice(1);if(i===0){if(!o.length)return"";if(o.every(x=>x.cm&&x.cm.n===x.cov&&x.cm.la<=x.cm.aqui+.004))return'<br><span class="pvChip">melhor mercado para a cesta</span>';return b.cov>o[0].cov?'<br><span class="pvChip">tem mais itens da dieta</span>':""}
+  const c=q.cm;return`<br><span class="pvMeta">${!c||!c.n?`Nenhum item em comum com ${esc(b.m.nome)}: não dá para comparar.`:`${c.n===1?"No único item":"Nos "+c.n+" itens"} que os dois têm: <b>${brl(c.aqui)}</b> aqui e <b>${brl(c.la)}</b> no ${esc(b.m.nome)}.`}</span>`}
+// tira o nome da pessoa que vem solto no começo do arquivo, e nascimento e endereço, antes da leitura pela IA
+function loj4SemNome(t){t=String(t||"");const P="[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]+",N=P+"(?:[ \\t]+(?:d[aeo]s?[ \\t]+|e[ \\t]+|D[AEO]S?[ \\t]+)?"+P+"){1,5}",STOP=/plano|\bperu\b|\bpeito\b|integral|assad|grelhad|cozid|refogad|desfiad|desnatad|natural|light|\bzero\b|salada|\bmolho|\bfile\b|azeite|castanha|sanduiche|vitamina|mingau|omelete|panqueca|alimentar|dieta|cardapio|cafe|almoco|jantar|lanche|ceia|manha|tarde|noite|refeic|opcao|opcoes|substitu|segunda|terca|quarta|quinta|sexta|sabado|domingo|semana|nutri|clinica|consult|hospital|instituto|academia|grupo|proteina|carboidrato|gordura|cerea|fruta|legume|verdura|\bovos?\b|leite|\bpao\b|agua|suco|\bcha\b|orientac|observac|recomendac|total|objetivo|hipertrofia|emagrec|treino|colacao|desjejum|suplement|receita|lista|compras|unidade|grama|colher|fatia|porcao|rua |avenida|bairro|cidade|mato grosso|brasil|programa|acompanhamento|avaliacao|versao|pagina|bom dia|boa tarde/,L=t.split("\n"),nomes=new Set();
+  const pode=(x,i)=>{const k=diet2K(x);if(STOP.test(k)||diet2Cat(x))return false;const viz=diet2K((L[i]||"")+" "+(L[i+1]||""));return!/nutricion|\bcrn\b|\bdra?\b/.test(viz)};
+  let vistos=0;for(let i=0;i<L.length&&vistos<15;i++){const l=L[i].trim();if(!l)continue;vistos++;let m;if((m=l.match(new RegExp("^("+N+")$")))||(m=l.match(new RegExp("^("+N+")\\s*(?:[-–—|·:,]|\\()\\s*(?:[Pp]lano|PLANO|[Dd]ieta|DIETA|[Cc]ard|CARD|[Ii]dade|IDADE|\\d)")))||(m=l.match(new RegExp("(?:[Pp]lano(?: [Aa]limentar)?|PLANO(?: ALIMENTAR)?|[Dd]ieta|DIETA|[Cc]ard[aá]pio)\\s*[-–—|·:]\\s*("+N+")")))){if(pode(m[1],i))nomes.add(m[1])}
+    if((m=l.match(new RegExp("(?:^|\\s)(?:[Ss]r\\(a\\)\\.?|[Ss]ra?\\.|[Dd]ona|[Oo]l[aá],?|[Oo]i,?|[Pp]rezad[oa](?:\\(a\\))?,?|[Qq]uerid[oa],?)\\s+("+P+"(?:[ \\t]+(?:d[aeo]s?[ \\t]+)?"+P+"){0,5})")))&&!STOP.test(diet2K(m[1])))nomes.add(m[1])}
+  const lit=x=>x.trim().split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("\\s+");for(const n of[...nomes].sort((a,b)=>b.length-a.length)){const w=n.trim().split(/\s+/);t=t.replace(new RegExp("(^|[^A-Za-zÀ-ÿ])"+lit(n)+"(?![A-Za-zÀ-ÿ])","gi"),"$1[nome]");if(w.length>1&&w[0].length>2){t=t.replace(new RegExp("(^|[^A-Za-zÀ-ÿ])"+lit(w[0]+" "+w[w.length-1])+"(?![A-Za-zÀ-ÿ])","gi"),"$1[nome]");if(!STOP.test(diet2K(w[0]))&&!diet2Cat(w[0]))t=t.replace(new RegExp("(^|[^A-Za-zÀ-ÿ])"+lit(w[0])+"(?![A-Za-zÀ-ÿ])","g"),"$1[nome]")}}
+  return t.replace(/((?:data de )?nasc(?:imento|\.)?|d\.?n\.?)(\s*[:\-]?\s*)\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}/gi,"$1$2[data]").replace(/^(\s*(?:endere[cç]o|resid[eê]ncia)\s*:\s*)[^\n]+/gim,"$1[endereço]")}
+
 // ---------- SUPORTE (WhatsApp, pedido dentro do app e respostas) ----------
 // o pedido vai em sugestoes/<conta> (só a própria conta e o dono do app leem), com sup:1; a resposta vem em cadastros/<conta>.resp; o número fica em folhetos/_suporte
 const SUPAS={uso:"Não consigo usar uma parte do app",cupom:"Cupom ou preço errado",conta:"Minha conta, PIN ou meus dados",loja:"Meu estabelecimento",outro:"Outro assunto"},SUPK="priceCity.suporte";
@@ -5381,7 +5446,7 @@ function proxVenc(){const t=new Date(today()+"T12:00:00"),dm=(y,m)=>new Date(y,m
   for(const lf of ultFaturas()){const dia=+lf.vencimento.slice(8);let d=em(t.getFullYear(),t.getMonth(),dia);if(d<t)d=em(t.getFullYear(),t.getMonth()+1,dia);const dias=Math.round((d-t)/864e5);
     if(!best||dias<best.dias)best={dias,data:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),banco:lf.banco}}
   return best}
-function renderHoje(){if(!$("#tab-hoje"))return;const p=perfAtual(),h=new Date().getHours(),sau=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
+function renderHoje(){if(!$("#tab-hoje"))return;try{hjDieta()}catch(e){}const p=perfAtual(),h=new Date().getHours(),sau=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
   $("#hjOla").textContent=`${sau}${p.nome&&p.nome!=="Principal"?", "+p.nome:""}!`;$("#hjData").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
   // quanto pode gastar
   const t=$("#hjGasto");if(FINLD()){t.innerHTML=`<p class="pmeta" style="margin:0" role="status">${LDHTML("Carregando as suas finanças…")}</p>`}else if(!okFin()){t.innerHTML=`<p class="pmeta" style="margin:0">Cadastre renda e cartão para ver quanto ainda pode gastar no mês.</p><button class="btn sm" data-go="resumo" style="margin-top:8px">Começar</button>`}
@@ -5568,7 +5633,7 @@ $("#pinFid").addEventListener("click",async()=>{if(!perfAlvo)return;$("#pinErr")
 $("#perfGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;setTimeout(()=>{try{const v=fidPode&&perfAlvo&&perfAlvo.id===b.dataset.pf&&fidTem(perfAlvo.id)&&!$("#pinForm").hidden;const f=$("#pinFid");f.hidden=!v;if(v){f.textContent="Entrar com "+FIDNOME;f.click()}}catch(er){}},0)});
 setInterval(()=>{try{if(!$("#cfgScr").hidden)fidAtualiza()}catch(e){}},1500);
 // ---------- PAINEL DO DESENVOLVEDOR ----------
-const APPV="2026.12.30.2048";
+const APPV="2026.12.30.2101";
 $("#devForgot").addEventListener("click",async()=>{$("#devErr").textContent="";if(typeof window.economoConfirmarConta==="function"){const r=await window.economoConfirmarConta();if(r!==true){if(r)$("#devErr").textContent=r;return}}$("#devForm").dataset.novo="1";$("#devPinL").textContent="Crie o PIN novo do desenvolvedor (4 a 6 números)";$("#devPin").value="";$("#devPin").focus()});
 const NOVIDADES=[["11/12","Entrada separada: pessoa física ou estabelecimento, cada um com seus perfis e PIN"],["11/12","Área do estabelecimento: painel, produtos, promoções, folheto com fotos e loja"],["11/12","Tela Hoje, onde comprar mais barato, preços da comunidade, despensa, avisos de preço, trocas e retrato do mês"],["11/12","Vale-alimentação, extrato da conta corrente com cruzamento, cidade da compra"],["11/12","Renda, fatura, reserva de emergência, perfis com PIN, pedido de entrega pelo WhatsApp"]];
 let devOk=false,devUsers=[];
@@ -5815,7 +5880,7 @@ function sauAutoriza(){if(demo||sauOk())return Promise.resolve(true);if(sauIndo)
 async function sauTemDieta(){if(typeof diet2Grava!=="function"||!on())return false;try{const s=await db.collection(PL("dieta")).get();return s.docs.length>0}catch(e){return false}}
 async function sauApaga(){const quem=uid+"|"+pid;let ok=true;
   if(typeof diet2Grava==="function"&&on()){try{const s=await db.collection(PL("dieta")).get();for(const d of s.docs){if(quem!==uid+"|"+pid)return false;if(!(await diet2Grava(d.id,null)))ok=false}const ch=D2.chave;diet2Zera();D2.chave=ch;D2.carregou=true}catch(e){ok=false}}
-  if(!ok||quem!==uid+"|"+pid)return false;const p=P();p.restr=[];p.dieta=[];delete p.saudeOk;savePref();try{renderCfg();renderAll()}catch(e){}return true}
+  if(!ok||quem!==uid+"|"+pid)return false;const p=P();p.restr=[];p.dieta=[];delete p.saudeOk;delete p.dietaIA;savePref();try{renderCfg();renderAll()}catch(e){}return true}
 // quem já tinha dado de saúde guardado é perguntado uma vez. Dizer "não" não apaga nada sem confirmar.
 let sauT=null;
 function sauAgenda(){clearInterval(sauT);if(demo||!on())return;const quem=uid+"|"+pid;let n=0;sauT=setInterval(async()=>{if(quem!==uid+"|"+pid||demo||++n>600){clearInterval(sauT);return}
@@ -6764,7 +6829,7 @@ function pvFarmacia(){const F=PV.farm,m=F.busca[F.sel],ord=m.f.map((f,i)=>({...f
  <div class="pvCard"><h3>Sua privacidade</h3><div class="pvRow" style="border:0"><div class="pvN"><b>Compartilhar preços dos meus cupons de farmácia</b><span class="pvMeta">Só o preço e a farmácia, sem o seu nome. Fica desligado até você escolher.</span></div><button class="tg" role="switch" id="pvComp" aria-checked="${F.comp}" aria-label="Compartilhar preços da farmácia"></button></div>
  <p class="pvNote">Remédio é dado de saúde. Por isso ele não entra no compartilhamento automático com a comunidade, como acontece com o mercado.</p></div>`}
 const PVT={recompra:["Recompra",pvRecompra],construcao:["Material de construção",pvConstrucao],farmacia:["Farmácia",pvFarmacia]};
-function pvRender(){if(toqAtivo){toqAdia("pv",pvRender);return}const t=PVT[pvAtual];if(!t)return;$("#pvTit").textContent=t[0];{const rc=pvAtual==="receitas"&&!!RC.sel;$("#pvMenu").hidden=!rc;$("#pvBack").setAttribute("aria-label",rc?"Voltar para todas as receitas":"Voltar");document.querySelector("#pvScr .pvTop").classList.toggle("fixo",rc)}const real=pvAtual==="receitas"||pvAtual==="feed"||pvAtual==="cidades"||pvAtual==="assistente",semTag=real||pvAtual==="play"||pvAtual==="aluga"||pvAtual==="tanquedar";document.querySelector("#pvScr .pvTag").hidden=semTag;$("#pvBody").innerHTML=(real&&pvAtual!=="cidades"?"":pvCidSel())+t[1]()}
+function pvRender(){if(toqAtivo){toqAdia("pv",pvRender);return}const t=PVT[pvAtual];if(!t)return;$("#pvTit").textContent=t[0];{const rc=pvAtual==="receitas"&&!!RC.sel;$("#pvMenu").hidden=!rc;$("#pvBack").setAttribute("aria-label",rc?"Voltar para todas as receitas":"Voltar");document.querySelector("#pvScr .pvTop").classList.toggle("fixo",rc)}const real=pvAtual==="receitas"||pvAtual==="feed"||pvAtual==="cidades"||pvAtual==="assistente"||pvAtual==="dieta",semTag=real||pvAtual==="play"||pvAtual==="aluga"||pvAtual==="tanquedar";document.querySelector("#pvScr .pvTag").hidden=semTag;$("#pvBody").innerHTML=(real&&pvAtual!=="cidades"?"":pvCidSel())+t[1]()}
 function abrirPv(k){if(!pvPode(k))return;try{pvConta(k)}catch(e){}pvAtual=k;{const p=cidSepara(cidadeDoPerfil()),f=p.nome?cidAcha(p.nome,p.uf):null;if(f){pvCid=f.nome;pvUf=f.uf}}pvRender();$("#pvScr").hidden=false;$("#pvScr").scrollTop=0;document.body.classList.add("lock")}
 function fecharPv(){$("#pvScr").hidden=true;$("#pwMsg").hidden=true;document.body.classList.remove("lock")}
 $("#pvMenu").addEventListener("click",()=>{fecharPv();pvDe="";abrirMl()});
@@ -8013,12 +8078,12 @@ function renderSugResp(){const box=$("#cfgSug");if(!box)return;let el=$("#sgResp
 
 // ---------- LIGAR E DESLIGAR FUNÇÕES (por cidade, para todos ou só para quem você liberar) ----------
 var FUNC={},FUNC_OK=false;
-var FUNCDEF={cidades:"todos",receitas:"todos",assistente:"todos"};
+var FUNCDEF={cidades:"todos",receitas:"todos",assistente:"todos",dieta:"todos"};
 function funcLista(){return[...document.querySelectorAll("#mlScr [data-pv]")].map(b=>{const t=b.querySelector(".ct");return[b.dataset.pv,t?(t.childNodes[0]&&t.childNodes[0].textContent||t.textContent).trim():b.dataset.pv]}).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i)}
 function funcModo(k){const f=FUNC[k];return(f&&f.modo)||FUNCDEF[k]||"lib"}
 function pvPode(k){if(ehDono===true)return true;const m=funcModo(k);if(m==="off")return false;if(m==="todos")return true;const prevOk=!document.body.classList.contains("semPrevias");if(prevOk)return true;if(m==="cid"){const mc=minhaCidK();return!!mc&&((FUNC[k]||{}).cids||[]).some(c=>key(normCidade(c)||c)===mc)}return false}
 var funcCarrega=async function funcCarrega(){try{const d=dbR||db;if(!d)return;const x=await d.doc("folhetos/_funcoes").get();FUNC=((x&&x.exists&&(mut(x.data())||{}).f)||{});FUNC_OK=true}catch(e){}funcAplica()}
-function funcAplica(){try{let lib=false;for(const b of document.querySelectorAll("#mlScr [data-pv]")){const k=b.dataset.pv,pode=pvPode(k);b.classList.toggle("pvOff",!pode);b.classList.toggle("pvLib",pode);if(pode&&!/^(cidades|receitas|assistente)$/.test(k))lib=true}document.body.classList.toggle("temPvLib",lib)}catch(e){}}
+function funcAplica(){try{let lib=false;for(const b of document.querySelectorAll("#mlScr [data-pv]")){const k=b.dataset.pv,pode=pvPode(k);b.classList.toggle("pvOff",!pode);b.classList.toggle("pvLib",pode);if(pode&&!/^(cidades|receitas|assistente|dieta)$/.test(k))lib=true}document.body.classList.toggle("temPvLib",lib)}catch(e){}}
 function renderFunc(){const el=$("#devFunc");if(!el)return;const L=funcLista();const MN={todos:"Ligada para todos",lib:"Só para quem você liberar",cid:"Ligada só em algumas cidades",off:"Desligada para todos"};
  el.innerHTML=`<p class="hint" style="margin:0 0 10px">Escolha quem vê cada função no menu, sem precisar de versão nova. Você sempre vê tudo. "Só para quem você liberar" usa a lista de contas liberadas em Contas.</p>`+L.map(([k,n])=>{const m=funcModo(k),cids=(FUNC[k]||{}).cids||[];return`<div class="dvr" style="display:block"><b>${esc(n)}</b><select data-fnmodo="${esc(k)}" style="margin-top:6px;width:100%">${Object.entries(MN).map(([v,t])=>`<option value="${v}" ${v===m?"selected":""}>${t}</option>`).join("")}</select>${m==="cid"?`<div style="margin-top:6px">${cids.map(c=>`<span class="tag" style="margin:2px">${esc(c)} <button class="lnk" data-fncx="${esc(k)}|${esc(c)}" aria-label="Tirar ${esc(c)}">×</button></span>`).join("")||'<span class="pmeta">Nenhuma cidade ainda.</span>'}<div class="row" style="gap:6px;margin-top:6px;align-items:end"><div style="flex:1"><label class="l">Adicionar cidade</label><input data-cityin data-fncid="${esc(k)}" placeholder="Cidade"></div><button class="btn sm" data-fnadd="${esc(k)}">Adicionar</button></div></div>`:""}</div>`}).join("");
  for(const i of el.querySelectorAll("[data-fncid]"))try{cidPicker(i)}catch(e){}}
@@ -8408,42 +8473,529 @@ document.addEventListener("click",async e=>{const t=e.target;if(!devOk)return;
   PLAY.locais=L;$("#dpDevForm").innerHTML="";dpEd=null;dpDevRender();toast("Local salvo.")}catch(er){ok.disabled=false;$("#dpErr").textContent="Não consegui salvar. Tente de novo."}});
 document.addEventListener("change",async e=>{if(e.target&&e.target.id==="dpFotoIn"&&dpEd){const fs=[...(e.target.files||[])];for(const f of fs){if((dpEd.v.fotos||[]).filter(x=>!dpEd.tirar.has(x)).length+dpEd.novasFotos.length>=4)break;try{let d=await reduzirImg(f,1000,.72);if(d.length>200000)d=await reduzirImg(f,720,.66);dpEd.novasFotos.push(d)}catch(er){}}e.target.value="";dpFotosEd()}});
 
-// ---------- PRÉVIA: DIETA (dieta de exemplo; o arquivo não é lido nem guardado) ----------
-const DT={etapa:0,per:1,tem:{},
- ref:[{r:"Café da manhã",i:["2 fatias de pão integral","2 ovos mexidos","1 banana","Café sem açúcar"]},{r:"Almoço",i:["4 colheres de arroz integral","1 concha de feijão","120 g de peito de frango","Salada de alface e tomate à vontade"]},{r:"Lanche",i:["1 iogurte natural","2 colheres de aveia"]},{r:"Jantar",i:["150 g de batata-doce","120 g de tilápia","100 g de brócolis e cenoura"]}],
- itens:[{n:"Pão integral",q:2,u:"pacotes",p:9.9,s:"Padaria"},{n:"Ovos",q:15,u:"un",p:0.9,s:"Frios e laticínios"},{n:"Banana",q:7,u:"un",p:0.8,s:"Hortifruti"},{n:"Café",q:250,u:"g",p:12.9,s:"Mercearia",pk:250},
-  {n:"Arroz integral",q:1,u:"kg",p:7.5,s:"Mercearia"},{n:"Feijão",q:1,u:"kg",p:7.9,s:"Mercearia"},{n:"Peito de frango",q:0.9,u:"kg",p:19.9,s:"Açougue e peixaria"},{n:"Alface",q:2,u:"pés",p:2.5,s:"Hortifruti"},{n:"Tomate",q:1,u:"kg",p:7.9,s:"Hortifruti"},
-  {n:"Iogurte natural",q:7,u:"potes",p:2.5,s:"Frios e laticínios"},{n:"Aveia",q:250,u:"g",p:6.9,s:"Mercearia",pk:250},{n:"Batata-doce",q:1.1,u:"kg",p:5.9,s:"Hortifruti"},{n:"Filé de tilápia",q:0.9,u:"kg",p:39.9,s:"Açougue e peixaria"},{n:"Brócolis",q:2,u:"maços",p:5.5,s:"Hortifruti"},{n:"Cenoura",q:0.5,u:"kg",p:5.9,s:"Hortifruti"}]};
-const dtIco='<path d="M12 7c-1.5-2.5-5-3-7-1-2.5 2.5-1.5 8 2 12 1.5 1.7 3 2 5 1 2 1 3.5.7 5-1 3.5-4 4.5-9.5 2-12-2-2-5.5-1.5-7 1z"/><path d="M12 7c0-2 1-3.5 3-4"/>';
-const dtPer=[[1,"1 semana"],[2,"15 dias"],[4,"1 mês"]];
-function dtQ(x){const v=x.q*DT.per;if(x.u==="kg"){const k=Math.round(v*10)/10;return k<1?Math.round(k*1000)+" g":String(k).replace(".",",")+" kg"}if(x.u==="g")return v>=1000?String(Math.round(v/100)/10).replace(".",",")+" kg":Math.round(v)+" g";return Math.ceil(v)+" "+x.u}
-function dtPreco(x){return x.pk?Math.ceil(x.q*DT.per/x.pk)*x.p:x.p*x.q*DT.per}
-function pvDieta(){
- if(DT.etapa===0)return`<p class="pvSub">Envie a dieta que o seu nutricionista passou. O app separa as refeições, monta a lista de compras da semana e mostra onde ela sai mais barata em ${pvCid}.</p>
-  <div class="pvCard dtUp"><span class="ci2 g" style="width:52px;height:52px">${pvSv(dtIco)}</span><h3 style="margin:10px 0 2px">Enviar minha dieta</h3><div class="pvMeta">Foto ou PDF do plano alimentar</div>
-   <div class="pvBtns" style="justify-content:center;flex-wrap:wrap"><label class="btn filebtn"><span>Escolher arquivo</span><input type="file" id="dtFile" accept="image/*,application/pdf"></label><button class="btn ghost" data-dtex>Ver com uma dieta de exemplo</button></div></div>
-  <div class="pvCard"><h3>Sua privacidade</h3><p class="pvNote" style="margin-top:4px">Dieta é dado de saúde. Ela fica só no seu perfil: não vai para a comunidade nem para o ranking, e você apaga quando quiser.</p></div>`;
- if(DT.etapa===1)return`<div class="pvCard" style="text-align:center;padding:28px 16px"><span class="ci2 g" style="width:52px;height:52px;margin:auto">${pvSv(dtIco)}</span><h3 style="margin:12px 0 4px">Lendo a sua dieta…</h3><div class="pvMeta">Separando refeições e quantidades</div></div>`;
- const its=DT.itens.filter(x=>!DT.tem[x.n]),base=its.reduce((a,x)=>a+dtPreco(x),0),M=RC.mercados.filter(pvAt).map(m=>({...m,tot:base*m.f})).sort((a,b)=>a.tot-b.tot),best=M[0]||{n:"",f:1};
- const sec=[...new Set(DT.itens.map(x=>x.s))];
- return`<div class="pvCard"><div class="pvH"><span class="ci2 g">${pvSv(dtIco)}</span><div style="flex:1"><h3>Minha dieta</h3><div class="pvMeta">${DT.ref.length} refeições por dia · dieta de exemplo</div></div></div>
-  <details style="margin-top:8px"><summary>Ver as refeições</summary>${DT.ref.map(r=>`<div class="dtRef"><b>${r.r}</b><span>${r.i.join(" · ")}</span></div>`).join("")}</details></div>
- <div class="pvCard"><h3>Lista de compras da dieta</h3><div class="pvSeg">${dtPer.map(([v,t])=>`<button data-dtper="${v}" aria-pressed="${DT.per===v}">${t}</button>`).join("")}</div>
-  <div class="pvMeta" style="margin-top:6px">Marque o que já tem em casa${best.n?` · preços do ${best.n}`:""}</div>
-  ${sec.map(sc=>`<div class="dtSec">${sc}</div>`+DT.itens.filter(x=>x.s===sc).map(x=>`<div class="rcIng${DT.tem[x.n]?" tem":""}"><div class="rcN">${x.n}<span class="rcQ">${dtQ(x)}</span></div><span class="rcP">${pvR(dtPreco(x)*best.f)}</span><button class="rcTem" data-dtt="${esc(x.n)}" aria-pressed="${!!DT.tem[x.n]}">${DT.tem[x.n]?"tenho ✓":"já tenho"}</button></div>`).join("")).join("")}
-  <div class="rcTot"><span>${its.length} ite${its.length===1?"m":"ns"} para comprar</span><span>${pvR(M.length?M[0].tot:base)}</span></div>
-  <div class="pvBtns"><button class="btn" data-dtadd="carrinho" ${its.length?"":"disabled"}>Pôr no carrinho</button><button class="btn ghost" data-dtadd="lista" ${its.length?"":"disabled"}>Pôr na lista de compras</button></div></div>
- ${M.length?`<div class="pvCard"><h3>Onde a dieta sai mais barata em ${pvCid}</h3><div class="pvMeta">Total para ${dtPer.find(x=>x[0]===DT.per)[1]}</div><div style="margin-top:6px">${M.map((m,i)=>`<div class="pvRow${i===0?" pvBest":""}"><div class="pvN"><b>${m.n}</b><span class="pvMeta">${pvCidLinha(m.n)}</span>${i===0?'<br><span class="pvChip">mais barato</span>':""}</div><div class="pvP">${pvR(m.tot)}<small>${pvR(m.tot/(7*DT.per))} por dia</small></div></div>`).join("")}</div>${M.length>1?`<p class="pvNote">Comprando no ${M[0].n} você economiza ${pvR(M[M.length-1].tot-M[0].tot)} em relação ao mais caro.</p>`:""}</div>`:pvVazio("mercados")}
- <p class="pvNote">O app não monta nem altera dieta: ele só lê o plano do seu nutricionista e procura os preços. Dúvidas sobre a alimentação, fale com quem acompanha você.</p>
- <div class="pvBtns"><button class="btn ghost" data-dtnovo>Enviar outra dieta</button></div>`}
-PVT.dieta=["Dieta",pvDieta];
-$("#pvScr").addEventListener("change",e=>{if(e.target.id!=="dtFile"||pvAtual!=="dieta")return;e.target.value="";DT.etapa=1;pvRender();setTimeout(()=>{if(pvAtual==="dieta"&&DT.etapa===1){DT.etapa=2;pvRender()}},1400)});
-$("#pvScr").addEventListener("click",e=>{if(pvAtual!=="dieta")return;
- if(e.target.closest("[data-dtex]")){DT.etapa=1;pvRender();setTimeout(()=>{if(pvAtual==="dieta"&&DT.etapa===1){DT.etapa=2;pvRender()}},900);return}
- if(e.target.closest("[data-dtnovo]")){DT.etapa=0;DT.tem={};pvRender();$("#pvScr").scrollTop=0;return}
- const pr=e.target.closest("[data-dtper]");if(pr){DT.per=+pr.dataset.dtper;pvRender();return}
- const t=e.target.closest("[data-dtt]");if(t){DT.tem[t.dataset.dtt]=!DT.tem[t.dataset.dtt];pvRender();return}
- const a=e.target.closest("[data-dtadd]");if(a){toast(a.dataset.dtadd==="carrinho"?"Na versão final, os itens da dieta vão para o carrinho.":"Na versão final, os itens da dieta vão para a sua lista de compras.")}});
+// D2-CONV-INICIO · contas da dieta (quantidades e unidades de compra). Funções puras: só usam key(). Testadas no node (t_dieta_conv.js).
+var D2_FPCT=20,D2_COZ=2.5,D2_CAFE=0.07,D2_FIO=5;
+function diet2Num(v){if(typeof v==="number")return isFinite(v)&&v>=0?v:null;const s=String(v==null?"":v).trim().replace(/\s+/g," ");if(!s)return null;
+ let m=s.match(/^(\d+)\s+(\d+)\/(\d+)$/);if(m&&+m[3])return +m[1]+ +m[2]/ +m[3];m=s.match(/^(\d+)\/(\d+)$/);if(m&&+m[2])return +m[1]/ +m[2];
+ if(/^meia\b|^meio\b/i.test(s))return .5;m=s.match(/\d+(?:[.,]\d+)?/);if(!m)return null;const n=parseFloat(m[0].replace(",","."));return isFinite(n)&&n>=0?n:null}
+function diet2K(s){return key(String(s==null?"":s)).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+// unidade da dieta -> tipo + gramas (ou ml) por unidade quando dá para saber
+function diet2Uni(u){const k=diet2K(u);let peso=null;const pm=k.match(/(\d+(?:[ ]\d+)?)\s*(g|gr|gramas?|ml)\b/);if(pm&&!/^(\d+\s*)?(g|gr|gramas?|ml)$/.test(k))peso=parseFloat(pm[1].replace(" ","."));
+ if(!k)return{t:""};
+ if(/^(\d+\s*)?(kg|quilos?|kilos?)\b/.test(k))return{t:"g",f:1000};
+ if(/^(\d+\s*)?(g|gr|grs|grama|gramas)\b/.test(k))return{t:"g",f:1};
+ if(/^(\d+\s*)?(ml|mililitros?)\b/.test(k))return{t:"ml",f:1};
+ if(/^(\d+\s*)?(l|lt|litros?)\b/.test(k))return{t:"ml",f:1000};
+ if(/fatia/.test(k))return{t:"fatia",peso};
+ if(/pote/.test(k))return{t:"pote",peso};
+ if(/\bfios?\b/.test(k))return{t:"fio"};
+ if(/prato/.test(k))return{t:"prato"};
+ if(/colher/.test(k))return{t:"colher",g:/cha|cafe/.test(k)?5:/sobremesa/.test(k)?10:15,peso};
+ if(/concha/.test(k))return{t:"concha",g:100};
+ if(/xicara/.test(k))return{t:"xicara",g:160,ml:240};
+ if(/copo/.test(k))return{t:"copo",g:200,ml:200};
+ if(/scoop|dosador|medida/.test(k))return{t:"scoop",g:30};
+ if(/pacote/.test(k))return{t:"pacote",peso};
+ if(/lata/.test(k))return{t:"lata",peso};
+ if(/porc/.test(k))return{t:"porcao"};
+ if(/unid|^un\b|^und\b|media|pequena|grande|inteir/.test(k))return{t:"un",peso};
+ return{t:"porcao"}}
+// catálogo: como cada alimento vira item de mercado. tipo: kg (por peso), g (gramas), ovo, pote, paof (pão de forma), paoun (pão francês), cafe, ml (azeite/óleo), leite, folha, un
+var D2CAT=[
+ [/\bovos?\b|\bclaras?\b/,{n:"Ovos",b:["Ovos","Ovo"],s:"Frios e laticínios",tp:"ovo",peso:50}],
+ [/\bwhey\b/,{n:"Whey protein",b:["Whey protein","Whey"],s:"Suplementos",tp:"g"}],
+ [/albumina/,{n:"Albumina",b:["Albumina"],s:"Suplementos",tp:"g"}],
+ [/(carne|frango|peixe).*(carne|frango|peixe)|carnes? magras?|proteina (animal|magra)/,{n:"Carne, frango ou peixe",b:["Peito de frango","File de peito de frango","Patinho","File de tilapia"],s:"Açougue e peixaria",tp:"kg",nota:"Na conta entra peito de frango (ou carne magra). Troque pela carne que você preferir."}],
+ [/frango|peito de frango|sobrecoxa|coxa/,{n:"Peito de frango",b:["Peito de frango","File de peito de frango","Frango"],s:"Açougue e peixaria",tp:"kg"}],
+ [/\batum\b/,{n:"Atum em lata",b:["Atum"],s:"Mercearia",tp:"g",peso:120}],
+ [/tilapia|salmao|\bpeixe\b|merluza|pescada/,{n:"Filé de peixe",b:["File de tilapia","Tilapia","Peixe"],s:"Açougue e peixaria",tp:"kg"}],
+ [/patinho|alcatra|coxao|carne moida|carne bovina|musculo|file mignon|lombo|\bcarne\b|suino/,{n:"Carne magra",b:["Patinho","Carne moida","Coxao mole","Alcatra"],s:"Açougue e peixaria",tp:"kg"}],
+ [/arroz/,{n:"Arroz",b:["Arroz"],s:"Mercearia",tp:"kg",coz:1}],
+ [/feijao/,{n:"Feijão",b:["Feijao carioca","Feijao"],s:"Mercearia",tp:"kg",coz:1}],
+ [/macarrao|massa (integral|de trigo)|espaguete|penne/,{n:"Macarrão",b:["Macarrao"],s:"Mercearia",tp:"kg",coz:1}],
+ [/pao.*forma|pao.*integral|forma.*integral|pao de fatia/,{n:"Pão de forma integral",b:["Pao de forma integral","Pao integral","Pao de forma"],s:"Padaria",tp:"paof"}],
+ [/pao frances|pao de sal|pao careca|\bpao\b|\bpaes\b/,{n:"Pão francês",b:["Pao frances","Pao de sal"],s:"Padaria",tp:"paoun",peso:50}],
+ [/rap ?10|tortilha|wrap|pao folha/,{n:"Rap10 integral",b:["Rap10 integral","Rap 10","Rap10","Tortilha"],s:"Padaria",tp:"un",emb:6}],
+ [/tapioca/,{n:"Goma de tapioca",b:["Goma de tapioca","Tapioca"],s:"Mercearia",tp:"g"}],
+ [/cuscuz|flocao/,{n:"Flocão de milho",b:["Flocao de milho","Flocao","Cuscuz"],s:"Mercearia",tp:"g"}],
+ [/farelo de aveia/,{n:"Farelo de aveia",b:["Farelo de aveia","Aveia"],s:"Mercearia",tp:"g"}],
+ [/granola/,{n:"Granola",b:["Granola"],s:"Mercearia",tp:"g"}],
+ [/aveia/,{n:"Aveia em flocos",b:["Aveia em flocos","Aveia"],s:"Mercearia",tp:"g"}],
+ [/castanha|nozes|amendoas|mix de/,{n:"Mix de castanhas",b:["Mix de castanhas","Castanha de caju","Castanha do para","Castanha"],s:"Mercearia",tp:"g"}],
+ [/pasta de amendoim/,{n:"Pasta de amendoim",b:["Pasta de amendoim"],s:"Mercearia",tp:"g"}],
+ [/iogurte/,{n:"Iogurte natural desnatado",b:["Iogurte natural desnatado","Iogurte desnatado","Iogurte natural","Iogurte"],s:"Frios e laticínios",tp:"pote",peso:170}],
+ [/mucarela|mussarela/,{n:"Muçarela",b:["Mucarela","Mussarela","Queijo mussarela"],s:"Frios e laticínios",tp:"kg",fatia:20}],
+ [/queijo|ricota|cottage|requeijao/,{n:"Queijo branco (minas ou ricota)",b:["Queijo minas frescal","Queijo minas","Ricota","Queijo branco"],s:"Frios e laticínios",tp:"kg",fatia:30}],
+ [/\bleite\b/,{n:"Leite desnatado",b:["Leite desnatado","Leite"],s:"Frios e laticínios",tp:"leite"}],
+ [/\bcafe\b/,{n:"Café em pó",b:["Cafe em po","Cafe"],s:"Mercearia",tp:"cafe"}],
+ [/azeite/,{n:"Azeite de oliva extra virgem",b:["Azeite de oliva extra virgem","Azeite extra virgem","Azeite"],s:"Mercearia",tp:"ml"}],
+ [/oleo/,{n:"Óleo",b:["Oleo de soja","Oleo"],s:"Mercearia",tp:"ml"}],
+ [/salada|folhas?\b|alface|rucula|agriao|couve/,{n:"Folhas para salada (alface)",b:["Alface","Rucula","Agriao"],s:"Hortifruti",tp:"folha"}],
+ [/legumes|verduras|hortalicas/,{n:"Legumes variados",b:["Legumes","Abobrinha","Cenoura","Brocolis","Chuchu"],s:"Hortifruti",tp:"kg",nota:"Na conta entra um legume comum (abobrinha, cenoura ou brócolis). Varie como a dieta pedir."}],
+ [/fruta citrica|laranja|mexerica|tangerina|ponkan/,{n:"Laranja",b:["Laranja","Mexerica","Tangerina"],s:"Hortifruti",tp:"kg",peso:180}],
+ [/banana/,{n:"Banana",b:["Banana"],s:"Hortifruti",tp:"kg",peso:100}],
+ [/mamao|papaya/,{n:"Mamão",b:["Mamao"],s:"Hortifruti",tp:"kg",peso:300}],
+ [/morango/,{n:"Morango",b:["Morango"],s:"Hortifruti",tp:"kg",peso:15}],
+ [/maca\b|macas\b/,{n:"Maçã",b:["Maca"],s:"Hortifruti",tp:"kg",peso:150}],
+ [/manga\b/,{n:"Manga",b:["Manga"],s:"Hortifruti",tp:"kg",peso:300}],
+ [/uva\b|uvas\b/,{n:"Uva",b:["Uva"],s:"Hortifruti",tp:"kg"}],
+ [/abacaxi/,{n:"Abacaxi",b:["Abacaxi"],s:"Hortifruti",tp:"kg",peso:1200}],
+ [/melancia/,{n:"Melancia",b:["Melancia"],s:"Hortifruti",tp:"kg"}],
+ [/melao/,{n:"Melão",b:["Melao"],s:"Hortifruti",tp:"kg"}],
+ [/pera\b/,{n:"Pera",b:["Pera"],s:"Hortifruti",tp:"kg",peso:160}],
+ [/kiwi/,{n:"Kiwi",b:["Kiwi"],s:"Hortifruti",tp:"kg",peso:80}],
+ [/batata doce/,{n:"Batata-doce",b:["Batata doce"],s:"Hortifruti",tp:"kg",peso:150}],
+ [/batata/,{n:"Batata",b:["Batata"],s:"Hortifruti",tp:"kg",peso:150}],
+ [/mandioca|aipim|macaxeira/,{n:"Mandioca",b:["Mandioca","Aipim"],s:"Hortifruti",tp:"kg"}],
+ [/pamonha/,{n:"Pamonha",b:["Pamonha"],s:"Padaria",tp:"un"}]];
+// palavras que mostram que o produto do mercado é outra coisa (bolo de banana, leite condensado...)
+var D2NAO=/*A14-24*//\bcoco\b|palha|\bdoce\b|codorna|peito bovin|chips|bolo|biscoito|bolacha|tempero|sabor |sorvete|doce de|empanad|nugget|refresco|suco|condensad|creme de|achocolat|capsula|salgadinho|hamburguer|salsicha|farinha|vinagre|sabonete|shampoo|racao|pascoa|chocolate|bombom/;
+// o alimento que aparece primeiro no nome manda ("Morango, abacaxi, mamão" -> morango); empate fica com a ordem do catálogo
+function diet2Cat(alimento){const k=diet2K(alimento);let best=null,bi=1e9;for(const[re,c]of D2CAT){const m=re.exec(k);if(m&&m.index<bi){bi=m.index;best=c}}return best}
+function diet2NomeBase(alimento){let s=String(alimento||"").replace(/\([^)]*\)/g," ").split(/[\/,;]| ou /i)[0].replace(/\s+/g," ").trim();if(!s)s=String(alimento||"").trim();return s?s[0].toUpperCase()+s.slice(1,60):""}
+// uma linha da dieta -> {n, b, s, tp, g (gramas), ml, u (unidades), nota}
+var D2GL=/glute[nm]|celiac/,D2LC=/lactose|deslact|lac ?free|zero ?lac\b|\bz ?lac\b/,D2VG=/vegetal|vegan|plant based/;
+// se a dieta pede sem glúten, sem lactose ou vegetal, só aceita produto que diga isso no nome
+function d2Restr(k){return(D2GL.test(k)?"g":"")+(D2LC.test(k)?"l":"")+(D2VG.test(k)?"v":"")}
+function d2RestrOk(pede,k){k=" "+k+" ";const neg=/\b(sem|zero|isento|livre|s|free|nao|0)\b|deslact|\bz ?lac\b|zero ?lac/.test(k)&&!/\b(com|contem)( \w+)? (gluten|lactose)/.test(k);return[...pede].every(c=>c==="g"?D2GL.test(k)&&neg:c==="l"?D2LC.test(k)&&neg:D2VG.test(k))}
+function d2EspBusca(nome){const k=diet2K(nome),p=d2Restr(k),w=k.replace(/\b(sem|zero|isento|livre|de|s|free|0|gluten|glutem|lactose|deslactosad[oa]|lacfree|lac)\b/g," ").replace(/\s+/g," ").trim(),b=[nome.trim().slice(0,60)];if(w&&/[gl]/.test(p)){const t=(p.includes("g")?" gluten":"")+(p.includes("l")?" lactose":""),q=[w,w.split(" ")[0]];for(const x of q)b.push(x+" zero"+t,x+" sem"+t)}return[...new Set(b)]}
+var D2ESP=/glute[nm]|celiac|lactose|deslact|lac ?free|zero ?lac\b|pao de (queijo|batata|milho|mel)|leite em po|creme de arroz|suco|vitamina de|low ?carb|proteic|descafeinad|vegetal|vegan|codorna|couve flor|salada de frutas?|creme de leite|doce de leite|(leite|bebida|farinha|biscoito|bolacha|macarrao) (de )?(coco|amendoas?|aveia|soja|arroz|castanha)|(carne|proteina|leite|iogurte|queijo)[a-z ]* de soja/;
+function diet2Conv(it){const q=diet2Num(it&&it.qtd),U=diet2Uni(it&&it.unidade),nome=String((it&&it.alimento)||""),esp=D2ESP.test(diet2K(nome)),c=esp?null:diet2Cat(nome);
+ let qq=q;if(qq==null){const m=String((it&&it.unidade)||"").match(/^\s*(\d+(?:[.,]\d+)?)\s*(g|gr|gramas?|ml|kg|l|litros?)\b/i);qq=m&&(U.t==="g"||U.t==="ml")?parseFloat(m[1].replace(",",".")):1}
+ const nb=esp?nome.trim().slice(0,60):diet2NomeBase(nome),cat=c||{n:nb,b:esp?d2EspBusca(nome):[nb],s:"",tp:"",gen:1};
+ const kN=diet2K(nome),cozido=cat.coz&&!/\bcru\b/.test(kN);
+ const out={n:cat.n,b:cat.b,s:cat.s||"Mercearia",tp:cat.tp,g:0,ml:0,u:0,nota:cat.nota||"",gen:!!cat.gen};
+ // tudo vira massa (g), volume (ml) ou unidades
+ let g=null,ml=null,un=null;
+ if(U.t==="g")g=qq*U.f;else if(U.t==="ml")ml=qq*U.f;
+ else if(U.t==="un"||U.t==="pacote"||U.t==="lata"){un=qq;if(U.peso)g=qq*U.peso;else if(cat.peso)g=qq*cat.peso}
+ else if(U.t==="fatia"){un=qq;g=qq*(U.peso||cat.fatia||(cat.tp==="paof"?25:20))}
+ else if(U.t==="pote"){un=qq;g=qq*(U.peso||cat.peso||170)}
+ else if(U.t==="fio"){ml=qq*D2_FIO}
+ else if(U.t==="prato"){un=qq;g=qq*40}
+ else if(U.t==="colher"){g=qq*U.g;if(cat.tp==="ml"||cat.tp==="leite"||cat.tp==="cafe")ml=qq*(U.g===15?13:U.g)}
+ else if(U.t==="concha"||U.t==="scoop"){g=qq*U.g}
+ else if(U.t==="xicara"||U.t==="copo"){g=qq*U.g;ml=qq*U.ml}
+ else{un=qq}
+ const tp=cat.tp||(U.t==="g"?"kg":U.t==="pote"?"pote":ml!=null?"leite":un!=null&&(U.t==="un"||U.t==="pacote"||U.t==="lata")?"un":g!=null?"kg":"porcao");out.tp=tp;
+ if(!cat.tp&&U.t!=="g"&&U.t!=="ml"&&U.t!=="un"&&U.t!==""&&tp==="kg")out.nota="Medida caseira convertida em peso (aproximado).";
+ if(tp==="ovo"){out.u=un!=null&&(U.t==="un"||U.t==="")?un:(g!=null?g/(cat.peso||50):qq)}
+ else if(tp==="pote"){out.u=U.t==="pote"?qq:(g!=null?g/(cat.peso||170):qq)}
+ else if(tp==="paof"){out.u=U.t==="fatia"?qq:(g!=null?g/25:qq);out.g=out.u*25}
+ else if(tp==="paoun"){out.u=un!=null?un:(g!=null?g/(cat.peso||50):qq);out.g=(g!=null?g:out.u*(U.peso||cat.peso||50))}
+ else if(tp==="cafe"){const v=ml!=null?ml:(g!=null&&U.t!=="g"?g:null);if(v!=null){out.ml=v;out.g=v*D2_CAFE}else out.g=g!=null?g:qq*7}
+ else if(tp==="ml"){out.ml=ml!=null?ml:(g!=null?g:qq*13)}
+ else if(tp==="leite"){out.ml=ml!=null?ml:(g!=null?g:qq*200)}
+ else if(tp==="folha"){out.u=U.t==="prato"?qq/4:(g!=null&&U.t==="g"?g/250:(un!=null?un:qq/4))}
+ else if(tp==="un"){out.u=un!=null?un:(g!=null&&cat.peso?g/cat.peso:qq);if(g!=null)out.g=g}
+ else if(tp==="porcao"){out.u=qq}
+ else{// kg e g
+  let gg=g!=null?g:(ml!=null?ml:(un!=null&&cat.peso?un*cat.peso:null));if(gg==null){out.tp="porcao";out.u=qq;return out}
+  if(cozido){gg=gg/D2_COZ;out.nota=(cat.n==="Arroz"?"Arroz":cat.n==="Feijão"?"Feijão":"Massa")+" cru: a dieta pede cozido; cozido rende cerca de 2,5 vezes o peso cru."}else{const c4=loj4Carne(cat.n,kN);if(c4){gg=gg/c4.f;out.nota=c4.nota}}
+  out.g=gg}
+ return out}
+// soma as linhas iguais e diz quanto comprar
+function diet2Soma(linhas){const M=new Map();for(const x of linhas){if(!x||!x.n)continue;const k=diet2K(x.n)+"|"+x.tp;const o=M.get(k)||{n:x.n,b:x.b,s:x.s,tp:x.tp,g:0,ml:0,u:0,notas:[],gen:x.gen};o.g+=x.g||0;o.ml+=x.ml||0;o.u+=x.u||0;if(x.nota&&!o.notas.includes(x.nota))o.notas.push(x.nota);M.set(k,o)}
+ return[...M.values()].map(o=>({...o,...diet2Compra(o)}))}
+var D2fmt=(v,d)=>(+v||0).toLocaleString("pt-BR",{maximumFractionDigits:d==null?1:d});
+function diet2Peso(g){if(g>=1000){const kg=Math.ceil(g/100)/10;return D2fmt(kg)+" kg"}const r=g<100?Math.max(10,Math.ceil(g/10)*10):Math.ceil(g/50)*50;return r>=1000?"1 kg":r+" g"}
+// quantidade de compra + o que vai para o cálculo de preço (need)
+function diet2Compra(o){const tp=o.tp;
+ if(tp==="ovo"){const n=Math.max(1,Math.ceil(o.u-1e-9)),dz=Math.ceil(n/12);return{qtx:`${n} ovos`,comp:`${pl(dz,"dúzia","dúzias")} (${dz*12} ovos)`,need:{un:n,g:n*50,amb:1},lst:`${n} un`}}
+ if(tp==="pote"){const n=Math.max(1,Math.ceil(o.u-1e-9));return{qtx:pl(n,"pote","potes"),comp:"",need:{un:n,g:n*170},lst:pl(n,"pote","potes")}}
+ if(tp==="paof"){const f=Math.max(1,Math.ceil(o.u-1e-9)),pc=Math.ceil(f/D2_FPCT);return{qtx:pl(pc,"pacote","pacotes"),comp:`${f} fatias (pacote com cerca de ${D2_FPCT})`,need:{un:pc,g:f*25},lst:pl(pc,"pacote","pacotes")}}
+ if(tp==="paoun"){const n=Math.max(1,Math.ceil(o.u-1e-9)),g=o.g||n*50;return{qtx:pl(n,"pão","pães"),comp:`cerca de ${diet2Peso(g)}`,need:{un:n,g},lst:`${n} un`}}
+ if(tp==="cafe"){const g=o.g;return{qtx:`${diet2Peso(g)} de pó`,comp:o.ml?`para ${D2fmt(o.ml/1000,1)} L de café (cerca de 7 g por 100 ml)`:"",need:{g},lst:diet2Peso(g)}}
+ if(tp==="ml"){const ml=Math.max(10,Math.ceil(o.ml/10)*10);return{qtx:ml>=1000?D2fmt(ml/1000)+" L":ml+" ml",comp:o.notas.length?"":"cerca de 5 ml por fio",need:{ml},lst:ml>=1000?D2fmt(ml/1000)+" L":ml+" ml"}}
+ if(tp==="leite"){const l=Math.ceil(o.ml/100)/10;return{qtx:l<1?Math.ceil(o.ml/50)*50+" ml":D2fmt(l)+" L",comp:"",need:{ml:o.ml},lst:l<1?Math.ceil(o.ml/50)*50+" ml":D2fmt(l)+" L"}}
+ if(tp==="folha"){const n=Math.max(1,Math.ceil(o.u-1e-9));return{qtx:pl(n,"pé ou maço","pés ou maços"),comp:"1 pé de alface rende cerca de 4 pratos de sobremesa",need:{un:n,g:n*250},lst:pl(n,"pé","pés")}}
+ if(tp==="un"){const n=Math.max(1,Math.ceil(o.u-1e-9)),em=(D2CAT.find(c=>c[1].n===o.n)||[0,{}])[1].emb;return{qtx:pl(n,"unidade","unidades"),comp:em?`cerca de ${pl(Math.ceil(n/em),"pacote","pacotes")} com ${em}`:"",need:{un:n,emb:em||0,g:o.g||0},lst:`${n} un`}}
+ if(tp==="porcao"){const n=Math.max(1,Math.ceil(o.u-1e-9));return{qtx:pl(n,"porção","porções"),comp:"medida da dieta: confira na hora da compra",need:{un:n},lst:pl(n,"porção","porções")}}
+ const g=o.g;return{qtx:diet2Peso(g),comp:"",need:{g},lst:diet2Peso(g)}}
+// tamanho da embalagem do produto do mercado
+function diet2Emb(e){const cu=String(e&&e.contUn||"").toLowerCase(),ct=+(e&&e.cont)||0;
+ if(ct>0&&cu){if(cu==="kg")return{d:"g",t:ct*1000};if(cu==="g")return{d:"g",t:ct};if(cu==="l")return{d:"ml",t:ct*1000};if(cu==="ml")return{d:"ml",t:ct};if(cu==="un")return{d:"un",t:ct}}
+ const k=diet2K(e&&e.nome);if(/\bduzia\b|\bdz\b/.test(k))return{d:"un",t:12};
+ let m=k.match(/(\d+(?: \d+)?)\s*(kg|g|gr|ml|l|lt|un|unid|unidades)\b/)||k.match(/(\d+(?: \d+)?)(kg|g|gr|ml|l|lt|un)\b/);if(m){const v=parseFloat(m[1].replace(" ","."));if(v>0){const u=m[2];if(u==="kg")return{d:"g",t:v*1000};if(u==="g"||u==="gr")return{d:"g",t:v};if(u==="l"||u==="lt")return{d:"ml",t:v*1000};if(u==="ml")return{d:"ml",t:v};return{d:"un",t:v}}}
+ return null}
+// custo de comprar "need" com o produto "e" (preço por kg ou por embalagem)
+function diet2Custo(e,need){const p=+e.preco;if(!(p>0)||!need)return null;
+ if(/^kg$/i.test(e.un||"")){const g=need.g||need.ml||0;if(g>0)return{v:p*g/1000,emb:0,aprox:!need.g&&!!need.ml};return null}
+ const E=diet2Emb(e);
+ if(E){let q=need[E.d];if(!(q>0)&&E.d==="g"&&need.ml>0)q=need.ml;if(!(q>0)&&E.d==="ml"&&need.g>0)q=need.g;
+  if(q>0){const n=Math.max(1,Math.ceil(q/E.t-1e-9));return{v:n*p,emb:n,aprox:false}}
+  if(need.un>0){const n=need.emb>1?Math.ceil(need.un/need.emb-1e-9):Math.ceil(need.un-1e-9);return{v:n*p,emb:n,aprox:true}}return null}
+ if(need.amb&&p>3)return null;
+ if(need.un>0){const n=need.emb>1?Math.ceil(need.un/need.emb-1e-9):Math.ceil(need.un-1e-9);return{v:n*p,emb:n,aprox:need.emb>1||!!need.amb}}
+ const q=need.g||need.ml||0;if(q>0){const n=Math.max(1,Math.ceil(q/1000-1e-9));return{v:n*p,emb:n,aprox:true}}return null}
+// procura o produto no mercado: primeiro nome da busca que existir; entre os parecidos, o que sai mais barato
+function diet2Acha(lista,busca,need){for(const t of busca||[]){const T=diet2K(t).split(" ").filter(w=>w.length>1);if(!T.length)continue;const nT=D2NAO.test(diet2K(t)),pR=d2Restr(diet2K(busca[0]));let best=null;
+  for(const e of lista||[]){const E=diet2K(e.nome).split(" ").filter(w=>w.length>1);if(!E.length)continue;const A=new Set(T),B=new Set(E);let i=0;for(const w of A)if(B.has(w))i++;if(i/Math.min(A.size,B.size)<.75||i/A.size<.5)continue;
+   if(E.slice(0,2).indexOf(T[0])<0)continue;if(!nT&&D2NAO.test(" "+diet2K(e.nome)+" "))continue;if(pR&&!d2RestrOk(pR,diet2K(e.nome)))continue;const c=diet2Custo(e,need);if(!c)continue;if(!best||c.v<best.c.v)best={e,c}}
+  if(best)return best}return null}
+// D2-CONV-FIM
+// ---------- DIETA (de verdade): a dieta do nutricionista no perfil, o dia de hoje, a semana e as compras ----------
+// Fica só no perfil aberto, em PL("dieta"): "plano" (a dieta), "plano_ant" (cópia da dieta anterior), "pesos" e "d_AAAA-MM-DD" (o que a pessoa marcou no dia).
+// A IA só recebe o arquivo da dieta (PDF com nome, e-mail, telefone e CPF apagados antes). Nada vai para a comunidade.
+var D2ICO='<path d="M12 7c-1.5-2.5-5-3-7-1-2.5 2.5-1.5 8 2 12 1.5 1.7 3 2 5 1 2 1 3.5.7 5-1 3.5-4 4.5-9.5 2-12-2-2-5.5-1.5-7 1z"/><path d="M12 7c0-2 1-3.5 3-4"/>';
+var D2WD=["","Seg","Ter","Qua","Qui","Sex","Sáb","Dom"],D2WDF=["","Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],D2LS="minhasCompras.dieta";
+var D2SECS=["Hortifruti","Açougue e peixaria","Frios e laticínios","Padaria","Mercearia","Suplementos"];
+var D2={chave:"",pedindo:false,carregou:false,erroCarga:"",plano:null,ant:null,diario:{},pesos:[],aba:"hoje",modo:"",rasc:null,rascOrig:"",avisos:[],edErr:"",status:"",erro:"",vez:0,per:7,tem:{},pesoRasc:"",pesoD:"",pesoErr:"",pdelArm:"",apagar:0,cancArm:0,salvando:false,abertos:{},lsAdd:{},pref:{op:{},alt:{}},ontem:false,abRef:{},cx:{}};
+function diet2Zera(){Object.assign(D2,{carregou:false,erroCarga:"",plano:null,ant:null,diario:{},pesos:[],aba:"hoje",modo:"",rasc:null,rascOrig:"",avisos:[],edErr:"",status:"",erro:"",tem:{},pesoRasc:"",pesoD:"",pesoErr:"",pdelArm:"",apagar:0,cancArm:0,salvando:false,abertos:{},lsAdd:{},pref:{op:{},alt:{}},ontem:false,abRef:{},cx:{}});D2.vez++}
+function diet2Id(p){return p+Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,5)}
+function diet2Txt(v,n){return String(v==null?"":v).replace(/[\u0000-\u001f\u007f]+/g," ").replace(/\s+/g," ").trim().slice(0,n)}
+function diet2Hora(v){const s=String(v==null?"":v).trim();const m=s.match(/^(\d{1,2})\s*(?:[:hH.]\s*(\d{2})?)?/);if(!m)return"";const h=+m[1],mi=+(m[2]||0);if(h>23||mi>59)return"";return String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0")}
+function diet2Data(v){const s=String(v||"").trim();let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[0];m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);if(m){const a=m[3].length===2?"20"+m[3]:m[3];return a+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0")}return""}
+function diet2DiasDe(nome){const k=" "+diet2K(nome)+" ",S=new Set(),O=["seg","ter","qua","qui","sex","sab","dom"];
+ if(/todos os dias|diariamente|todo dia|qualquer dia/.test(k))return[1,2,3,4,5,6,7];
+ if(/fim de semana|final de semana|fins de semana|\bfds\b/.test(k)){S.add(6);S.add(7)}
+ if(/dias? uteis|durante a semana/.test(k))[1,2,3,4,5].forEach(d=>S.add(d));
+ const r=k.match(/\b(seg|ter|qua|qui|sex|sab|dom)[a-z]*(?: feira)?\s+(?:a|ate)\s+(seg|ter|qua|qui|sex|sab|dom)/);if(r){const a=O.indexOf(r[1])+1,b=O.indexOf(r[2])+1;for(let d=a,i=0;i<7;d=d%7+1,i++){S.add(d);if(d===b)break}}
+ [[1,/\bseg(unda)?\b/],[2,/\bter(ca)?\b/],[3,/\bqua(rta)?\b/],[4,/\bqui(nta)?\b/],[5,/\bsex(ta)?\b/],[6,/\bsab(ado)?\b/],[7,/\bdom(ingo)?\b/]].forEach(([d,re])=>{if(re.test(k))S.add(d)});
+ return[...S].sort((a,b)=>a-b)}
+function diet2DiasTxt(ds){ds=ds||[];if(ds.length===7)return"todos os dias";if(!ds.length)return"nenhum dia marcado";if(ds.join()==="1,2,3,4,5")return"segunda a sexta";if(ds.join()==="6,7")return"fim de semana";return ds.map(d=>D2WD[d]).join(", ")}
+function diet2ParseTxt(s){s=String(s||"").trim();let m=s.match(/^(.*?)\(\s*([^():]*(?:\([^)]*\))?[^():]*)\s*:\s*([\d.,\/ ]+)\)\s*$/);if(m)return{alimento:m[1].trim(),unidade:m[2].trim(),qtd:m[3]};
+ m=s.match(/^(.*?)\(\s*(\d+(?:[.,]\d+)?)\s*([^)]+)\)\s*$/);if(m)return{alimento:m[1].trim(),qtd:m[2],unidade:m[3].trim()};return{alimento:s}}
+function diet2Item(x,alt){if(typeof x==="string")x=diet2ParseTxt(x);if(!x||typeof x!=="object")return null;
+ const alimento=diet2Txt(x.alimento||x.nome||x.item,80);if(!alimento)return null;
+ let qtd=diet2Num(x.qtd!=null?x.qtd:x.quantidade);if(qtd!=null&&qtd>100000)qtd=null;
+ const o={alimento,qtd:qtd==null?null:Math.round(qtd*1000)/1000,unidade:diet2Txt(x.unidade||x.medida,30).toLowerCase()};
+ if(!alt){const g=diet2Txt(x.grupo,40);o.grupo=/^[-–—.\s]*$/.test(g)?"":g;o.obs=diet2Txt(x.obs,160);o.alternativas=(Array.isArray(x.alternativas)?x.alternativas:[]).map(a=>diet2Item(a,true)).filter(Boolean).slice(0,6)}
+ return o}
+// confere e arruma o que a leitura (ou a pessoa) mandou. Devolve {plano, avisos} ou dá um erro com mensagem simples
+function diet2Norm(raw,opt){opt=opt||{};const av=[];let r=raw;if(typeof r==="string"){try{r=JSON.parse(r)}catch(e){r=null}}
+ if(Array.isArray(r))r={dias:r};if(r&&r.plano&&typeof r.plano==="object"&&!Array.isArray(r.dias))r={...r,...r.plano};
+ if(!r||typeof r!=="object")throw new Error("A leitura não trouxe uma dieta. Tente o PDF ou outra foto, ou digite a dieta.");
+ if(r.erro&&!Array.isArray(r.dias))throw new Error("Este arquivo não parece um plano alimentar. Envie o PDF ou a foto da dieta que o seu nutricionista passou.");
+ const dias=Array.isArray(r.dias)?r.dias:Array.isArray(r.grupos)?r.grupos:Array.isArray(r.refeicoes)?[{nome:"Todos os dias",diasSemana:[1,2,3,4,5,6,7],refeicoes:r.refeicoes}]:[];
+ const ids=new Set(),uid1=(v,p)=>{let id=diet2Txt(v,14).replace(/[^\w-]/g,"");if(!id||ids.has(id))id=diet2Id(p);while(ids.has(id))id=diet2Id(p);ids.add(id);return id};
+ const out=[],cort4=[];let semQ=0;
+ for(const d of dias.slice(0,7)){if(!d||typeof d!=="object")continue;const nome=diet2Txt(d.nome,60);
+  let ds=(Array.isArray(d.diasSemana)?d.diasSemana:[]).map(x=>Math.round(+x)).filter(x=>x>=1&&x<=7);if(!ds.length&&(opt.inferir||!Array.isArray(d.diasSemana)))ds=diet2DiasDe(nome);ds=[...new Set(ds)].sort((a,b)=>a-b);
+  const refs=[];
+  for(const f of(Array.isArray(d.refeicoes)?d.refeicoes:[]).slice(0,12)){if(!f||typeof f!=="object")continue;
+   let ops=Array.isArray(f.opcoes)?f.opcoes:[];if(!ops.length&&Array.isArray(f.itens))ops=[{itens:f.itens}];
+   const opcoes=[];for(const o of ops.slice(0,6)){const its=(Array.isArray(o)?o:Array.isArray(o&&o.itens)?o.itens:[]).filter((x,i4,a4)=>{if(i4>=25)cort4.push((typeof x==="string"?x:(x&&(x.alimento||x.nome||x.item)))||"item");return i4<25}).map(x=>diet2Item(x)).filter(Boolean);if(its.length)opcoes.push({nome:opcoes.length?"Substituição "+opcoes.length:"Principal",itens:its})}
+   if(!opcoes.length)continue;
+   for(const o of opcoes)for(const it of o.itens)if(it.qtd==null)semQ++;
+   refs.push({id:uid1(f.id,"r"),hora:diet2Hora(f.hora),nome:diet2Txt(f.nome,60)||"Refeição "+(refs.length+1),obs:diet2Txt(f.obs,400),opcoes})}
+  if(!refs.length)continue;
+  const ord=refs.map((x,i)=>[x,i]);ord.sort((a,b)=>(a[0].hora||"99")===(b[0].hora||"99")?a[1]-b[1]:(a[0].hora||"99").localeCompare(b[0].hora||"99"));
+  out.push({id:uid1(d.id,"g"),nome:nome||(ds.length===7?"Todos os dias":ds.length?ds.map(x=>D2WD[x]).join(" "):"Dieta "+(out.length+1)),diasSemana:ds,refeicoes:ord.map(x=>x[0])})}
+ if(!out.length)throw new Error("Não encontrei refeições com alimentos. Confira se é o plano alimentar ou digite as refeições.");
+ if(out.length===1&&!out[0].diasSemana.length)out[0].diasSemana=[1,2,3,4,5,6,7];
+ const dono={};for(const g of out)g.diasSemana=g.diasSemana.filter(d=>{if(dono[d]){av.push(`${D2WDF[d]} aparecia em dois grupos; ficou em "${dono[d]}".`);return false}dono[d]=g.nome;return true});
+ const sem=[1,2,3,4,5,6,7].filter(d=>!dono[d]);if(sem.length)av.push(`Sem dieta marcada para ${sem.map(d=>D2WDF[d].toLowerCase()).join(", ")}. Se a dieta vale nesses dias, marque nos grupos abaixo.`);
+ if(cort4.length)av.push(`Cabem 25 alimentos por refeição. ${pl(cort4.length,"alimento ficou","alimentos ficaram")} de fora: ${cort4.slice(0,8).map(x=>diet2Txt(x,40)).join(", ")}${cort4.length>8?" e outros":""}. Se fizerem falta, ponha em outra refeição.`);
+  if(semQ)av.push(`${pl(semQ,"alimento ficou","alimentos ficaram")} sem quantidade. Confira e preencha.`);
+ const prof=diet2Txt(String(r.profissional||"").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"").replace(/\(?\d[\d\s().-]{6,}\d/g,""),80);
+ return{plano:{v:1,profissional:prof,data:diet2Data(r.data),dias:out},avisos:av}}
+// LGPD: além do que o app já apaga (CPF, e-mail, telefone), tira o nome do paciente que vem no cabeçalho da dieta
+function diet2Pre(t){t=loj4SemNome(t);const N="[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]+(?:\\s+(?:d[aeo]s?\\s+)?[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]+){0,5}",L=String(t||"").split("\n");
+ for(let i=0;i<L.length;i++){L[i]=L[i].replace(new RegExp("((?:[Pp]lano [Aa]limentar|PLANO ALIMENTAR|[Dd]ieta|[Cc]ard[aá]pio)\\s+(?:para|de|do|da|PARA|DE)\\s+)"+N,"g"),"$1[nome]").replace(/\b(Paciente|PACIENTE|Nome|NOME|Cliente|CLIENTE)(\s*:\s*)[^\n|]{2,60}/g,"$1$2[nome]");
+  if(/^\s*(plano alimentar|dieta|card[aá]pio)\s*$/i.test(L[i])&&L[i+1]&&new RegExp("^\\s*"+N+"\\s*$").test(L[i+1])&&/\s/.test(L[i+1].trim()))L[i+1]="[nome do paciente]"}
+ return L.join("\n").replace(/(?:\+?55\s*)?\(?\b\d{2}\)?[ \t]*(?:9[ \t]*)?\d{4}[ \t.\-]+\d{4}\b/g,"[telefone]")}
+var D2PROMPT=`Você lê planos alimentares (dietas) brasileiros feitos por nutricionistas. Responda SÓ com JSON, sem nenhum texto fora dele, neste formato:
+{"profissional":"nome do nutricionista","data":"AAAA-MM-DD","dias":[{"nome":"Seg Ter Qui Sex","diasSemana":[1,2,4,5],"refeicoes":[{"hora":"06:20","nome":"Café da manhã","opcoes":[{"itens":[{"alimento":"Pão de forma integral","qtd":3,"unidade":"fatia","grupo":"Cereais e derivados","obs":"","alternativas":[{"alimento":"Pão francês","qtd":1.5,"unidade":"unidade (50g)"}]}]}],"obs":""}]}]}
+Regras:
+1. "dias": um grupo para cada parte do plano que vale em dias diferentes (ex.: "Seg Ter Qui Sex", "Qua", "Fim de semana"). "diasSemana": 1=segunda, 2=terça, 3=quarta, 4=quinta, 5=sexta, 6=sábado, 7=domingo. "Fim de semana" = [6,7]. Se o plano não fala de dias, use um grupo só, com [1,2,3,4,5,6,7]. Se o grupo tem subtítulo (ex.: "Carboidrato moderado"), ponha no nome: "Qua (Carboidrato moderado)".
+2. Cada refeição: "hora" em HH:MM (ou "" se não houver) e "nome" como está no plano (Café da manhã, Pré-treino, Almoço, Lanche da tarde, Jantar, Ceia...). Duas refeições com o mesmo nome em horários diferentes continuam separadas.
+3. "opcoes": a primeira é o cardápio principal da refeição; cada "Substituição 1", "Substituição 2"... é mais uma opção, na ordem, com os itens dela.
+4. Cada item: "alimento" como está no plano (pode encurtar descrições longas sem mudar o sentido); "qtd" é número com ponto decimal (1,5 vira 1.5); "unidade" é a medida em minúsculas (grama, mililitro, fatia, unidade, unidade (50g), unidade média, pote, colher de sopa, concha, prato de sobremesa, fio...). Exemplos: "(Grama: 80)" = qtd 80 e unidade "grama"; "(2 fios)" = qtd 2 e unidade "fio"; "(200ml)" = qtd 200 e unidade "mililitro".
+5. "OU" separa trocas do mesmo item: o primeiro alimento é o item e os outros vão em "alternativas", cada um com alimento, qtd e unidade. "+" junta alimentos que vão juntos: o segundo vira outro item da mesma opção, com a quantidade dele.
+6. "grupo" é o grupo alimentar escrito ao lado do item (ex.: "Cereais e derivados", "Aves e ovos"); se tiver "-" ou nada, use "". Anotação curta junto do item (ex.: "-> 1 fatia") vai no "obs" do item.
+7. "obs" da refeição: o texto "Obs:" daquela refeição, inteiro.
+8. "profissional": só o nome do nutricionista que assina. "data": a data do plano em AAAA-MM-DD, ou "".
+9. NÃO inclua nome, e-mail, telefone, CPF, endereço ou outro dado do paciente. Não invente alimentos nem quantidades: o que não estiver escrito fica com qtd null e unidade "".
+10. Ignore cabeçalhos, rodapés, avisos legais e textos repetidos em cada página.
+Se o documento não for um plano alimentar, responda {"erro":"nao_e_dieta"}.`;
+// ---- guardar e ler (só do perfil aberto) ----
+function diet2Aplica(docs){docs=docs||{};let p=null,a=null;try{p=docs.plano?{...diet2Norm(docs.plano).plano,...diet2Meta(docs.plano)}:null}catch(e){p=null}try{a=docs.plano_ant?{...diet2Norm(docs.plano_ant).plano,...diet2Meta(docs.plano_ant)}:null}catch(e){a=null}
+ D2.plano=p;D2.ant=a;D2.pref=d2Pref(docs.pref);D2.cx={};if(p&&d2Ver()==null&&!demo)d2Diz("1");const dd={};for(const[k,v]of Object.entries(docs))if(/^d_\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==="object")dd[k.slice(2)]={d:k.slice(2),g:v.g||"",tot:+v.tot||0,ok:v.ok!=null&&isFinite(+v.ok)?+v.ok:null,comi:v.comi&&typeof v.comi==="object"?v.comi:{},opc:v.opc&&typeof v.opc==="object"?v.opc:{},tr:v.tr&&typeof v.tr==="object"?v.tr:{}};
+ D2.diario=dd;D2.pesos=((docs.pesos&&Array.isArray(docs.pesos.lista))?docs.pesos.lista:[]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&+x.kg>0).map(x=>({d:x.d,kg:+x.kg})).sort((a,b)=>a.d.localeCompare(b.d))}
+function diet2Meta(p){const o={};for(const k of["origem","salvoEm","inicio","atualizado","guardadoEm"])if(p&&p[k])o[k]=String(p[k]).slice(0,30);return o}
+async function diet2Carregar(forca){const ch=uid+"|"+pid+"|"+(demo?1:0);if(D2.chave!==ch){diet2Zera();D2.chave=ch;D2.pedindo=false}if(D2.pedindo)return;if(D2.carregou&&!forca)return;
+ if(!on()){let L=null;if(!demo){L=lsGet(D2LS,null)}diet2Aplica(L&&L.docs);D2.carregou=true;D2.erroCarga="";return}
+ D2.pedindo=true;D2.erroCarga="";const cam=PL("dieta");
+ const ler=async()=>{const x=await db.collection(cam).get();const o={};for(const d of(x&&x.docs)||[])o[d.id]=mut(d.data());return o};
+ try{const docs=await lerRapido(null,ler,v=>{if(D2.chave===ch){diet2Aplica(v);D2.erroCarga="";D2.carregou=true;if(pvAtual==="dieta"&&!$("#pvScr").hidden&&!D2.modo)pvRender()}},8000);if(D2.chave===ch)diet2Aplica(docs)}
+ catch(e){if(D2.chave===ch)D2.erroCarga="Não consegui abrir a sua dieta agora. Confira a internet e toque em Tentar de novo."}
+ if(D2.chave===ch){D2.pedindo=false;D2.carregou=true;hjDieta()}if(pvAtual==="dieta"&&!$("#pvScr").hidden&&!D2.modo)pvRender()}
+async function diet2Grava(id,v){if(on()){const p=PL("dieta")+"/"+id;const fila=!!window.__ecoDB;let t;try{const g=v===null?db.doc(p).delete():db.doc(p).set(JSON.parse(JSON.stringify(v)));Promise.resolve(g).catch(()=>{});return await Promise.race([Promise.resolve(g).then(()=>true),new Promise(r=>{t=setTimeout(()=>r(fila),fila?(navigator.onLine===false?900:5000):15000)})])}catch(e){return false}finally{clearTimeout(t)}}
+ if(demo)return true;try{const L=lsGet(D2LS,null)||{};L.docs=L.docs&&typeof L.docs==="object"?L.docs:{};if(v===null)delete L.docs[id];else L.docs[id]=JSON.parse(JSON.stringify(v));lsSet(D2LS,L);return true}catch(e){return false}}
+// ---- o dia ----
+function diet2Wd(d){return new Date(d+"T12:00:00").getDay()||7}
+function diet2SemanaDe(d){return addDays(d,-(diet2Wd(d)-1))}
+function diet2Dia(d){return D2.diario[d]||{d,g:"",tot:0,comi:{},opc:{},tr:{}}}
+function diet2Grupo(d){const P=D2.plano;if(!P)return null;const x=D2.diario[d];if(x&&x.g){const g=P.dias.find(z=>z.id===x.g);if(g)return g}const wd=diet2Wd(d);return P.dias.find(g=>g.diasSemana.includes(wd))||null}
+function diet2Ades(d){const g=diet2Grupo(d);if(!g)return null;const x=diet2Dia(d),tot=g.refeicoes.length,ok=g.refeicoes.filter(r=>x.comi[r.id]!=null).length;return{tot,ok,p:tot?ok/tot:0}}
+function diet2Inicio(){const P=D2.plano;return(P&&(P.inicio||P.salvoEm))||today()}
+// dia que já passou: usa o que ficou guardado naquele dia (a dieta pode ter mudado depois)
+function diet2AdesHist(d){if(d>today()||d<diet2Inicio())return null;if(d===today())return diet2Ades(d);const x=D2.diario[d];if(x&&x.tot>0){const n=x.ok!=null?+x.ok:Object.keys(x.comi).length;return{tot:x.tot,ok:Math.min(x.tot,n),p:Math.min(1,n/x.tot)}}const g=diet2Grupo(d);return g?{tot:g.refeicoes.length,ok:0,p:0}:null}
+function diet2Seguidos(){let d=today(),n=0;const a=diet2AdesHist(d);if(!a||a.p<.8)d=addDays(d,-1);for(let i=0;i<400;i++){if(d<diet2Inicio())break;const z=diet2AdesHist(d);if(z){if(z.p<.8)break;n++}d=addDays(d,-1)}return n}
+function diet2Agora(){const n=new Date();return n.getHours()*60+n.getMinutes()}
+function diet2Min(h){const m=String(h||"").match(/^(\d{2}):(\d{2})$/);return m?+m[1]*60+ +m[2]:null}
+function diet2Proxima(g,x){const a=diet2Agora();const r=g.refeicoes.find(r=>x.comi[r.id]==null&&diet2Min(r.hora)!=null&&diet2Min(r.hora)>=a-60);return r?r.id:null}
+function diet2QtdTxt(q,u){u=String(u||"").trim().toLowerCase();const n=q==null?"":D2fmt(q,2);if(!u)return n?n+" ×":"";const k=diet2K(u);let uu=u;
+ if(/^(grama|gramas|g|gr|grs)$/.test(k))uu="g";else if(/^(mililitro|mililitros|ml)$/.test(k))uu="ml";
+ else if(q!=null&&q>1){const w=uu.split(" "),f=w[0],P={colher:"colheres",unidade:"unidades",pao:"pães",mao:"mãos",file:"filés"};w[0]=P[diet2K(f)]||(/[aeiouáéêíóú]$/i.test(f)?f+"s":f);uu=w.join(" ")}
+ return n?n+" "+uu:uu}
+async function diet2DiaGrava(d,x,antes,g){if(g){x.g=g.id;x.tot=g.refeicoes.length;x.ok=g.refeicoes.filter(r=>x.comi[r.id]!=null).length}const ch=D2.chave;D2.diario[d]=x;diet2Pinta();const ok=await diet2Grava("d_"+d,x);if(!ok&&D2.chave===ch){if(antes)D2.diario[d]=antes;else delete D2.diario[d];diet2Pinta();toast("Não consegui salvar agora. Confira a internet e tente de novo.")}}
+// o que foi marcado em outra parte da dieta não se perde ao trocar a parte do dia: só não conta
+function diet2DiaCopia(d){return{a:D2.diario[d],x:JSON.parse(JSON.stringify(diet2Dia(d)))}}
+// o que a pessoa mais usou nos últimos 14 dias (para a lista de compras); sem histórico, a opção principal
+function diet2Uso(rid,nOp){if(D2.pref.op[rid]!=null&&D2.pref.op[rid]<nOp)return D2.pref.op[rid];const c={};for(let i=0;i<14;i++){const x=D2.diario[addDays(today(),-i)];if(!x)continue;const v=x.comi[rid]!=null?x.comi[rid]:x.opc[rid];if(v!=null)c[v]=(c[v]||0)+1}let b=0,bn=0;for(const[k,n]of Object.entries(c))if(n>bn&&+k<nOp){b=+k;bn=n}return b}
+function diet2AltUso(k,nAlt){if(D2.pref.alt[k]!=null&&D2.pref.alt[k]<=nAlt)return D2.pref.alt[k];const c={};for(let i=0;i<14;i++){const x=D2.diario[addDays(today(),-i)];if(x&&x.tr[k]!=null)c[x.tr[k]]=(c[x.tr[k]]||0)+1}let b=0,bn=0;for(const[a,n]of Object.entries(c))if(n>bn&&+a<=nAlt){b=+a;bn=n}return b}
+// ---- compras ----
+function diet2Lista(nDias,ov){const oOp=(ov&&ov.op)||{},oAl=(ov&&ov.alt)||{};const P=D2.plano,cont={};let semDia=0;for(let k=0;k<nDias;k++){const g=P.dias.find(z=>z.diasSemana.includes(diet2Wd(addDays(today(),k))));if(g)cont[g.id]=(cont[g.id]||0)+1;else semDia++}
+ const L=[];for(const g of P.dias){const n=cont[g.id]||0;if(!n)continue;for(const r of g.refeicoes){const oi=oOp[r.id]!=null?oOp[r.id]:diet2Uso(r.id,r.opcoes.length),op=r.opcoes[oi]||r.opcoes[0];
+  op.itens.forEach((it,ii)=>{const alts=it.alternativas||[],kk=`${r.id}|${oi}|${ii}`,ai=oAl[kk]!=null?oAl[kk]:diet2AltUso(kk,alts.length),es=ai>0&&alts[ai-1]?alts[ai-1]:it,c=diet2Conv(es);L.push({...c,g:c.g*n,ml:c.ml*n,u:c.u*n})})}}
+ const itens=diet2Soma(L).sort((a,b)=>(D2SECS.indexOf(a.s)+1||9)-(D2SECS.indexOf(b.s)+1||9)||a.n.localeCompare(b.n));return{itens,semDia}}
+function diet2Precos(itens,cid){let ms=[];try{ms=Object.values(priceIndex(cid)||{})}catch(e){ms=[]}const alvo=itens.filter(x=>!D2.tem[diet2K(x.n)]);
+ const P=ms.map(m=>{const p=alvo.map(x=>diet2Acha(m.lista,x.b,x.need));return{m,p,cov:p.filter(Boolean).length,tot:p.reduce((s,e)=>s+(e?e.c.v:0),0)}}).filter(x=>x.cov);
+ P.sort((a,b)=>b.cov-a.cov||a.tot-b.tot);
+ const bar=alvo.map((x,i)=>{let b=null;for(const q of P){const e=q.p[i];if(e&&(!b||e.c.v<b.e.c.v))b={e,m:q.m}}return b});
+ loj4Cesta(P);return{ms,alvo,P,bar,totBar:bar.reduce((s,b)=>s+(b?b.e.c.v:0),0),semPreco:bar.filter(b=>!b).length}}
+// ---- telas ----
+// ---- DIETA 3: preço na frente, troca mais barata dentro do plano, próxima refeição na tela Hoje, marcar ontem ----
+// "pref" guarda as trocas que a pessoa escolheu (só opções que já estão no plano dela). Some quando o plano muda.
+var d2Op=(x,rid)=>+(x.opc[rid]!=null?x.opc[rid]:D2.pref.op[rid])||0,d2Al=(x,k)=>+(x.tr[k]!=null?x.tr[k]:D2.pref.alt[k])||0;
+var d2D=()=>D2.ontem&&d2TemOntem()?addDays(today(),-1):today();
+function d2TemOntem(){const o=addDays(today(),-1);return!!D2.plano&&o>=diet2Inicio()&&!!diet2Grupo(o)}
+function d2Pref(p){const o={op:{},alt:{}};for(const k of["op","alt"])if(p&&p[k]&&typeof p[k]==="object")for(const[a,b]of Object.entries(p[k]))if(Number.isInteger(+b)&&+b>=0&&+b<50)o[k][a]=+b;return o}
+var d2Nm=s=>{s=diet2Txt(s,60).replace(/\s*\(.*?\)/g,"");return s.length>24?s.slice(0,23).trim()+"…":s};
+// nome da opção: as duas primeiras comidas dela, em vez de "Substituição 1"
+function d2OpNm(r,i){const f=o=>{const L=o.itens.map(x=>d2Nm(x.alimento)).filter(Boolean);return L.length?L.slice(0,2).join(" e ")+(L.length>2?" +"+(L.length-2):""):""};const N=r.opcoes.map(f),n=N[i];return n&&N.filter(z=>z===n).length===1?n:(i?"Substituição "+i:"Principal")}
+// a conta das compras é pesada: guarda por 15 segundos enquanto nada mudar
+function diet2Conta(per){const L=diet2Lista(per),k=[per,pvCid,pvUf,JSON.stringify(D2.tem),L.itens.map(x=>x.n+x.qtx).join("~")].join("|"),c=D2.cx[per];if(c&&c.k===k&&Date.now()-c.em<15000)return c;return D2.cx[per]={k,em:Date.now(),...L,R:diet2Precos(L.itens,pvCid)}}
+function diet2CustoHtml(per,ir){const C=diet2Conta(per),R=C.R,n=R.alvo.length,b=R.P[0],nm=per===7?"1 semana":"1 mês",tem=C.itens.length-n;if(!n)return"";
+ const pe=ir?`<button class="btn sm ghost" data-d2aba="compras">Ver compras e trocas</button>`:"";
+ if(!b||b.cov<n/2)return`<div class="pvCard d2Cst"><div class="pvMeta">Quanto custa a sua dieta</div><h3 style="margin-top:2px">Ainda faltam preços em ${esc(pvCid||"sua cidade")}</h3><p class="pvNote" style="margin-top:4px">${b?`Só ${b.cov} de ${pl(n,"item","itens")} ${b.cov===1?"tem":"têm"} preço.`:`Nenhum dos ${pl(n,"item","itens")} tem preço.`} Cada cupom escaneado na cidade ajuda a completar.</p>${pe}</div>`;
+ return`<div class="pvCard d2Cst"><div class="pvMeta">${tem?"Falta comprar":"A sua dieta custa"} · ${nm}</div><div class="d2CstV">${brl(b.tot)}</div><p>no <b>${esc(b.m.nome)}</b>, o mais em conta comprando tudo num lugar só</p>
+  <p class="pvNote" style="margin-top:4px">${b.cov<n?`Conta ${b.cov} de ${pl(n,"item","itens")}: o resto ainda não tem preço lá.`:`Todos os ${pl(n,"item","itens")} têm preço lá.`}${R.P.length>1&&!R.semPreco&&b.cov===n&&b.tot-R.totBar>=1?` Comprando cada item onde está mais barato: <b>${brl(R.totBar)}</b>.`:""}</p>${pe}</div>`}
+// trocas mais baratas: só entre as opções que o plano já traz. Compara a compra da semana inteira, antes e depois.
+function diet2Trocas(){const C=diet2Conta(7);if(C.tr)return C.tr;const R=C.R,P=D2.plano,ms=R.ms||[],M=new Map();if(!ms.length)return C.tr=[];
+ const menor=x=>{const k=x.n+"|"+JSON.stringify(x.need);if(M.has(k))return M.get(k);let b=null;for(const m of ms){const e=diet2Acha(m.lista,x.b,x.need);if(e&&(b==null||e.c.v<b))b=e.c.v}M.set(k,b);return b};
+ const soma=I=>{let t=0;const f=[];for(const x of I){if(D2.tem[diet2K(x.n)])continue;const v=menor(x);if(v==null)f.push(x.n+"|"+x.qtx);else t+=v}return{t,f:f.sort().join("~")}};
+ const A=soma(C.itens),out=[],ds=new Set();for(let k=0;k<7;k++)ds.add(diet2Wd(addDays(today(),k)));
+ const testa=(ov,o,its)=>{if(its.some(z=>saude(z.alimento)))return;const B=soma(diet2Lista(7,ov).itens);if(B.f!==A.f)return;const e=A.t-B.t;if(e>=1)out.push({...o,e})};
+ for(const g of P.dias){if(!g.diasSemana.some(d=>ds.has(d)))continue;for(const r of g.refeicoes){const oi=diet2Uso(r.id,r.opcoes.length),op=r.opcoes[oi]||r.opcoes[0];
+  r.opcoes.forEach((o,i)=>{if(i!==oi)testa({op:{[r.id]:i}},{rid:r.id,ref:r.nome,g:g.nome,de:d2OpNm(r,oi),pa:d2OpNm(r,i),cod:"op|"+r.id+"|"+i},o.itens)});
+  op.itens.forEach((it,ii)=>{const al=it.alternativas||[],k=`${r.id}|${oi}|${ii}`,ai=diet2AltUso(k,al.length),at=ai>0&&al[ai-1]?al[ai-1]:it;[it,...al].forEach((z,i)=>{if(i!==ai)testa({alt:{[k]:i}},{rid:r.id,ref:r.nome,g:g.nome,de:d2Nm(at.alimento),pa:d2Nm(z.alimento),cod:"alt|"+k+"|"+i},[z])})})}}
+ out.sort((a,b)=>b.e-a.e);const v=new Set();return C.tr=out.filter(x=>!v.has(x.rid)&&v.add(x.rid)).slice(0,4)}
+function diet2TrocasHtml(){const T=diet2Trocas(),n=Object.keys(D2.pref.op).length+Object.keys(D2.pref.alt).length;if(!T.length&&!n)return"";const v=D2.plano.dias.length>1;
+ return`<div class="pvCard"><h3>Trocar pelo mais barato</h3><p class="pvNote" style="margin-top:2px">Só opções que já estão no seu plano. O valor é quanto cada troca economiza por semana, sozinha.</p>
+  ${T.map(t=>`<div class="d2It"><div class="d2ItN"><b>${esc(t.pa)}</b><span class="d2Q">no lugar de ${esc(t.de)}</span><span class="d2Nt">${esc(t.ref)}${v?" · "+esc(t.g):""}</span><span class="d2Pr"><b>economiza cerca de ${brl(t.e)}</b></span></div><button class="rcTem" data-d2usa="${esc(t.cod)}">usar</button></div>`).join("")||`<p class="pvNote">Você já está nas opções mais em conta que têm preço na cidade.</p>`}
+  ${n?`<p class="pvNote">${pl(n,"troca escolhida","trocas escolhidas")}. <button class="lnk" data-d2desf>Voltar ao plano original</button></p>`:""}</div>`}
+async function diet2PrefGrava(p){const ch=D2.chave,a=D2.pref;D2.pref=p;D2.cx={};diet2Pinta();const vz=!Object.keys(p.op).length&&!Object.keys(p.alt).length;if(!(await diet2Grava("pref",vz?null:p))&&D2.chave===ch){D2.pref=a;D2.cx={};diet2Pinta();toast("Não consegui salvar agora. Confira a internet e tente de novo.")}}
+function diet2UsaTroca(c){const f=c.split("|"),i=+f.pop(),t=f.shift(),p=d2Pref(D2.pref);if(t==="op")p.op[f[0]]=i;else p.alt[f.join("|")]=i;diet2PrefGrava(p);
+ // vale já hoje, se a refeição ainda não foi marcada
+ const d=today(),{a,x}=diet2DiaCopia(d),k=f.join("|"),g=diet2Grupo(d);if(a&&g&&x.comi[f[0]]==null&&(x.opc[f[0]]!=null&&t==="op"||x.tr[k]!=null)){if(t==="op")delete x.opc[f[0]];else delete x.tr[k];diet2DiaGrava(d,x,a,g)}
+ toast("Troca feita. As compras e as refeições já usam essa opção.")}
+// o plano mudou: as trocas antigas não valem mais
+function diet2PrefLimpa(){if(Object.keys(D2.pref.op).length||Object.keys(D2.pref.alt).length)diet2Grava("pref",null);D2.pref={op:{},alt:{}};D2.cx={}}
+function diet2Pinta(){if(pvAtual==="dieta"&&!$("#pvScr").hidden&&!D2.modo)pvRender();hjDieta()}
+function diet2Marca(d,rid){const g=diet2Grupo(d);if(!g||!g.refeicoes.some(r=>r.id===rid))return;const{a,x}=diet2DiaCopia(d);if(x.comi[rid]!=null)delete x.comi[rid];else x.comi[rid]=d2Op(x,rid);delete D2.abRef[rid];diet2DiaGrava(d,x,a,g)}
+// ---- próxima refeição na tela Hoje do app ----
+// Só procura a dieta no banco se este aparelho já abriu uma antes ("1"); "0" = a pessoa pediu para não mostrar.
+var d2Lk=()=>"eco.d2."+(uid||"")+"|"+pid,d2Ver=()=>{try{return localStorage.getItem(d2Lk())}catch(e){return null}},d2Diz=v=>{try{localStorage.setItem(d2Lk(),v)}catch(e){}};
+function hjDieta(){const el=$("#hjDieta");if(!el)return;const ch=uid+"|"+pid+"|"+(demo?1:0),some=()=>{el.hidden=true;el.innerHTML=""};
+ if(perfGate||!pvPode("dieta")||document.body.classList.contains("pj")||d2Ver()==="0"){some();return}
+ if(D2.chave!==ch||!D2.carregou){some();if(d2Ver()==="1"&&!(D2.chave===ch&&D2.pedindo))diet2Carregar().then(()=>{if(D2.chave===ch&&D2.carregou&&!D2.erroCarga)hjDieta()}).catch(()=>{});return}
+ const g=D2.plano&&diet2Grupo(today());if(!g){some();return}
+ const x=diet2Dia(today()),a=diet2Ades(today()),r=g.refeicoes.find(z=>z.id===diet2Proxima(g,x));el.hidden=false;
+ if(!r){el.innerHTML=`<div class="d2Hj"><div style="flex:1;min-width:0"><b>Dieta de hoje</b><span class="pmeta">${a.ok===a.tot?"Todas as refeições marcadas.":`${a.ok} de ${pl(a.tot,"refeição marcada","refeições marcadas")}.`}</span></div><button class="btn sm ghost" data-hjd="abre">Abrir</button></div>`;return}
+ const oi=Math.min(r.opcoes.length-1,d2Op(x,r.id));
+ el.innerHTML=`<h2>Próxima refeição</h2><div class="d2Hj"><span class="d2Hr">${esc(r.hora||"—")}</span><div style="flex:1;min-width:0"><b>${esc(r.nome)}</b><span class="pmeta">${esc(diet2Curto(r,oi,x,6))}</span></div></div><div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" style="flex:1" data-hjd="comi" data-rid="${esc(r.id)}">Comi</button><button class="btn sm ghost" style="flex:1" data-hjd="abre">Ver a dieta</button></div>`}
+function diet2Curto(r,oi,x,n){const L=r.opcoes[oi].itens.map((it,ii)=>{const al=it.alternativas||[],ai=Math.min(al.length,d2Al(x,`${r.id}|${oi}|${ii}`));return d2Nm((ai>0?al[ai-1]:it).alimento)}).filter(Boolean);return L.slice(0,n).join(", ")+(L.length>n?` e mais ${L.length-n}`:"")}
+$("#tab-hoje").addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hjd]");if(!b)return;if(b.dataset.hjd==="comi"){diet2Marca(today(),b.dataset.rid);toast("Refeição marcada.")}else{D2.aba="hoje";D2.ontem=false;abrirPv("dieta")}});
+function diet2Nota(){return`<p class="pvNote">O Price City não substitui o seu nutricionista. O app só organiza o plano que ele passou e procura os preços. Dúvidas sobre a alimentação, fale com quem acompanha você. Se você tem alergia ou intolerância, confira sempre o rótulo do produto.</p>`}
+function diet2Priv(){return`<p class="pvNote" style="margin-top:4px">Dieta é dado de saúde. Ela fica só neste perfil: não vai para a comunidade nem para o ranking, e você apaga quando quiser. No PDF, o app apaga nome, CPF, e-mail e telefone antes da leitura automática pela inteligência artificial (IA); numa foto isso não é possível. <span class="avIA">O conteúdo vai para o Google (inteligência artificial Gemini) fazer a leitura. Se não quiser, toque em “Digitar minha dieta”.</span> O arquivo não fica guardado: só as refeições e as quantidades.</p>`}
+function diet2Arq(txt,cls){return`<label class="btn filebtn${cls?" "+cls:""}"><span>${txt}</span><input type="file" id="d2File" accept="application/pdf,image/*"></label>`}
+function diet2IntroHtml(){return`<p class="pvSub">Envie a dieta que o seu nutricionista passou. O Price City separa as refeições, mostra o que comer hoje, acompanha a sua semana e monta a lista de compras com os preços de ${esc(pvCid||"sua cidade")}.</p>
+ <div class="pvCard dtUp"><span class="ci2 g" style="width:52px;height:52px">${pvSv(D2ICO)}</span><h3 style="margin:10px 0 2px">Enviar minha dieta</h3><div class="pvMeta">PDF ou foto do plano alimentar</div>
+  <div class="pvBtns d2Up">${diet2Arq("Escolher arquivo")}<button class="btn ghost" data-d2man>Digitar minha dieta</button></div>
+  ${D2.erro?`<p class="err" role="alert">${esc(D2.erro)}</p><p class="pvNote" style="margin-top:4px">Se preferir, toque em “Digitar minha dieta” e escreva as refeições.</p>`:""}</div>
+ <div class="pvCard d2Ex" aria-label="Exemplo do que aparece depois"><div class="pvMeta"><span class="pvChip">exemplo</span> Depois de enviar, você vê:</div>
+  <div class="d2Hj"><span class="d2Hr">12:00</span><div style="flex:1;min-width:0"><b>O que comer agora</b><span class="pvMeta">Arroz, feijão, frango grelhado e salada</span></div></div>
+  <div class="d2Hj"><span class="d2Hr">R$</span><div style="flex:1;min-width:0"><b>Quanto custa por semana</b><span class="pvMeta">e em qual mercado da cidade sai mais em conta</span></div></div>
+  <div class="d2Hj"><span class="d2Hr">⇄</span><div style="flex:1;min-width:0"><b>Trocas mais baratas</b><span class="pvMeta">só entre as opções que o seu nutricionista deixou</span></div></div></div>
+ <div class="pvCard"><h3>Sua privacidade</h3>${diet2Priv()}</div>`}
+function diet2LendoHtml(){return`<div class="pvCard" style="text-align:center;padding:26px 16px"><span class="ci2 g" style="width:52px;height:52px;margin:auto">${pvSv(D2ICO)}</span><h3 style="margin:12px 0 4px">Lendo a sua dieta…</h3>
+ <div class="pvLoad" style="justify-content:center"><i></i><span id="d2Status">${esc(D2.status||"Preparando…")}</span></div><p class="pvNote">Pode levar até um minuto. Depois você confere tudo antes de salvar.</p>
+ <form id="d2Pw" hidden style="text-align:left;margin-top:10px"><label class="l" for="d2PwIn">Este PDF tem senha. Ela só abre o arquivo aqui e não é guardada.</label><div class="row"><input id="d2PwIn" type="password" autocomplete="off" style="flex:1"><button class="btn sm">Abrir</button></div></form>
+ <div class="pvBtns"><button class="btn ghost" data-d2cancel>Cancelar</button></div></div>`}
+function diet2Aberto(k,def){return(k in D2.abertos?D2.abertos[k]:def)?"open":""}
+function diet2EdItem(it,p){const v=q=>q==null?"":D2fmt(q,3);return`<div class="d2EdI"><div class="d2EdL"><input data-d2f="${p}.alimento" value="${esc(it.alimento)}" placeholder="Alimento" aria-label="Alimento" maxlength="80"><button type="button" class="d2X" data-d2ed="delI" data-d2p="${p}" aria-label="Tirar ${esc(it.alimento||"alimento")}">×</button></div>
+ <div class="d2EdL"><input class="d2Qn" data-d2f="${p}.qtd" value="${v(it.qtd)}" inputmode="decimal" placeholder="Qtd." aria-label="Quantidade"><input data-d2f="${p}.unidade" value="${esc(it.unidade)}" placeholder="grama, fatia, unidade…" aria-label="Medida" maxlength="30"></div>
+ ${(it.alternativas||[]).map((a,ai)=>`<div class="d2EdA"><span>OU</span><input class="d2An" data-d2f="${p}.a${ai}.alimento" value="${esc(a.alimento)}" placeholder="Troca" aria-label="Troca" maxlength="80"><input class="d2Qn" data-d2f="${p}.a${ai}.qtd" value="${v(a.qtd)}" inputmode="decimal" placeholder="Qtd." aria-label="Quantidade da troca"><input class="d2Un" data-d2f="${p}.a${ai}.unidade" value="${esc(a.unidade)}" placeholder="medida" aria-label="Medida da troca" maxlength="30"><button type="button" class="d2X" data-d2ed="delA" data-d2p="${p}.${ai}" aria-label="Tirar troca">×</button></div>`).join("")}
+ <button type="button" class="lnk d2Lk" data-d2ed="addA" data-d2p="${p}">+ troca (OU)</button></div>`}
+function diet2EdRef(r,gi,ri){const p=`${gi}.${ri}`;return`<details class="d2EdR" data-d2det="r${esc(r.id)}" ${diet2Aberto("r"+r.id,false)}><summary><b>${esc((r.hora?r.hora+" · ":"")+(r.nome||"Refeição"))}</b> <span class="pvMeta">${pl(r.opcoes.length,"opção","opções")}</span></summary>
+ <div class="d2Row2"><div style="flex:0 1 150px"><label class="l">Horário</label><input type="time" data-d2f="${p}.hora" value="${esc(r.hora)}" aria-label="Horário"></div><div style="flex:2 1 160px"><label class="l">Refeição</label><input data-d2f="${p}.nome" value="${esc(r.nome)}" maxlength="60" aria-label="Nome da refeição"></div></div>
+ ${r.opcoes.map((o,oi)=>`<div class="d2EdO"><div class="d2EdOt"><b>${oi?"Substituição "+oi:"Principal"}</b>${oi?`<button type="button" class="lnk" data-d2ed="delO" data-d2p="${p}.${oi}">tirar substituição</button>`:""}</div>${o.itens.map((it,ii)=>diet2EdItem(it,`${p}.${oi}.${ii}`)).join("")}<button type="button" class="btn sm ghost" data-d2ed="addI" data-d2p="${p}.${oi}">+ Alimento</button></div>`).join("")}
+ <label class="l" style="margin-top:10px">Observação</label><textarea data-d2f="${p}.obs" rows="2" maxlength="400" aria-label="Observação">${esc(r.obs||"")}</textarea>
+ <div class="pvBtns"><button type="button" class="btn sm ghost" data-d2ed="addO" data-d2p="${p}">+ Substituição</button><button type="button" class="btn sm ghost d2Del" data-d2ed="delR" data-d2p="${p}">Tirar refeição</button></div></details>`}
+function diet2EdGrupo(g,gi){const R=D2.rasc;return`<details class="pvCard d2EdG" data-d2det="g${esc(g.id)}" ${diet2Aberto("g"+g.id,gi===0)}><summary><b>${esc(g.nome||"Grupo de dias")}</b> <span class="pvMeta">${diet2DiasTxt(g.diasSemana)} · ${pl(g.refeicoes.length,"refeição","refeições")}</span></summary>
+ <label class="l" style="margin-top:8px">Nome do grupo</label><input data-d2f="${gi}.nome" value="${esc(g.nome)}" maxlength="60" aria-label="Nome do grupo">
+ <div class="l" style="margin-top:10px">Vale nos dias</div><div class="d2Wd">${[1,2,3,4,5,6,7].map(d=>`<button type="button" data-d2wd="${gi}|${d}" aria-pressed="${g.diasSemana.includes(d)}">${D2WD[d]}</button>`).join("")}</div>
+ ${g.refeicoes.map((r,ri)=>diet2EdRef(r,gi,ri)).join("")}
+ <div class="pvBtns"><button type="button" class="btn sm ghost" data-d2ed="addR" data-d2p="${gi}">+ Refeição</button>${R.dias.length>1?`<button type="button" class="btn sm ghost d2Del" data-d2ed="delG" data-d2p="${gi}">Tirar este grupo</button>`:""}</div></details>`}
+function diet2EdHtml(){const R=D2.rasc,rev=D2.modo==="revisar";return`<div class="pvCard"><h3>${rev?"Confira sua dieta":"Editar minha dieta"}</h3><p class="pvNote" style="margin-top:2px">${rev?"A leitura automática pode errar. Confira as refeições, as quantidades e os dias antes de salvar.":"Ajuste as refeições, as quantidades e os dias. Nada muda até você tocar em Salvar."}</p>
+ ${D2.avisos.length?`<div class="d2Avi">${D2.avisos.map(a=>`<div>⚠ ${esc(a)}</div>`).join("")}</div>`:""}
+ <label class="l" for="d2EdProf" style="margin-top:8px">Nutricionista (opcional)</label><input id="d2EdProf" data-d2f="profissional" value="${esc(R.profissional||"")}" maxlength="80"></div>
+ ${R.dias.map((g,gi)=>diet2EdGrupo(g,gi)).join("")}
+ <div class="pvBtns"><button type="button" class="btn ghost" data-d2ed="addG">+ Grupo de dias</button></div>
+ ${D2.edErr?`<p class="err" role="alert">${esc(D2.edErr)}</p>`:""}
+ <div class="pvBtns"><button type="button" class="btn" data-d2ed="salvar" ${D2.salvando?"disabled":""}>${D2.salvando?"Salvando…":"Salvar minha dieta"}</button><button type="button" class="btn ghost" data-d2ed="cancelar">${D2.cancArm?"Toque de novo para descartar":"Cancelar"}</button></div>${diet2Nota()}`}
+function diet2Tabs(){return`<div class="pvSeg d2Tabs" role="group" aria-label="Partes da dieta">${[["hoje","Hoje"],["semana","Semana"],["compras","Compras"],["plano","Minha dieta"]].map(([k,t])=>`<button data-d2aba="${k}" aria-pressed="${D2.aba===k}">${t}</button>`).join("")}</div>`}
+function diet2RefHtml(r,x,prox){const feito=x.comi[r.id]!=null,oi=Math.min(r.opcoes.length-1,Math.max(0,feito?+x.comi[r.id]||0:d2Op(x,r.id))),op=r.opcoes[oi],ab=D2.abRef[r.id]!=null?D2.abRef[r.id]:prox===r.id;
+ return`<div class="pvCard d2Ref${feito?" ok":""}${prox===r.id?" prox":""}"><div class="d2RefH"><button type="button" class="d2Abre" data-d2abre="${esc(r.id)}|${ab?1:0}" aria-expanded="${ab}"><span class="d2Hr">${esc(r.hora||"—")}</span><span class="d2AbT"><b>${esc(r.nome)}</b>${prox===r.id?'<span class="pvChip d2Px">próxima refeição</span>':""}${ab?"":`<small>${esc(diet2Curto(r,oi,x,3))}</small>`}</span><i aria-hidden="true">${ab?"▴":"▾"}</i></button><button class="d2Comi" data-d2comi="${esc(r.id)}" aria-pressed="${feito}" aria-label="${feito?"Desmarcar":"Marcar"} ${esc(r.nome)}">${feito?"Comi ✓":"Comi"}</button></div>
+ ${!ab?"":`${r.opcoes.length>1?`<div class="pvSeg d2Wrap">${r.opcoes.map((o,i)=>`<button data-d2op="${esc(r.id)}|${i}" aria-pressed="${i===oi}">${esc(d2OpNm(r,i))}</button>`).join("")}</div>`:""}
+ <ul class="d2Its">${op.itens.map((it,ii)=>{const alts=it.alternativas||[],ai=Math.min(alts.length,d2Al(x,`${r.id}|${oi}|${ii}`)),es=ai>0?alts[ai-1]:it,px=[it,...alts][(ai+1)%(alts.length+1)];return`<li><span class="d2ItT"><b>${esc(diet2QtdTxt(es.qtd,es.unidade))}</b> ${esc(es.alimento)}${!ai&&it.obs?`<small>${esc(it.obs)}</small>`:""}${saudeTag(es.alimento)}</span>${alts.length?`<button class="d2Tr" data-d2tr="${esc(r.id)}|${oi}|${ii}" aria-label="Trocar ${esc(es.alimento)} por ${esc(px.alimento)}"><small>trocar por</small>${esc(d2Nm(px.alimento))}</button>`:""}</li>`}).join("")}</ul>
+ ${r.obs?`<p class="pvNote d2Obs">Obs.: ${esc(r.obs)}</p>`:""}`}</div>`}
+function diet2HojeHtml(){const d=d2D(),hj=d===today(),dn=hj?"Hoje":"Ontem",P=D2.plano,sel=d2TemOntem()?`<button type="button" class="rcTem d2Dia" data-d2dia="${hj?1:0}">${hj?"ver ontem":"voltar para hoje"}</button>`:"",g=diet2Grupo(d),wd=diet2Wd(d);
+ const esc1=P.dias.length>1?`<div class="pvMeta" style="margin-top:10px">${dn} vale:</div><div class="pvSeg d2Wrap">${P.dias.map(z=>`<button data-d2gh="${esc(z.id)}" aria-pressed="${!!g&&g.id===z.id}">${esc(z.nome)}</button>`).join("")}</div>`:"";
+ if(!g)return`<div class="pvCard">${sel}<h3>${dn}, ${D2WDF[wd].toLowerCase()}</h3><p class="pvNote" style="margin-top:4px">A sua dieta não tem refeições marcadas para ${D2WDF[wd].toLowerCase()}. Se hoje vale alguma parte dela, escolha abaixo.</p>${esc1}</div>`;
+ const x=diet2Dia(d),a=diet2Ades(d),prox=hj?diet2Proxima(g,x):null,pc=Math.round(a.p*100);
+ return(hj?diet2CustoHtml(7,true):"")+`<div class="pvCard"><div class="pvH"><span class="ci2 g">${pvSv(D2ICO)}</span><div style="flex:1;min-width:0"><h3>${dn}, ${D2WDF[wd].toLowerCase()} · ${dbr(d).slice(0,5)}</h3><div class="pvMeta">${esc(g.nome)}</div></div>${sel}</div>
+  <div class="pvBar" role="img" aria-label="${a.ok} de ${a.tot} refeições"><i style="width:${pc}%;background:var(--g)"></i></div><div class="pvMeta"><b style="color:var(--ink)">${a.ok} de ${pl(a.tot,"refeição","refeições")}</b>${a.ok===a.tot&&a.tot?" · dia completo, parabéns!":prox?" · próxima: "+esc((g.refeicoes.find(r=>r.id===prox)||{}).nome||""):""}</div>${esc1}</div>
+ ${g.refeicoes.map(r=>diet2RefHtml(r,x,prox)).join("")}`}
+function diet2Graf(L){L=L.slice(-12);if(L.length<2)return`<p class="pvNote">Com dois pesos anotados aparece a linha da evolução.</p>`;const W=320,H=132,px=56,py=14;const vs=L.map(p=>p.kg);let mn=Math.min(...vs),mx=Math.max(...vs);if(mx-mn<1){const c=(mx+mn)/2;mn=c-.5;mx=c+.5}
+ const X=i=>px+(W-px-14)*i/(L.length-1),Y=v=>py+(H-py-24)*(1-(v-mn)/(mx-mn)),f=v=>v.toFixed(1);
+ return`<svg class="d2Graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução do peso: ${esc(L.map(p=>dbr(p.d).slice(0,5)+" "+D2fmt(p.kg)+" kg").join(", "))}"><line x1="${px}" y1="${f(Y(mx))}" x2="${W-6}" y2="${f(Y(mx))}" class="d2Gl"/><line x1="${px}" y1="${f(Y(mn))}" x2="${W-6}" y2="${f(Y(mn))}" class="d2Gl"/><text x="2" y="${f(Y(mx)+4)}" class="d2Gt">${D2fmt(mx)} kg</text><text x="2" y="${f(Y(mn)+4)}" class="d2Gt">${D2fmt(mn)} kg</text>
+ <polyline points="${L.map((p,i)=>f(X(i))+","+f(Y(p.kg))).join(" ")}" class="d2Gp"/>${L.map((p,i)=>`<circle cx="${f(X(i))}" cy="${f(Y(p.kg))}" r="3.5" class="d2Gc"/>`).join("")}<text x="${f(X(0))}" y="${H-4}" class="d2Gt" text-anchor="start">${dbr(L[0].d).slice(0,5)}</text><text x="${f(X(L.length-1))}" y="${H-4}" class="d2Gt" text-anchor="end">${dbr(L[L.length-1].d).slice(0,5)}</text></svg>`}
+function diet2SemanaHtml(){const t=today(),seg=diet2SemanaDe(t),D=[];for(let i=0;i<7;i++){const d=addDays(seg,i);{const a=d>t?null:diet2AdesHist(d);D.push({d,fut:d>t,a:a&&a.ok?a:null,lb:D2WD[i+1]})}}
+ const soma=L=>{const v=L.filter(z=>z.a),ok=v.reduce((s,z)=>s+z.a.ok,0),tot=v.reduce((s,z)=>s+z.a.tot,0);return tot?Math.round(ok/tot*100):null};
+ const pct=soma(D),ant=[];for(let i=0;i<7;i++){const d=addDays(seg,i-7),a=diet2AdesHist(d);ant.push({a:a&&a.ok?a:null})}const pa=soma(ant),seq=D.filter(z=>z.a).length;
+ const falt={},P=D2.plano;for(const z of D){if(z.fut||z.d===t||!z.a)continue;const g=diet2Grupo(z.d),x=diet2Dia(z.d);if(!g||(x.tot&&x.g&&x.g!==g.id))continue;for(const r of g.refeicoes)if(x.comi[r.id]==null)falt[r.nome]=(falt[r.nome]||0)+1}
+ const mf=Object.entries(falt).sort((a,b)=>b[1]-a[1])[0];
+ const msg=pct==null?"Comece marcando “Comi” nas refeições de hoje. A sua semana aparece aqui.":pct>=80?"Semana muito boa! Você está seguindo quase tudo o que o seu nutricionista passou.":pct>=50?"Bom ritmo nos dias que você marcou.":"Cada refeição marcada ajuda você e o seu nutricionista a ver como é a sua rotina.";
+ const PS=D2.pesos,ult=PS[PS.length-1],pri=PS[0],dif=PS.length>1?Math.round((ult.kg-pri.kg)*10)/10:null;
+ return`<div class="pvCard"><h3>Esta semana</h3><div class="pvMeta">${dbr(seg).slice(0,5)} a ${dbr(addDays(seg,6)).slice(0,5)} · quanto da dieta você marcou em cada dia</div>
+  <div class="d2Bars">${D.map(z=>{const p=z.a?Math.round(z.a.p*100):0;return`<div class="d2Bar${z.fut?" fut":""}${z.d===t?" hj":""}"><b>${z.a?p+"%":"–"}</b><div class="d2BarT" role="img" aria-label="${esc(D2WDF[diet2Wd(z.d)])}: ${z.a?p+"%":"sem marcar"}"><i style="height:${p}%"></i></div><span>${z.lb}</span></div>`}).join("")}</div>
+  <div class="d2Big"><div><b>${pct==null?"–":pct+"%"}</b><span>da dieta nos dias que você marcou${pa!=null?` · semana passada ${pa}%`:""}</span></div><div><b>${seq}</b><span>${seq===1?"dia marcado":"dias marcados"} nesta semana</span></div></div>
+  <p class="pvNote">${msg}${mf&&mf[1]>1?` A refeição que mais ficou sem marcar: <b>${esc(mf[0])}</b>.`:""}</p>${d2TemOntem()&&!diet2Ades(addDays(t,-1)).ok?`<div class="pvBtns"><button class="btn ghost" data-d2dia="1">Marcar as refeições de ontem</button></div>`:""}</div>
+ <div class="pvCard"><h3>Peso da semana</h3><p class="pvNote" style="margin-top:2px">Se quiser acompanhar, anote uma vez por semana, de preferência no mesmo dia e horário. Anotando de novo na mesma semana, o valor é trocado.</p>
+  <div class="d2Row2"><div><label class="l" for="d2Peso">Peso (kg)</label><input id="d2Peso" inputmode="decimal" placeholder="Ex.: 72,5" value="${esc(D2.pesoRasc||"")}" maxlength="6"></div><div><label class="l" for="d2PesoD">Dia</label><input id="d2PesoD" type="date" max="${t}" value="${esc(D2.pesoD||t)}"></div></div>
+  ${D2.pesoErr?`<p class="err" role="alert">${esc(D2.pesoErr)}</p>`:""}<div class="pvBtns"><button class="btn" data-d2peso>Salvar peso</button></div>
+  ${diet2Graf(PS)}${dif!=null?`<p class="pvNote">Variação desde ${dbr(pri.d).slice(0,5)}: <b>${dif>0?"+":dif<0?"−":""}${D2fmt(Math.abs(dif))} kg</b>. O peso muda de um dia para o outro; quem interpreta é o seu nutricionista.</p>`:""}
+  ${PS.length?`<details class="d2Pl"><summary>Pesos anotados (${PS.length})</summary>${PS.slice().reverse().slice(0,12).map(p=>`<div class="d2It"><div class="d2ItN"><b>${D2fmt(p.kg)} kg</b><span class="d2Pr">${dbr(p.d)}</span></div><button class="rcTem" data-d2pdel="${esc(p.d)}">${D2.pdelArm===p.d?"apagar?":"apagar"}</button></div>`).join("")}</details>`:""}</div>`}
+function diet2ComprasHtml(){const{itens,semDia,R}=diet2Conta(D2.per),nm=D2.per===7?"1 semana":"1 mês",idx=new Map(R.alvo.map((x,i)=>[x,i]));
+ const secs=[...new Set(itens.map(x=>x.s))];
+ const linha=x=>{const k=diet2K(x.n),tem=!!D2.tem[k],i=idx.get(x),b=i!=null?R.bar[i]:null;return`<div class="d2It${tem?" tem":""}"><div class="d2ItN"><b>${esc(x.n)}</b><span class="d2Q">${esc(x.qtx)}${x.comp?` <span class="pvMeta">· ${esc(x.comp)}</span>`:""}</span>${x.notas.map(n=>`<span class="d2Nt">${esc(n)}</span>`).join("")}${tem?"":b?`<span class="d2Pr"><b>${brl(b.e.c.v)}</b> no ${esc(b.m.nome)}${b.e.c.aprox?" (aprox.)":""} · ${esc(b.e.e.nome)}</span>`:`<span class="d2Pr"><i>sem preço na sua cidade ainda</i></span>`}${saudeTag(x.n)}</div><button class="rcTem" data-d2tem="${esc(k)}" aria-pressed="${tem}">${tem?"tenho ✓":"já tenho"}</button></div>`};
+ const best=R.P[0],n=R.alvo.length;
+ return`<div class="pvCard d2Ctl"><div class="pvSeg">${[[7,"1 semana"],[30,"1 mês"]].map(([v,t])=>`<button data-d2per="${v}" aria-pressed="${D2.per===v}">${t}</button>`).join("")}</div>
+  ${pvCidSel()}</div>${diet2CustoHtml(D2.per,false)}
+ ${R.P.length?`<div class="pvCard"><h3>Onde a dieta sai mais barata em ${esc(pvCid)}</h3><div class="pvMeta">Total para ${nm}, tudo num mercado só</div><div style="margin-top:6px">${R.P.slice(0,5).map((q,i)=>`<div class="pvRow${i===0?" pvBest":""}"><div class="pvN"><b>${esc(q.m.nome)}</b><span class="pvMeta">${q.cov} de ${pl(n,"item","itens")} com preço</span>${loj4CestaTx(R.P,i)}</div><div class="pvP">${brl(q.tot)}<small>${brl(q.tot/D2.per)} por dia</small></div></div>`).join("")}</div>
+  ${best&&best.cov<n?`<p class="pvNote">${pl(n-best.cov,"item não tem","itens não têm")} preço no ${esc(best.m.nome)}: compre em outro mercado ou confira na loja.</p>`:""}<p class="pvNote">Preços dos últimos 60 dias, das ofertas dos mercados e dos cupons da comunidade. Na loja, o preço pode mudar.</p></div>`
+ :`<div class="pvCard"><h3>Ainda sem preços em ${esc(pvCid||"sua cidade")}</h3><p class="pvNote" style="margin-top:4px">Quando mercados publicarem ofertas ou cupons de ${esc(pvCid||"sua cidade")} forem escaneados, os preços dos itens da dieta aparecem aqui. Você já pode pôr a lista no app.</p></div>`}
+ ${diet2TrocasHtml()}
+ <div class="pvCard"><h3>Lista de compras</h3><div class="pvMeta">Quanto comprar para seguir a dieta, contando os dias de cada parte dela.</div>
+  ${semDia?`<p class="pvNote">${pl(semDia,"dia","dias")} do período sem dieta marcada ficaram fora da conta.</p>`:""}
+  ${secs.map(s=>`<div class="dtSec">${esc(s)}</div>`+itens.filter(x=>x.s===s).map(linha).join("")).join("")}
+  <div class="rcTot"><span>${pl(n,"item","itens")} para comprar</span><span>${R.P.length?brl(R.totBar):"–"}</span></div>
+  ${R.P.length?`<p class="pvNote" style="margin-top:4px">Total comprando cada item onde ele está mais barato${R.semPreco?`, sem contar ${pl(R.semPreco,"item sem preço","itens sem preço")}`:""}.</p>`:""}
+  <div class="pvBtns"><button class="btn" data-d2lista ${n?"":"disabled"}>Pôr na lista de compras</button></div></div>`}
+function diet2PlanoHtml(){const P=D2.plano,it=x=>esc((diet2QtdTxt(x.qtd,x.unidade)+" "+x.alimento).trim());
+ return`<div class="pvCard"><div class="pvH"><span class="ci2 g">${pvSv(D2ICO)}</span><div style="flex:1;min-width:0"><h3>Minha dieta</h3><div class="pvMeta">${P.profissional?esc(P.profissional)+" · ":""}${P.data?"plano de "+dbr(P.data):"salva em "+dbr(P.salvoEm||today())}</div></div></div>
+  ${P.dias.map(g=>`<details class="d2Pl"><summary><b>${esc(g.nome)}</b> <span class="pvMeta">${diet2DiasTxt(g.diasSemana)} · ${pl(g.refeicoes.length,"refeição","refeições")}</span></summary>${g.refeicoes.map(r=>`<div class="dtRef"><b>${esc((r.hora?r.hora+" · ":"")+r.nome)}</b>${r.opcoes.map((o,i)=>`<span class="d2PlO">${r.opcoes.length>1?`<i>${i?"Ou":"Principal"}:</i> `:""}${o.itens.map(x=>it(x)+((x.alternativas||[]).length?" <i>ou</i> "+x.alternativas.map(it).join(" <i>ou</i> "):"")).join(" · ")}</span>`).join("")}${r.obs?`<span class="d2PlO">Obs.: ${esc(r.obs)}</span>`:""}</div>`).join("")}</details>`).join("")}
+  <div class="pvBtns"><button class="btn" data-d2edit>Editar dieta</button>${diet2Arq("Enviar outra dieta","ghost")}</div>
+  ${D2.erro?`<p class="err" role="alert">${esc(D2.erro)}</p>`:""}
+  ${D2.ant?`<p class="pvNote">A dieta anterior ficou guardada. <button class="lnk" data-d2volta>Voltar para a dieta anterior</button></p>`:""}</div>
+ ${demo?"":`<div class="pvCard"><h3>Tela Hoje do app</h3><p class="pvNote" style="margin-top:2px">${d2Ver()==="0"?"A próxima refeição não aparece na primeira tela.":"A próxima refeição aparece na primeira tela, neste aparelho."}</p><div class="pvBtns"><button class="btn ghost" data-d2hj aria-pressed="${d2Ver()!=="0"}">${d2Ver()==="0"?"Mostrar a próxima refeição":"Não mostrar"}</button></div></div>`}
+ <div class="pvCard"><h3>Seus dados</h3>${diet2Priv()}<div class="pvBtns"><button class="btn ghost d2Del" data-d2del>${D2.apagar?"Toque de novo para apagar tudo":"Apagar dieta e acompanhamento"}</button></div></div>`}
+function diet2Render(){diet2Carregar();
+ if(D2.modo==="lendo")return diet2LendoHtml();
+ if(!D2.carregou)return`<div class="pvCard"><div class="pvLoad"><i></i><span>Abrindo a sua dieta…</span></div></div>`;
+ if(D2.erroCarga)return`<div class="pvCard"><h3>Não deu para abrir agora</h3><p class="err" role="alert">${esc(D2.erroCarga)}</p><div class="pvBtns"><button class="btn" data-d2retry>Tentar de novo</button></div></div>`;
+ if((D2.modo==="revisar"||D2.modo==="editar")&&D2.rasc)return diet2EdHtml();
+ if(!D2.plano)return diet2IntroHtml()+diet2Nota();
+ const A={hoje:diet2HojeHtml,semana:diet2SemanaHtml,compras:diet2ComprasHtml,plano:diet2PlanoHtml}[D2.aba]||diet2HojeHtml;
+ return diet2Tabs()+A()+diet2Nota()}
+PVT.dieta=["Dieta",diet2Render];
+// ---- ações ----
+function diet2Modelo(){const it=()=>({alimento:"",qtd:null,unidade:"",grupo:"",obs:"",alternativas:[]}),R=(h,n)=>({id:diet2Id("r"),hora:h,nome:n,obs:"",opcoes:[{nome:"Principal",itens:[it()]}]});
+ return{v:1,profissional:"",data:"",origem:"manual",dias:[{id:diet2Id("g"),nome:"Todos os dias",diasSemana:[1,2,3,4,5,6,7],refeicoes:[R("07:00","Café da manhã"),R("12:00","Almoço"),R("16:00","Lanche da tarde"),R("20:00","Jantar")]}]}}
+function diet2Editar(rasc,modo,avisos){D2.rasc=rasc;D2.rascOrig=JSON.stringify(rasc);D2.modo=modo;D2.avisos=avisos||[];D2.edErr="";D2.cancArm=0;D2.erro="";D2.abertos={};if(rasc.dias[0]){D2.abertos["g"+rasc.dias[0].id]=true;if(rasc.dias[0].refeicoes[0])D2.abertos["r"+rasc.dias[0].refeicoes[0].id]=true}pvRender();$("#pvScr").scrollTop=0}
+function diet2ErroAmigo(e){const m=String(e&&e.message||"");if(/senha/i.test(m))return"Este PDF tem senha. Envie de novo e digite a senha do arquivo.";if(/não abriu como PDF|abrir o arquivo/i.test(m))return"Não consegui abrir este PDF. Baixe a dieta de novo e tente outra vez, ou envie uma foto dela.";if(/não é PDF nem foto/i.test(m))return"Este arquivo não é PDF nem foto. Envie o PDF ou uma foto da dieta.";if(/abrir esta imagem/i.test(m))return"Não consegui abrir esta foto. Tire outra ou envie o PDF da dieta.";if(/ler esta foto/i.test(m))return"Não consegui ler esta foto. Tire outra com a folha inteira, reta e com boa luz, ou digite a dieta.";return m||"Não consegui ler a dieta agora. Tente de novo ou digite a dieta."}
+// ler com IA é outra autorização: a pessoa pode guardar a dieta e preferir digitar
+async function diet2OkIA(){if(demo||P().dietaIA)return true;const q=uid+"|"+pid,r=await dlgPC({tit:"Posso ler a sua dieta com inteligência artificial?",html:`<p>O conteúdo do arquivo vai para a inteligência artificial <span class="d2IA">Gemini, do Google,</span> só para separar as refeições e as quantidades. O Price City não guarda o arquivo.</p><p>No PDF com texto, o app apaga nome, CPF, e-mail e telefone antes. Em foto ou PDF escaneado isso não é possível: se tiver o seu nome, cubra ou corte antes.</p>`,bts:[["Autorizo a leitura","sim"],["Prefiro digitar","dig","ghost"],["Cancelar","","ghost"]]});if(q!==uid+"|"+pid)return false;if(r==="dig"){diet2Editar(D2.plano?{...JSON.parse(JSON.stringify(D2.plano)),origem:"manual"}:diet2Modelo(),"editar",[]);return false}if(r!=="sim")return false;P().dietaIA=new Date().toISOString();savePref();return true}
+async function diet2Ler(f){if(!f)return;if(!(await sauAutoriza())){toast("Sem a autorização, a dieta não é lida nem guardada.");return}if(!(await diet2OkIA()))return;const vez=++D2.vez;D2.modo="lendo";D2.erro="";D2.status="Preparando…";pvRender();$("#pvScr").scrollTop=0;
+ const st={get textContent(){return D2.status},set textContent(t){D2.status=String(t||"");const el=document.getElementById("d2Status");if(el)el.textContent=D2.status}};
+ try{const pdf=await ehPdf(f);if(!pdf&&!(f.type&&/^image\//i.test(f.type))&&!/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name||""))throw new Error("Este arquivo não é PDF nem foto.");
+  let tm;const prazo=new Promise((_,n)=>{tm=setTimeout(()=>n(new Error("A leitura demorou demais. Tente de novo em instantes ou digite a dieta.")),150000)});
+  let r;try{r=await Promise.race([lerArquivo(f,"#d2Pw",D2PROMPT,6,st,diet2Pre),prazo])}finally{clearTimeout(tm)}
+  if(vez!==D2.vez)return;const n=diet2Norm(r,{inferir:true});n.plano.origem="ia";if(vez!==D2.vez)return;diet2Editar(n.plano,"revisar",n.avisos)}
+ catch(e){if(vez!==D2.vez)return;D2.modo="";D2.erro=diet2ErroAmigo(e);if(D2.plano)D2.aba="plano";pvRender();$("#pvScr").scrollTop=0}}
+function diet2SetF(path,val){const R=D2.rasc;if(!R)return;if(path==="profissional"){R.profissional=val;return}const p=path.split("."),g=R.dias[+p[0]];if(!g)return;if(p.length===2){g[p[1]]=val;return}const r=g.refeicoes[+p[1]];if(!r)return;if(p.length===3){r[p[2]]=val;return}
+ const it=((r.opcoes[+p[2]]||{}).itens||[])[+p[3]];if(!it)return;let o=it,f=p[4];if(/^a\d+$/.test(p[4])){o=(it.alternativas||[])[+p[4].slice(1)];f=p[5];if(!o)return}o[f]=f==="qtd"?(String(val).trim()===""?null:diet2Num(val)):val}
+function diet2EdAcao(a,p){const R=D2.rasc;if(!R)return;const ix=String(p||"").split(".").map(Number),g=R.dias[ix[0]],r=g&&g.refeicoes[ix[1]],o=r&&r.opcoes[ix[2]],it=o&&o.itens[ix[3]];
+ const novo=()=>({alimento:"",qtd:null,unidade:"",grupo:"",obs:"",alternativas:[]});
+ if(a==="salvar"){diet2Salvar();return}
+ if(a==="cancelar"){if(JSON.stringify(R)!==D2.rascOrig&&!D2.cancArm){D2.cancArm=1;pvRender();return}D2.cancArm=0;D2.modo="";D2.rasc=null;D2.edErr="";D2.avisos=[];pvRender();$("#pvScr").scrollTop=0;return}
+ if(a==="addG"){const us=new Set(R.dias.flatMap(z=>z.diasSemana)),id=diet2Id("g"),rid=diet2Id("r");R.dias.push({id,nome:"Outros dias",diasSemana:[1,2,3,4,5,6,7].filter(d=>!us.has(d)),refeicoes:[{id:rid,hora:"",nome:"Café da manhã",obs:"",opcoes:[{nome:"Principal",itens:[novo()]}]}]});D2.abertos["g"+id]=true;D2.abertos["r"+rid]=true}
+ else if(a==="delG"&&g&&R.dias.length>1)R.dias.splice(ix[0],1);
+ else if(a==="addR"&&g){const id=diet2Id("r");g.refeicoes.push({id,hora:"",nome:"Nova refeição",obs:"",opcoes:[{nome:"Principal",itens:[novo()]}]});D2.abertos["r"+id]=true}
+ else if(a==="delR"&&r)g.refeicoes.splice(ix[1],1);
+ else if(a==="addO"&&r&&r.opcoes.length<6){r.opcoes.push({nome:"",itens:[novo()]});D2.abertos["r"+r.id]=true}
+ else if(a==="delO"&&o&&ix[2]>0)r.opcoes.splice(ix[2],1);
+ else if(a==="addI"&&o){if(o.itens.length>=25){toast("Cabem 25 alimentos por refeição. Ponha os outros em uma nova refeição.");return}o.itens.push(novo())}
+ else if(a==="delI"&&it){o.itens.splice(ix[3],1);if(!o.itens.length)(ix[2]>0?r.opcoes.splice(ix[2],1):o.itens.push(novo()))}
+ else if(a==="addA"&&it)(it.alternativas=it.alternativas||[]).push({alimento:"",qtd:null,unidade:""});
+ else if(a==="delA"&&it&&it.alternativas)it.alternativas.splice(ix[4],1);
+ else return;
+ D2.cancArm=0;D2.edErr="";pvRender()}
+async function diet2Salvar(){if(D2.salvando||!D2.rasc)return;let n;try{n=diet2Norm(JSON.parse(JSON.stringify(D2.rasc)))}catch(e){D2.edErr=e.message;pvRender();return}
+ const vaz=n.plano.dias.find(g=>!g.diasSemana.length);if(vaz){D2.edErr=`Marque em quais dias vale “${vaz.nome}”.`;D2.abertos["g"+vaz.id]=true;pvRender();return}
+ const novo={...n.plano,origem:D2.rasc.origem||"manual",salvoEm:today(),inicio:(D2.plano&&D2.plano.inicio)||(D2.plano&&D2.plano.salvoEm)||today(),atualizado:new Date().toISOString()};
+ D2.salvando=true;pvRender();let ok=true;
+ if(D2.plano)ok=await diet2Grava("plano_ant",{...D2.plano,guardadoEm:today()});// cópia antes de trocar
+ if(ok)ok=await diet2Grava("plano",novo);D2.salvando=false;
+ if(!ok){D2.edErr="Não consegui salvar agora. Confira a internet e toque em Salvar de novo. O que você digitou continua aqui.";pvRender();return}
+ if(D2.plano)D2.ant={...D2.plano};D2.plano=novo;diet2PrefLimpa();D2.ontem=false;D2.abRef={};if(d2Ver()==null&&!demo)d2Diz("1");hjDieta();D2.modo="";D2.rasc=null;D2.edErr="";D2.avisos=[];D2.erro="";D2.aba="hoje";pvRender();$("#pvScr").scrollTop=0;toast("Dieta salva no seu perfil.")}
+async function diet2Volta(){if(!D2.ant||!D2.plano)return;const a=D2.ant,p=D2.plano;const ok=await diet2Grava("plano",{...a,salvoEm:today(),inicio:p.inicio||a.inicio||today()})&&await diet2Grava("plano_ant",{...p,guardadoEm:today()});if(!ok){toast("Não consegui trocar agora. Tente de novo.");return}D2.plano={...a,salvoEm:today(),inicio:p.inicio||a.inicio||today()};D2.ant={...p};diet2PrefLimpa();diet2Pinta();toast("Voltou para a dieta anterior. A outra ficou guardada.")}
+async function diet2Apagar(){if(!D2.apagar){D2.apagar=1;pvRender();setTimeout(()=>{if(D2.apagar){D2.apagar=0;if(pvAtual==="dieta"&&!$("#pvScr").hidden&&!D2.modo)pvRender()}},5000);return}D2.apagar=0;
+ const ids=["plano","plano_ant","pesos",...Object.keys(D2.diario).map(d=>"d_"+d)];let ok=true;
+ if(on()){try{const x=await db.collection(PL("dieta")).get();for(const d of(x&&x.docs)||[])if(!ids.includes(d.id))ids.push(d.id)}catch(e){}for(const id of ids)if(!(await diet2Grava(id,null)))ok=false}
+ else if(!demo){try{lsDel(D2LS)}catch(e){ok=false}}
+ if(!ok){toast("Não consegui apagar tudo agora. Confira a internet e tente de novo.");return}
+ const ch=D2.chave;diet2Zera();D2.chave=ch;D2.carregou=true;try{localStorage.removeItem(d2Lk())}catch(e){}hjDieta();pvRender();$("#pvScr").scrollTop=0;toast("Dieta e acompanhamento apagados deste perfil.")}
+async function diet2PesoSalva(){const el=$("#d2Peso"),v=diet2Num(el?el.value:D2.pesoRasc),de=$("#d2PesoD");let d=diet2Data(de?de.value:"")||today();if(d>today())d=today();
+ if(!(v>=20&&v<=350)){D2.pesoErr="Digite o peso em kg, por exemplo 72,5.";pvRender();const e2=$("#d2Peso");if(e2)e2.focus();return}
+ const L=D2.pesos.slice(),sem=diet2SemanaDe(d),i=L.findIndex(p=>diet2SemanaDe(p.d)===sem),nv={d,kg:Math.round(v*10)/10};if(i>=0)L[i]=nv;else L.push(nv);L.sort((a,b)=>a.d.localeCompare(b.d));const LL=L.slice(-104);
+ const ok=await diet2Grava("pesos",{lista:LL});if(!ok){D2.pesoErr="Não consegui salvar agora. Confira a internet e tente de novo.";pvRender();return}
+ D2.pesos=LL;D2.pesoRasc="";D2.pesoD="";D2.pesoErr="";pvRender();toast(i>=0?"Peso desta semana atualizado.":"Peso anotado.")}
+async function diet2PesoDel(d){if(D2.pdelArm!==d){D2.pdelArm=d;pvRender();return}D2.pdelArm="";const L=D2.pesos.filter(p=>p.d!==d);if(!(await diet2Grava("pesos",{lista:L}))){toast("Não consegui apagar agora. Tente de novo.");return}D2.pesos=L;pvRender();toast("Peso apagado.")}
+function diet2PorLista(){const{itens}=diet2Lista(D2.per),alvo=itens.filter(x=>!D2.tem[diet2K(x.n)]);if(!alvo.length){toast("Você marcou que já tem tudo em casa.");return}
+ let n=0,j=0;const ag=Date.now();for(const x of alvo){const kb=key(x.n);if(list.some(i=>!i.feito&&key(i.nome).startsWith(kb))||(D2.lsAdd[kb]&&ag-D2.lsAdd[kb]<15000)){j++;continue}D2.lsAdd[kb]=ag;listPut({id:uidGen("l"),nome:`${x.n} (${x.lst})`.slice(0,80),feito:false});n++}
+ toast(n?`${pl(n,"item foi","itens foram")} para a lista de compras${j?` (${pl(j,"já estava","já estavam")} lá)`:""}.`:"Esses itens já estavam na lista de compras.")}
+$("#pvScr").addEventListener("click",e=>{if(pvAtual!=="dieta"||!e.target.closest)return;const q=s=>e.target.closest(s);let b;
+ if(q("[data-d2retry]")){D2.erroCarga="";D2.carregou=false;pvRender();return}
+ if(b=q("[data-d2aba]")){D2.aba=b.dataset.d2aba;D2.erro="";D2.apagar=0;D2.pdelArm="";pvRender();$("#pvScr").scrollTop=0;return}
+ if(q("[data-d2cancel]")){D2.vez++;D2.modo="";D2.status="";pvRender();return}
+ if(q("[data-d2man]")){sauAutoriza().then(ok=>{if(ok)diet2Editar(diet2Modelo(),"editar",[]);else toast("Sem a autorização, a dieta não é guardada.")});return}
+ if(q("[data-d2edit]")&&D2.plano){const c=JSON.parse(JSON.stringify(D2.plano));c.origem="edit";diet2Editar(c,"editar",[]);return}
+ if(b=q("[data-d2ed]")){diet2EdAcao(b.dataset.d2ed,b.dataset.d2p);return}
+ if(b=q("[data-d2wd]")){const R=D2.rasc;if(!R)return;const[gi,d]=b.dataset.d2wd.split("|").map(Number),g=R.dias[gi];if(!g)return;if(g.diasSemana.includes(d))g.diasSemana=g.diasSemana.filter(x=>x!==d);else{for(const z of R.dias)z.diasSemana=z.diasSemana.filter(x=>x!==d);g.diasSemana=[...g.diasSemana,d].sort((a,c)=>a-c)}D2.edErr="";D2.cancArm=0;pvRender();return}
+ if(b=q("[data-d2comi]")){diet2Marca(d2D(),b.dataset.d2comi);return}
+ if(b=q("[data-d2abre]")){const[k,v]=b.dataset.d2abre.split("|");D2.abRef[k]=v!=="1";pvRender();return}
+ if(b=q("[data-d2dia]")){D2.ontem=b.dataset.d2dia==="1";D2.abRef={};if(D2.aba!=="hoje"){D2.aba="hoje";$("#pvScr").scrollTop=0}pvRender();return}
+ if(b=q("[data-d2usa]")){diet2UsaTroca(b.dataset.d2usa);return}
+ if(q("[data-d2desf]")){diet2PrefGrava({op:{},alt:{}});return}
+ if(q("[data-d2hj]")){d2Diz(d2Ver()==="0"?"1":"0");diet2Pinta();return}
+ if(b=q("[data-d2op]")){const d=d2D(),g=diet2Grupo(d);if(!g)return;const[rid,i]=b.dataset.d2op.split("|"),{a,x}=diet2DiaCopia(d,g);x.opc[rid]=+i;if(x.comi[rid]!=null)x.comi[rid]=+i;diet2DiaGrava(d,x,a,g);return}
+ if(b=q("[data-d2tr]")){const d=d2D(),g=diet2Grupo(d);if(!g)return;const k=b.dataset.d2tr,[rid,oi,ii]=k.split("|"),r=g.refeicoes.find(z=>z.id===rid),it=r&&r.opcoes[+oi]&&r.opcoes[+oi].itens[+ii];if(!it)return;const n=(it.alternativas||[]).length+1,{a,x}=diet2DiaCopia(d,g);x.tr[k]=(Math.min(n-1,d2Al(x,k))+1)%n;diet2DiaGrava(d,x,a,g);return}
+ if(b=q("[data-d2gh]")){const d=d2D(),g=D2.plano&&D2.plano.dias.find(z=>z.id===b.dataset.d2gh);if(!g)return;const{a,x}=diet2DiaCopia(d);diet2DiaGrava(d,x,a,g);return}
+ if(b=q("[data-d2per]")){D2.per=+b.dataset.d2per===30?30:7;pvRender();return}
+ if(b=q("[data-d2tem]")){const k=b.dataset.d2tem;D2.tem[k]=!D2.tem[k];pvRender();return}
+ if(q("[data-d2lista]")){diet2PorLista();return}
+ if(q("[data-d2peso]")){diet2PesoSalva();return}
+ if(b=q("[data-d2pdel]")){diet2PesoDel(b.dataset.d2pdel);return}
+ if(q("[data-d2del]")){diet2Apagar();return}
+ if(q("[data-d2volta]")){diet2Volta();return}});
+$("#pvScr").addEventListener("change",e=>{if(pvAtual!=="dieta")return;const t=e.target;if(t&&t.id==="d2File"){const f=t.files&&t.files[0];t.value="";if(f)diet2Ler(f)}});
+$("#pvScr").addEventListener("input",e=>{if(pvAtual!=="dieta")return;const t=e.target;if(!t)return;if(t.dataset&&t.dataset.d2f){diet2SetF(t.dataset.d2f,t.value);D2.cancArm=0;return}if(t.id==="d2Peso"){D2.pesoRasc=t.value;return}if(t.id==="d2PesoD")D2.pesoD=t.value});
+$("#pvScr").addEventListener("toggle",e=>{if(pvAtual!=="dieta")return;const t=e.target;if(t&&t.dataset&&t.dataset.d2det)D2.abertos[t.dataset.d2det]=t.open},true);
 $("#pvScr").addEventListener("click",e=>{if(pvAtual!=="receitas")return;
  const ct=e.target.closest("[data-rccat]");if(ct){RC.cat=ct.dataset.rccat;pvRender();return}
  const c=e.target.closest("[data-rc]");if(c){RC.sel=c.dataset.rc;pvRender();$("#pvScr").scrollTop=0;return}
