@@ -707,6 +707,23 @@
     if (Date.now() - ult < 2 * 60000) return "O link já foi enviado para " + u.email + ". Olhe também o lixo eletrônico (spam).";
     return (await mandaLink(u)) ? "Link enviado para " + u.email + ". Abra o e-mail e toque nele. Olhe também o lixo eletrônico (spam)." : "Não consegui mandar agora. Tente de novo em alguns minutos.";
   };
+  // Rota de carro pelo Google Maps: quem fala com o Google é o servidor "rota" (nenhuma chave fica no app). Precisa estar com a conta aberta.
+  window.economoRota = async function (o) {
+    var u = auth.currentUser, F = function (c) { return Object.assign(new Error(c), { cod: c }); }; if (!u) throw F("entrar");
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 25000);
+    try {
+      var tk = await comPrazo(u.getIdToken(), 10000), R;
+      try { R = await fetch("https://us-central1-economo-app.cloudfunctions.net/rota", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tk }, body: JSON.stringify(o), signal: c.signal }); }
+      catch (e) { throw F(navigator.onLine === false ? "rede" : "google"); }
+      var J = await R.json().catch(function () { return {}; }); if (!R.ok) throw F(J.erro || "google"); return J;
+    } finally { clearTimeout(t); }
+  };
+  // o servidor da rota já está ligado? (a resposta dele a uma visita simples é {"erro":"pedido"}; se não existe, o navegador recusa)
+  window.economoRotaLigada = async function () {
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 10000);
+    try { var R = await fetch("https://us-central1-economo-app.cloudfunctions.net/rota", { signal: c.signal }), J = await R.json(); return J.erro === "pedido"; } catch (e) { return false; } finally { clearTimeout(t); }
+  };
+
   window.economoVerificarDono = async function () {
     var u = auth.currentUser;
     if (!u || !u.email || DONOS.indexOf(u.email.toLowerCase()) < 0) return "";
